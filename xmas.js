@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   var ACTIVE_FROM = '12-01', ACTIVE_TO = '01-07';
-  var SNOW_SECONDS = 5;          /* how long new flakes keep falling */
+  var SNOW_SECONDS = 14;         /* how long new flakes keep falling */
   var FLAKES = 70;
 
   var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -158,6 +158,7 @@
   }
   var lastTop = '', lastEv = '';
   function garlands() {
+    drifts();
     var cpEl = document.getElementById('coverPage'), bar = document.querySelector('#coverPage .cover-topbar');
     if (bar && cpEl) {
       var g = document.getElementById('xmasTop');
@@ -223,6 +224,53 @@
     }
   }
 
+
+  /* ---------- snow drifts on the ground (main menu, left and right of the footer logo) ---------- */
+  var driftKey = '';
+  function drifts() {
+    var cpEl = document.getElementById('coverPage'); if (!cpEl) return;
+    var r = cpEl.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(Math.min(90, Math.max(46, r.height * .085)));
+    if (W + 'x' + H === driftKey) return; driftKey = W + 'x' + H;
+    var box = document.getElementById('xmasDrift');
+    if (!box) { box = document.createElement('div'); box.id = 'xmasDrift'; cpEl.appendChild(box); }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), c = document.createElement('canvas');
+    c.width = W * dpr; c.height = H * dpr; c.style.cssText = 'width:' + W + 'px;height:' + H + 'px;display:block';
+    var x = c.getContext('2d'); x.scale(dpr, dpr);
+    var R = rng(41);
+    var piles = W < 800 ? [[.03, .97]] : [[.05, .36], [.66, .95]];
+    piles.forEach(function (pl) {
+      var x0 = pl[0] * W, x1 = pl[1] * W, n = Math.max(8, Math.round((x1 - x0) / 55)), pts = [];
+      for (var i = 0; i <= n; i++) {
+        var t = i / n, edge = Math.pow(Math.sin(Math.PI * t), .6);          /* low at both ends */
+        var hill = i % 2 ? .35 + R() * .3 : .75 + R() * .25;                /* alternate peaks and dips: wavy */
+        pts.push([x0 + (x1 - x0) * t + (R() - .5) * 18, H - edge * hill * (H - 6)]);
+      }
+      function shape(dy) {
+        x.beginPath(); x.moveTo(x0 - 30, H + 2); x.lineTo(pts[0][0], pts[0][1] + dy);
+        for (var i = 0; i < pts.length - 1; i++) {
+          var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2 + dy;
+          x.quadraticCurveTo(pts[i][0], pts[i][1] + dy, mx, my);
+        }
+        x.quadraticCurveTo(pts[n][0], pts[n][1] + dy, x1 + 30, H + 2); x.closePath();
+      }
+      /* shadow layer behind, then the bright snow, then a soft top highlight */
+      shape(6); x.fillStyle = 'rgba(150,180,215,.55)'; x.fill();
+      shape(0);
+      var g = x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef4fb'); g.addColorStop(1, '#c9d9ea');
+      x.fillStyle = g; x.fill();
+      x.save(); shape(0); x.clip();
+      x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 3; shape(1.5); x.stroke();
+      for (var k = 0; k < (x1 - x0) / 3; k++) {                         /* sparkles */
+        var sx = x0 + R() * (x1 - x0), sy = R() * H;
+        x.fillStyle = 'rgba(255,255,255,' + (.5 + R() * .5) + ')'; x.fillRect(sx, sy, 1.3, 1.3);
+        if (R() < .08) { x.fillStyle = 'rgba(170,205,255,.9)'; x.fillRect(sx + 2, sy + 1, 1.4, 1.4); }
+      }
+      x.restore();
+    });
+    box.innerHTML = ''; box.appendChild(c);
+  }
+
   /* ---------- styles ---------- */
   var css = document.createElement('style');
   css.textContent =
@@ -240,7 +288,9 @@
     '.xmas-drape-l{left:-22px;--a:6deg}' +
     '.xmas-drape-r{right:-22px;--a:-6deg;animation-delay:-2.2s}' +
     '@keyframes xmasDrape{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) * .2))}}' +
-    '@media (prefers-reduced-motion: reduce){.xmas-hat,.xmas-drape{animation:none}}';
+    '#xmasDrift{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;filter:drop-shadow(0 -2px 6px rgba(0,0,0,.25));transform-origin:50% 100%;animation:xmasDrift 6s ease-out both}' +
+    '@keyframes xmasDrift{from{transform:scaleY(.35);opacity:0}to{transform:scaleY(1);opacity:1}}' +
+    '@media (prefers-reduced-motion: reduce){.xmas-hat,.xmas-drape,#xmasDrift{animation:none}}';
   (document.head || document.documentElement).appendChild(css);
 
   /* ---------- snowfall ---------- */
