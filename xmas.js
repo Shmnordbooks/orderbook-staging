@@ -45,13 +45,14 @@
   /* ---------- pine garlands with red & white baubles, berries, cones and fairy lights ---------- */
   function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
   var lightSets = [];
-  function drawGarland(W, H, seed) {
+  function drawGarland(W, H, seed, vert) {          /* vert: drawn top-to-bottom (W = length) */
     var R = rng(seed), dpr = Math.min(window.devicePixelRatio || 1, 2), s = H / 80;
-    var wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px';
-    var c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; c.style.cssText = 'width:' + W + 'px;height:' + H + 'px;display:block';
+    var CW = vert ? H : W, CH = vert ? W : H;
+    var wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;width:' + CW + 'px;height:' + CH + 'px';
+    var c = document.createElement('canvas'); c.width = CW * dpr; c.height = CH * dpr; c.style.cssText = 'width:' + CW + 'px;height:' + CH + 'px;display:block';
     var L = document.createElement('canvas'); L.width = c.width; L.height = c.height; L.style.cssText = c.style.cssText + ';position:absolute;left:0;top:0';
     wrap.appendChild(c); wrap.appendChild(L);
-    var x = c.getContext('2d'); x.scale(dpr, dpr);
+    var x = c.getContext('2d'); x.scale(dpr, dpr); if (vert) { x.translate(H, 0); x.rotate(Math.PI / 2); }
     function cy(px) { return H * .46 + Math.sin(px / (W / 3.2) * Math.PI) * 3 * s; }
     var greens = ['#0d3a1c', '#124a24', '#185a2c', '#1f6a34', '#2b7a3e', '#3a8a48'];
     function cluster(px, py, len, n, cols, w) {
@@ -129,7 +130,7 @@
     /* fairy light positions */
     var lights = [];
     for (px = 6 * s; px < W; px += 16 * s + R() * 14 * s) lights.push({ x: px, y: cy(px) + (R() - .5) * H * .62, r: (2 + R() * 1.2) * s, ph: R() * 6.28, sp: .8 + R() * 1.6 });
-    lightSets.push({ ctx: L.getContext('2d'), w: W, h: H, dpr: dpr, lights: lights });
+    lightSets.push({ ctx: L.getContext('2d'), w: W, h: H, dpr: dpr, lights: lights, vert: vert });
     return wrap;
   }
   var lightsRaf = 0;
@@ -141,7 +142,8 @@
       if (t - last < 66) return; last = t;                         /* ~15 fps is plenty for a twinkle */
       lightSets = lightSets.filter(function (set) { return set.ctx.canvas.isConnected; });
       lightSets.forEach(function (set) {
-        var x = set.ctx; x.setTransform(set.dpr, 0, 0, set.dpr, 0, 0); x.clearRect(0, 0, set.w, set.h);
+        var x = set.ctx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, x.canvas.width, x.canvas.height);
+        x.setTransform(set.dpr, 0, 0, set.dpr, 0, 0); if (set.vert) { x.translate(set.h, 0); x.rotate(Math.PI / 2); }
         set.lights.forEach(function (l) {
           var a = reduce ? .9 : .55 + .45 * Math.sin(t / 1000 * set.lights.length / set.lights.length * l.sp * 3 + l.ph);
           var g = x.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 4);
@@ -164,7 +166,7 @@
       var evp = document.getElementById('evPanel');
       if (evp && !small) {                                     /* stop the top garland before the events panel */
         var er = evp.getBoundingClientRect();
-        if (er.width && er.left > cp.width * .5) W = Math.round(er.left - cp.left - 24);
+        if (er.width && er.left > cp.width * .5) W = Math.round(er.left - cp.left + 10);
       }
       g.style.top = Math.round(br.bottom - cp.top - 2) + 'px';
       g.innerHTML = ''; g.appendChild(drawGarland(W, small ? 56 : 84, 7));
@@ -175,6 +177,11 @@
       if (!e) { e = document.createElement('div'); e.id = 'xmasEv'; ev.appendChild(e); }
       var w = Math.round(ev.getBoundingClientRect().width) + 12;
       e.innerHTML = ''; e.appendChild(drawGarland(w, 44, 19));
+      ['l', 'r'].forEach(function (side, i) {
+        var d = document.createElement('div'); d.className = 'xmas-drape xmas-drape-' + side;
+        d.appendChild(drawGarland(Math.min(170, Math.round(ev.getBoundingClientRect().height * .3)), 40, 31 + i * 17, true));
+        e.appendChild(d);
+      });
     }
   }
   function startGarlands() {
@@ -199,7 +206,11 @@
     '#xmasTop{position:absolute;left:0;right:0;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}' +
     
     '#xmasEv{position:absolute;left:-6px;right:-6px;top:-30px;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}' +
-    '@media (prefers-reduced-motion: reduce){.xmas-hat{animation:none}}';
+    '.xmas-drape{position:absolute;top:8px;transform-origin:50% 0;animation:xmasDrape 4.5s ease-in-out infinite}' +
+    '.xmas-drape-l{left:-22px;--a:6deg}' +
+    '.xmas-drape-r{right:-22px;--a:-6deg;animation-delay:-2.2s}' +
+    '@keyframes xmasDrape{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) * .2))}}' +
+    '@media (prefers-reduced-motion: reduce){.xmas-hat,.xmas-drape{animation:none}}';
   (document.head || document.documentElement).appendChild(css);
 
   /* ---------- snowfall ---------- */
