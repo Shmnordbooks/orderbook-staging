@@ -42,34 +42,117 @@
   }
 
 
-  /* ---------- garlands with classic baubles (main menu) ---------- */
-  var BALLS = [['#e0213a','#8e0f20'],['#f5c542','#a8780a'],['#d9dde3','#7d8590'],['#1f7a3a','#0c3f1c'],['#2a6fdb','#123a7d']];
-  var gid = 0;
-  function garlandSVG(W, H, span, dip, rBall, strLen) {
-    var n = Math.max(2, Math.round(W / span)), seg = W / n, id = 'xg' + (gid++);
-    var defs = '<defs>' + BALLS.map(function (b, i) {
-      return '<radialGradient id="' + id + 'b' + i + '" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="' + b[0] + '"/><stop offset="1" stop-color="' + b[1] + '"/></radialGradient>';
-    }).join('') + '</defs>';
-    var rope = 'M0,4', i;
-    for (i = 0; i < n; i++) rope += ' Q' + (seg * i + seg / 2).toFixed(1) + ',' + (4 + dip * 2) + ' ' + (seg * (i + 1)).toFixed(1) + ',4';
-    var out = '<svg class="xmas-g" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + defs +
-      '<path d="' + rope + '" fill="none" stroke="#1e5a2e" stroke-width="' + (rBall > 6 ? 5 : 3.5) + '" stroke-linecap="round"/>' +
-      '<path d="' + rope + '" fill="none" stroke="#3f9a55" stroke-width="' + (rBall > 6 ? 2 : 1.4) + '" stroke-dasharray="2 5" stroke-linecap="round"/>';
-    var k = 0;
-    function ball(x, y, len, r) {
-      var c = k++ % BALLS.length, delay = (-(k * 0.37) % 3).toFixed(2);
-      out += '<g class="xmas-b" style="transform-origin:' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px;animation-delay:' + delay + 's">' +
-        '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (y + len).toFixed(1) + '" stroke="#c9a227" stroke-width="1"/>' +
-        '<rect x="' + (x - r * .32).toFixed(1) + '" y="' + (y + len - 1).toFixed(1) + '" width="' + (r * .64).toFixed(1) + '" height="' + (r * .4).toFixed(1) + '" rx="1" fill="#d4af37"/>' +
-        '<circle cx="' + x.toFixed(1) + '" cy="' + (y + len + r * .3 + r).toFixed(1) + '" r="' + r + '" fill="url(#' + id + 'b' + c + ')"/></g>';
+  /* ---------- pine garlands with red & white baubles, berries, cones and fairy lights ---------- */
+  function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+  var lightSets = [];
+  function drawGarland(W, H, seed) {
+    var R = rng(seed), dpr = Math.min(window.devicePixelRatio || 1, 2), s = H / 80;
+    var wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px';
+    var c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; c.style.cssText = 'width:' + W + 'px;height:' + H + 'px;display:block';
+    var L = document.createElement('canvas'); L.width = c.width; L.height = c.height; L.style.cssText = c.style.cssText + ';position:absolute;left:0;top:0';
+    wrap.appendChild(c); wrap.appendChild(L);
+    var x = c.getContext('2d'); x.scale(dpr, dpr);
+    function cy(px) { return H * .46 + Math.sin(px / (W / 3.2) * Math.PI) * 3 * s; }
+    var greens = ['#0d3a1c', '#124a24', '#185a2c', '#1f6a34', '#2b7a3e', '#3a8a48'];
+    function cluster(px, py, len, n, cols, w) {
+      for (var i = 0; i < n; i++) {
+        var a = R() * Math.PI * 2, l = len * (.55 + R() * .6);
+        x.strokeStyle = cols[(R() * cols.length) | 0]; x.lineWidth = w * (.7 + R() * .6); x.lineCap = 'round';
+        x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l * .8); x.stroke();
+      }
     }
-    for (i = 0; i < n; i++) {
-      var x0 = seg * i;
-      ball(x0 + seg / 2, 4 + dip, strLen, rBall);                       /* big one at the bottom of the swag */
-      ball(x0 + seg * .22, 4 + dip * .62, strLen * .45, rBall * .62);   /* small ones on the sides */
-      ball(x0 + seg * .78, 4 + dip * .62, strLen * .45, rBall * .62);
+    var i, px;
+    /* back layer of branches */
+    for (px = -10; px < W + 10; px += 2.2 * s) {
+      var off = (R() - .5) * H * .5;
+      cluster(px, cy(px) + off, 18 * s, 14, greens.slice(0, 4), 1.4 * s);
     }
-    return out + '</svg>';
+    /* mid layer, lighter */
+    for (px = -10; px < W + 10; px += 3.4 * s) cluster(px, cy(px) + (R() - .5) * H * .4, 15 * s, 10, greens.slice(2), 1.2 * s);
+    /* frosted tips */
+    for (px = 0; px < W; px += 9 * s) cluster(px, cy(px) + (R() - .5) * H * .55, 9 * s, 4, ['#a9c7b0', '#cfe0d3'], .9 * s);
+    /* pine cones */
+    for (px = 30 * s + R() * 40 * s; px < W; px += 140 * s + R() * 120 * s) {
+      var qx = px, qy = cy(px) + (R() - .5) * H * .3, rx = 6 * s, ry = 10 * s, rot = (R() - .5) * 1.6;
+      x.save(); x.translate(qx, qy); x.rotate(rot);
+      for (var k = 0; k < 14; k++) {
+        var ty = -ry + (k / 13) * ry * 2, tw = rx * Math.sin(Math.PI * (k + 1) / 15);
+        x.fillStyle = k % 2 ? '#6b4423' : '#87562b';
+        x.beginPath(); x.ellipse(0, ty, tw, 2.2 * s, 0, 0, Math.PI * 2); x.fill();
+      }
+      x.restore();
+    }
+    /* baubles: mostly red, some white; shiny, glitter and matte */
+    var balls = [], bx = 8 * s + R() * 10 * s;
+    while (bx < W + 20 * s) {
+      var r = (13 + R() * 9) * s, white = R() < .32, kind = R();
+      balls.push({ x: bx, y: cy(bx) + (R() - .5) * H * .28, r: r, white: white, kind: kind });
+      bx += r * (1.35 + R() * .9);
+    }
+    balls.sort(function (p, q) { return p.r - q.r; });
+    balls.forEach(function (b) {
+      var base = b.white ? ['#ffffff', '#e8eaee', '#b9bec7'] : ['#ff5a5f', '#d0142c', '#7a0614'];
+      var g = x.createRadialGradient(b.x - b.r * .35, b.y - b.r * .4, b.r * .1, b.x, b.y, b.r);
+      g.addColorStop(0, base[0]); g.addColorStop(.45, base[1]); g.addColorStop(1, base[2]);
+      x.fillStyle = g; x.beginPath(); x.arc(b.x, b.y, b.r, 0, Math.PI * 2); x.fill();
+      x.save(); x.beginPath(); x.arc(b.x, b.y, b.r, 0, Math.PI * 2); x.clip();
+      if (b.kind < .45) {                                         /* glitter */
+        for (var t = 0; t < b.r * b.r * .9; t++) {
+          var ga = R() * Math.PI * 2, gr = Math.sqrt(R()) * b.r;
+          x.fillStyle = R() < .5 ? (b.white ? 'rgba(255,255,255,.95)' : 'rgba(255,170,170,.7)') : (b.white ? 'rgba(150,160,175,.45)' : 'rgba(90,0,10,.45)');
+          x.fillRect(b.x + Math.cos(ga) * gr, b.y + Math.sin(ga) * gr, .9 * s, .9 * s);
+        }
+      } else if (b.kind < .7) {                                   /* faceted / striped shiny */
+        x.strokeStyle = b.white ? 'rgba(180,186,196,.6)' : 'rgba(120,0,15,.45)'; x.lineWidth = 1 * s;
+        for (var st = -3; st <= 3; st++) { x.beginPath(); x.ellipse(b.x, b.y, Math.abs(st) * b.r / 3.2 + .1, b.r, 0, 0, Math.PI * 2); x.stroke(); }
+      }
+      x.restore();
+      var sh = x.createRadialGradient(b.x - b.r * .38, b.y - b.r * .42, 0, b.x - b.r * .38, b.y - b.r * .42, b.r * .45);
+      sh.addColorStop(0, 'rgba(255,255,255,.85)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = sh; x.beginPath(); x.arc(b.x, b.y, b.r, 0, Math.PI * 2); x.fill();
+    });
+    /* berry clusters */
+    for (px = 20 * s + R() * 30 * s; px < W; px += 55 * s + R() * 70 * s) {
+      var cx0 = px, cy0 = cy(px) + (R() - .5) * H * .5;
+      for (var bb = 0; bb < 5 + (R() * 4 | 0); bb++) {
+        var ex = cx0 + (R() - .5) * 12 * s, ey = cy0 + (R() - .5) * 10 * s, er = 2.6 * s + R() * 1.2 * s;
+        var eg = x.createRadialGradient(ex - er * .4, ey - er * .4, 0, ex, ey, er);
+        eg.addColorStop(0, '#ff6b6b'); eg.addColorStop(1, '#8b0010');
+        x.fillStyle = eg; x.beginPath(); x.arc(ex, ey, er, 0, Math.PI * 2); x.fill();
+      }
+    }
+    /* front needles so the baubles sit inside the garland */
+    for (px = -10; px < W + 10; px += 7 * s) {
+      var fy = cy(px) + (R() < .5 ? -1 : 1) * H * (.22 + R() * .2);
+      cluster(px, fy, 12 * s, 8, greens.slice(1, 5), 1.2 * s);
+    }
+    /* fairy light positions */
+    var lights = [];
+    for (px = 6 * s; px < W; px += 16 * s + R() * 14 * s) lights.push({ x: px, y: cy(px) + (R() - .5) * H * .62, r: (2 + R() * 1.2) * s, ph: R() * 6.28, sp: .8 + R() * 1.6 });
+    lightSets.push({ ctx: L.getContext('2d'), w: W, h: H, dpr: dpr, lights: lights });
+    return wrap;
+  }
+  var lightsRaf = 0;
+  function runLights() {
+    if (lightsRaf) return;
+    var last = 0;
+    function frame(t) {
+      lightsRaf = requestAnimationFrame(frame);
+      if (t - last < 66) return; last = t;                         /* ~15 fps is plenty for a twinkle */
+      lightSets = lightSets.filter(function (set) { return set.ctx.canvas.isConnected; });
+      lightSets.forEach(function (set) {
+        var x = set.ctx; x.setTransform(set.dpr, 0, 0, set.dpr, 0, 0); x.clearRect(0, 0, set.w, set.h);
+        set.lights.forEach(function (l) {
+          var a = reduce ? .9 : .55 + .45 * Math.sin(t / 1000 * set.lights.length / set.lights.length * l.sp * 3 + l.ph);
+          var g = x.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 4);
+          g.addColorStop(0, 'rgba(255,236,170,' + a + ')'); g.addColorStop(.3, 'rgba(255,200,90,' + a * .45 + ')'); g.addColorStop(1, 'rgba(255,190,80,0)');
+          x.fillStyle = g; x.beginPath(); x.arc(l.x, l.y, l.r * 4, 0, Math.PI * 2); x.fill();
+          x.fillStyle = 'rgba(255,250,225,' + Math.min(1, a + .2) + ')'; x.beginPath(); x.arc(l.x, l.y, l.r * .7, 0, Math.PI * 2); x.fill();
+        });
+      });
+      if (!lightSets.length) { cancelAnimationFrame(lightsRaf); lightsRaf = 0; }
+    }
+    lightsRaf = requestAnimationFrame(frame);
   }
   function garlands() {
     var bar = document.querySelector('#coverPage .cover-topbar');
@@ -83,24 +166,24 @@
         var er = evp.getBoundingClientRect();
         if (er.width && er.left > cp.width * .5) W = Math.round(er.left - cp.left - 24);
       }
-      g.style.top = Math.round(br.bottom - cp.top - 6) + 'px';
-      g.innerHTML = garlandSVG(W, small ? 60 : 90, small ? 150 : 240, small ? 14 : 22, small ? 7 : 10, small ? 14 : 22);
+      g.style.top = Math.round(br.bottom - cp.top - 2) + 'px';
+      g.innerHTML = ''; g.appendChild(drawGarland(W, small ? 56 : 84, 7));
     }
     var ev = document.getElementById('evPanel');
     if (ev) {
       var e = document.getElementById('xmasEv');
       if (!e) { e = document.createElement('div'); e.id = 'xmasEv'; ev.appendChild(e); }
-      var w = Math.round(ev.getBoundingClientRect().width);
-      e.innerHTML = garlandSVG(w, 46, 68, 9, 5.5, 9);
+      var w = Math.round(ev.getBoundingClientRect().width) + 12;
+      e.innerHTML = ''; e.appendChild(drawGarland(w, 44, 19));
     }
   }
   function startGarlands() {
     if (!document.getElementById('coverPage')) return;
-    garlands();
+    garlands(); runLights();
     var tries = 0, iv = setInterval(function () {               /* the events panel is built by its own script */
-      if (document.getElementById('evPanel') || ++tries > 40) { clearInterval(iv); garlands(); }
+      if (document.getElementById('evPanel') || ++tries > 40) { clearInterval(iv); garlands(); runLights(); }
     }, 250);
-    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(garlands, 150); });
+    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { garlands(); runLights(); }, 150); });
   }
 
   /* ---------- styles ---------- */
@@ -114,11 +197,9 @@
     '#xmasToggle:hover{opacity:1}' +
     '#xmasToggle.off{text-decoration:line-through;opacity:.35}' +
     '#xmasTop{position:absolute;left:0;right:0;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}' +
-    '#xmasTop svg,#xmasEv svg{display:block;overflow:visible}' +
-    '#xmasEv{position:absolute;left:0;right:0;top:-33px;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}' +
-    '.xmas-b{animation:xmasSwing 3s ease-in-out infinite}' +
-    '@keyframes xmasSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}' +
-    '@media (prefers-reduced-motion: reduce){.xmas-hat,.xmas-b{animation:none}}';
+    
+    '#xmasEv{position:absolute;left:-6px;right:-6px;top:-30px;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}' +
+    '@media (prefers-reduced-motion: reduce){.xmas-hat{animation:none}}';
   (document.head || document.documentElement).appendChild(css);
 
   /* ---------- snowfall ---------- */
