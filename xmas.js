@@ -311,11 +311,47 @@
     box.innerHTML = ''; box.appendChild(c);
   }
 
+
+  /* ---------- Santa hat on the top-left corner of the Shimano logo, on every page ---------- */
+  function findLogo() {
+    var sels = ['.shimano-logo', '.header-logo', '.logo', '.cover-topbar-left img'];
+    for (var i = 0; i < sels.length; i++) {
+      var list = document.querySelectorAll(sels[i]);
+      for (var j = 0; j < list.length; j++) {
+        var rr = list[j].getBoundingClientRect();
+        if (rr.width > 40 && rr.height > 12 && rr.top < 200 && rr.bottom > 0) return list[j];
+      }
+    }
+    return null;
+  }
+  function logoHat() {
+    var h = document.createElement('span');
+    h.className = 'xmas-hat xmas-logohat';
+    h.innerHTML = HAT; h.style.display = 'none';
+    document.body.appendChild(h);
+    var raf = 0;
+    function place() {                                   /* pages switch between a cover and the catalog: find the visible logo each time */
+      raf = 0;
+      var logo = findLogo();
+      if (!logo) { h.style.display = 'none'; return; }
+      var r = logo.getBoundingClientRect(), size = Math.max(22, Math.min(46, r.height * 1.05));
+      h.style.width = size + 'px'; h.style.height = size * .875 + 'px';
+      h.style.left = (r.left - size * .38) + 'px'; h.style.top = Math.max(0, r.top - size * .6) + 'px';
+      h.style.display = '';
+    }
+    function later() { if (!raf) raf = requestAnimationFrame(place); }
+    place();
+    addEventListener('scroll', later, true); addEventListener('resize', later); addEventListener('load', later);
+    document.addEventListener('click', function () { setTimeout(later, 50); setTimeout(later, 600); }, true);
+    setInterval(later, 1500);
+  }
+
   /* ---------- styles ---------- */
   var css = document.createElement('style');
   css.textContent =
     '.xmas-hat{position:absolute;left:-.2em;top:-.4em;width:.72em;height:.63em;transform:rotate(-24deg);transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:xmasHat 3.5s ease-in-out infinite;}' +
     '.xmas-hat svg{width:100%;height:100%;display:block}' +
+    '.xmas-logohat{position:fixed;font-size:16px;z-index:2147482000}' +
     '@keyframes xmasHat{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-18deg)}}' +
     '#xmasSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000;transition:opacity 1.2s ease}' +
     '#xmasToggle{position:fixed;left:14px;bottom:14px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(4,16,31,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s}' +
@@ -389,7 +425,7 @@
     document.body.appendChild(b);
   }
 
-  function start() { addHat(); startGarlands(); toggle(); snow(); }
+  function start() { addHat(); logoHat(); startGarlands(); toggle(); snow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
