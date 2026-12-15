@@ -84,10 +84,13 @@
       x.restore();
     }
     /* baubles: mostly red, some white; shiny, glitter and matte */
-    var balls = [], bx = 8 * s + R() * 10 * s;
-    while (bx < W + 20 * s) {
-      var r = (13 + R() * 9) * s, white = R() < .32, kind = R();
-      balls.push({ x: bx, y: cy(bx) + (R() - .5) * H * .28, r: r, white: white, kind: kind });
+    var balls = [], bx = 24 * s;
+    while (true) {                                               /* every bauble stays whole inside the garland */
+      var r = Math.min((13 + R() * 9) * s, H / 2 - 2), white = R() < .32, kind = R();
+      if (bx - r < 1) bx = r + 1;
+      if (bx + r > W - 1) break;
+      var by = Math.max(r + 1, Math.min(H - r - 1, cy(bx) + (R() - .5) * H * .28));
+      balls.push({ x: bx, y: by, r: r, white: white, kind: kind });
       bx += r * (1.35 + R() * .9);
     }
     balls.sort(function (p, q) { return p.r - q.r; });
@@ -171,17 +174,30 @@
       var menuTop = hat ? hat.getBoundingClientRect().top : (blk ? blk.getBoundingClientRect().top : 0);
       if (menuTop) room = menuTop - cp.top - top - 6;
       var H = Math.max(30, Math.min(small ? 56 : 84, Math.round(room)));
-      /* stop before the events panel only when it reaches up into the garland's row */
-      var evp = document.getElementById('evPanel');
+      /* events panel: if it reaches up into the garland's row, the garland ends at its left edge;
+         if it sits lower, the garland runs over it and pours down both sides onto the panel's own garland */
+      var evp = document.getElementById('evPanel'), drop = null;
       if (evp && !small) {
         var er = evp.getBoundingClientRect();
-        if (er.width && er.left > cp.width * .5 && er.top - 32 < cp.top + top + H) W = Math.round(er.left - cp.left + 10);
+        if (er.width && er.left > cp.width * .5) {
+          var gMid = cp.top + top + H * .5;
+          if (er.top - 20 < gMid) W = Math.round(er.left - cp.left + 14);
+          else drop = { l: Math.round(er.left - cp.left), r: Math.round(er.right - cp.left), len: Math.round(er.top - gMid + 10) };
+        }
       }
-      var key = W + 'x' + H + '@' + Math.round(top);
+      var key = W + 'x' + H + '@' + Math.round(top) + (drop ? '/' + drop.l + ',' + drop.r + ',' + drop.len : '');
       if (key !== lastTop) {
         lastTop = key;
         g.style.top = Math.round(top) + 'px';
         g.innerHTML = ''; g.appendChild(drawGarland(W, H, 7));
+        if (drop && drop.len > 12) {
+          [drop.l, drop.r].forEach(function (px, i) {
+            var d = document.createElement('div'); d.className = 'xmas-pour';
+            d.style.left = (px - 20) + 'px'; d.style.top = Math.round(H * .5) + 'px';
+            d.appendChild(drawGarland(Math.max(40, drop.len), 40, 53 + i * 11, true));
+            g.appendChild(d);
+          });
+        }
       }
     }
     var ev = document.getElementById('evPanel');
@@ -284,6 +300,7 @@
     '#xmasTop{position:absolute;left:0;right:0;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}' +
     
     '#xmasEv{position:absolute;left:-6px;right:-6px;top:-30px;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}' +
+    '.xmas-pour{position:absolute;z-index:-1}' +
     '.xmas-drape{position:absolute;top:8px;transform-origin:50% 0;animation:xmasDrape 4.5s ease-in-out infinite}' +
     '.xmas-drape-l{left:-22px;--a:6deg}' +
     '.xmas-drape-r{right:-22px;--a:-6deg;animation-delay:-2.2s}' +
