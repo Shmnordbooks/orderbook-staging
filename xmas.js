@@ -245,7 +245,7 @@
   var driftKey = '';
   function drifts() {
     var cpEl = document.getElementById('coverPage'); if (!cpEl) return;
-    var r = cpEl.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(Math.min(90, Math.max(46, r.height * .085)));
+    var r = cpEl.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(Math.min(100, Math.max(50, r.height * .095)));
     if (W + 'x' + H === driftKey) return; driftKey = W + 'x' + H;
     var box = document.getElementById('xmasDrift');
     if (!box) { box = document.createElement('div'); box.id = 'xmasDrift'; cpEl.appendChild(box); }
@@ -254,36 +254,60 @@
     var x = c.getContext('2d'); x.scale(dpr, dpr);
     var R = rng(41);
     var piles = W < 800 ? [[.03, .97]] : [[.05, .36], [.66, .95]];
-    piles.forEach(function (pl) {
-      var x0 = pl[0] * W, x1 = pl[1] * W, n = Math.max(8, Math.round((x1 - x0) / 55)), pts = [];
-      for (var i = 0; i <= n; i++) {
-        var t = i / n, edge = Math.pow(Math.sin(Math.PI * t), .6);          /* low at both ends */
-        var hill = i % 2 ? .35 + R() * .3 : .75 + R() * .25;                /* alternate peaks and dips: wavy */
-        pts.push([x0 + (x1 - x0) * t + (R() - .5) * 18, H - edge * hill * (H - 6)]);
+    /* height fields: 3 layers (back, middle, front), several sine octaves each, faded out at the pile ends */
+    function layer(seed, amp, base) {
+      var r = rng(seed), oct = [[140, .5], [58, .42], [25, .16], [11, .05]].map(function (o) { return [o[0] * (.8 + r() * .4), o[1], r() * 6.28]; });
+      var h = new Float32Array(W);
+      for (var px = 0; px < W; px++) {
+        var env = 0;
+        piles.forEach(function (pl) {
+          var x0 = pl[0] * W, x1 = pl[1] * W, t = (px - x0) / (x1 - x0);
+          if (t > -.06 && t < 1.06) env = Math.max(env, Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, t * .94 + .03)))), .55));
+        });
+        if (!env) continue;
+        var v = base;
+        for (var i = 0; i < oct.length; i++) v += oct[i][1] * Math.sin(px / oct[i][0] + oct[i][2]);
+        h[px] = Math.max(0, env * amp * (.55 + .45 * v));
       }
-      function shape(dy) {
-        x.beginPath(); x.moveTo(x0 - 30, H + 2); x.lineTo(pts[0][0], pts[0][1] + dy);
-        for (var i = 0; i < pts.length - 1; i++) {
-          var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2 + dy;
-          x.quadraticCurveTo(pts[i][0], pts[i][1] + dy, mx, my);
-        }
-        x.quadraticCurveTo(pts[n][0], pts[n][1] + dy, x1 + 30, H + 2); x.closePath();
+      return h;
+    }
+    var Hs = H - 4;
+    var layers = [layer(7, Hs * .95, .62), layer(23, Hs * .74, .55), layer(61, Hs * .5, .5)];   /* back → front */
+    var img = x.createImageData(W * dpr, H * dpr), D = img.data, PW = W * dpr, PH = H * dpr;
+    for (var py = 0; py < PH; py++) {
+      var yy = py / dpr, fromBottom = H - yy;
+      for (var qx = 0; qx < PW; qx++) {
+        var xx = Math.min(W - 1, (qx / dpr) | 0), L = -1;
+        for (var k = 2; k >= 0; k--) if (layers[k][xx] > fromBottom) { L = k; break; }
+        if (L < 0) continue;
+        var hl = layers[L], top = hl[xx], under = top - fromBottom;                /* px below the surface */
+        var slope = (hl[Math.min(W - 1, xx + 2)] - hl[Math.max(0, xx - 2)]) / 4;  /* >0: faces left, toward the light */
+        var lit = .8 + .6 * Math.max(-1, Math.min(1, slope * 2.2));
+        var depth = Math.min(1, under / Math.max(8, top));
+        var shade = Math.max(0, Math.min(1, lit - depth * .28 - (2 - L) * .07));
+        /* contact shadow on a back layer just under the front layer's edge */
+        if (L < 2) { var fh = layers[L + 1][xx]; if (fh > 0 && fromBottom - fh < 10 && fromBottom > fh) shade -= .1 * Math.pow(1 - (fromBottom - fh) / 10, 2); }
+        if (under < 1.6) shade = Math.min(1.08, shade + .18);                     /* bright rim */
+        var n = (R() - .5) * 6;
+        var rr = 150 + 105 * shade + n, gg = 176 + 80 * shade + n, bb = 214 + 44 * shade + n;
+        if (R() < .0016 && under > 2) { rr = gg = bb = 255; }                     /* glints */
+        var i4 = (py * PW + qx) * 4;
+        D[i4] = Math.min(255, rr); D[i4 + 1] = Math.min(255, gg); D[i4 + 2] = Math.min(255, bb);
+        var behind = (L > 0 && layers[L - 1][xx] > fromBottom) || (L > 1 && layers[L - 2][xx] > fromBottom);                       /* another layer behind: keep it opaque */
+        D[i4 + 3] = behind ? 255 : Math.round(255 * Math.min(1, under * 1.2 + .25)); /* soft top edge */
       }
-      /* shadow layer behind, then the bright snow, then a soft top highlight */
-      shape(6); x.fillStyle = 'rgba(150,180,215,.55)'; x.fill();
-      shape(0);
-      var g = x.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef4fb'); g.addColorStop(1, '#c9d9ea');
-      x.fillStyle = g; x.fill();
-      x.save(); shape(0); x.clip();
-      x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 3; shape(1.5); x.stroke();
-      for (var k = 0; k < (x1 - x0) / 3; k++) {                         /* sparkles */
-        var sx = x0 + R() * (x1 - x0), sy = R() * H;
-        x.fillStyle = 'rgba(255,255,255,' + (.5 + R() * .5) + ')'; x.fillRect(sx, sy, 1.3, 1.3);
-        if (R() < .08) { x.fillStyle = 'rgba(170,205,255,.9)'; x.fillRect(sx + 2, sy + 1, 1.4, 1.4); }
-      }
-      x.restore();
-    });
+    }
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.putImageData(img, 0, 0);
+    /* a few star-shaped sparkles */
+    x.scale(dpr, dpr);
+    for (var sp = 0; sp < W / 45; sp++) {
+      var sx = R() * W | 0, f = layers[2][sx] || layers[1][sx] || layers[0][sx];
+      if (!f || f < 10) continue;
+      var sy = H - f + 3 + R() * f * .5, ln = 1.5 + R() * 2.5;
+      x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = .7;
+      x.beginPath(); x.moveTo(sx - ln, sy); x.lineTo(sx + ln, sy); x.moveTo(sx, sy - ln); x.lineTo(sx, sy + ln); x.stroke();
+    }
     box.innerHTML = ''; box.appendChild(c);
   }
 
@@ -305,7 +329,7 @@
     '.xmas-drape-l{left:-22px;--a:6deg}' +
     '.xmas-drape-r{right:-22px;--a:-6deg;animation-delay:-2.2s}' +
     '@keyframes xmasDrape{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a) * .2))}}' +
-    '#xmasDrift{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;filter:drop-shadow(0 -2px 6px rgba(0,0,0,.25));transform-origin:50% 100%;animation:xmasDrift 6s ease-out both}' +
+    '#xmasDrift{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;filter:drop-shadow(0 -3px 8px rgba(0,0,0,.35));transform-origin:50% 100%;animation:xmasDrift 6s ease-out both}' +
     '@keyframes xmasDrift{from{transform:scaleY(.35);opacity:0}to{transform:scaleY(1);opacity:1}}' +
     '@media (prefers-reduced-motion: reduce){.xmas-hat,.xmas-drape,#xmasDrift{animation:none}}';
   (document.head || document.documentElement).appendChild(css);
