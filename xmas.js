@@ -185,12 +185,12 @@
           else drop = { l: Math.round(er.left - cp.left), r: Math.round(er.right - cp.left), len: Math.round(er.top - gMid + 10) };
         }
       }
-      var key = W + 'x' + H + '@' + Math.round(top) + (drop ? '/' + drop.l + ',' + drop.r + ',' + drop.len : '');
+      var key = W + 'x' + H + '@' + Math.round(top);
       if (key !== lastTop) {
         lastTop = key;
         g.style.top = Math.round(top) + 'px';
         g.innerHTML = ''; g.appendChild(drawGarland(W, H, 7));
-        if (drop && drop.len > 12) {
+        if (false && drop && drop.len > 12) {                  /* side pours switched off: they framed an empty box */
           [drop.l, drop.r].forEach(function (px, i) {
             var d = document.createElement('div'); d.className = 'xmas-pour';
             d.style.left = (px - 20) + 'px'; d.style.top = Math.round(H * .5) + 'px';
