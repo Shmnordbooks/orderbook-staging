@@ -156,33 +156,51 @@
     }
     lightsRaf = requestAnimationFrame(frame);
   }
+  var lastTop = '', lastEv = '';
   function garlands() {
-    var bar = document.querySelector('#coverPage .cover-topbar');
-    if (bar) {
+    var cpEl = document.getElementById('coverPage'), bar = document.querySelector('#coverPage .cover-topbar');
+    if (bar && cpEl) {
       var g = document.getElementById('xmasTop');
-      if (!g) { g = document.createElement('div'); g.id = 'xmasTop'; document.getElementById('coverPage').appendChild(g); }
-      var cp = document.getElementById('coverPage').getBoundingClientRect(), br = bar.getBoundingClientRect();
+      if (!g) { g = document.createElement('div'); g.id = 'xmasTop'; cpEl.appendChild(g); }
+      var cp = cpEl.getBoundingClientRect(), br = bar.getBoundingClientRect();
       var W = Math.round(cp.width), small = W < 800;
+      /* fit the garland in the space between the top bar and the menu (hat included), on any screen size */
+      var top = br.bottom - cp.top - 2, room = 84;
+      var hat = document.querySelector('#coverPage .xmas-hat'), blk = document.querySelector('#coverPage .cover-block');
+      var menuTop = hat ? hat.getBoundingClientRect().top : (blk ? blk.getBoundingClientRect().top : 0);
+      if (menuTop) room = menuTop - cp.top - top - 6;
+      var H = Math.max(30, Math.min(small ? 56 : 84, Math.round(room)));
+      /* stop before the events panel only when it reaches up into the garland's row */
       var evp = document.getElementById('evPanel');
-      if (evp && !small) {                                     /* stop the top garland before the events panel */
+      if (evp && !small) {
         var er = evp.getBoundingClientRect();
-        if (er.width && er.left > cp.width * .5) W = Math.round(er.left - cp.left + 10);
+        if (er.width && er.left > cp.width * .5 && er.top - 32 < cp.top + top + H) W = Math.round(er.left - cp.left + 10);
       }
-      g.style.top = Math.round(br.bottom - cp.top - 2) + 'px';
-      g.innerHTML = ''; g.appendChild(drawGarland(W, small ? 56 : 84, 7));
+      var key = W + 'x' + H + '@' + Math.round(top);
+      if (key !== lastTop) {
+        lastTop = key;
+        g.style.top = Math.round(top) + 'px';
+        g.innerHTML = ''; g.appendChild(drawGarland(W, H, 7));
+      }
     }
     var ev = document.getElementById('evPanel');
     if (ev) {
       var e = document.getElementById('xmasEv');
       if (!e) { e = document.createElement('div'); e.id = 'xmasEv'; ev.appendChild(e); }
-      var w = Math.round(ev.getBoundingClientRect().width) + 12;
-      e.innerHTML = ''; e.appendChild(drawGarland(w, 44, 19));
-      ['l', 'r'].forEach(function (side, i) {
-        var d = document.createElement('div'); d.className = 'xmas-drape xmas-drape-' + side;
-        d.appendChild(drawGarland(Math.min(170, Math.round(ev.getBoundingClientRect().height * .3)), 40, 31 + i * 17, true));
-        e.appendChild(d);
-      });
+      var r = ev.getBoundingClientRect(), w = Math.round(r.width) + 12;
+      var dl = Math.max(60, Math.min(170, Math.round(r.height * .3)));
+      var k2 = w + '/' + dl;
+      if (k2 !== lastEv) {
+        lastEv = k2;
+        e.innerHTML = ''; e.appendChild(drawGarland(w, 44, 19));
+        ['l', 'r'].forEach(function (side, i) {
+          var d = document.createElement('div'); d.className = 'xmas-drape xmas-drape-' + side;
+          d.appendChild(drawGarland(dl, 40, 31 + i * 17, true));
+          e.appendChild(d);
+        });
+      }
     }
+    runLights();
   }
   function startGarlands() {
     if (!document.getElementById('coverPage')) return;
@@ -190,7 +208,19 @@
     var tries = 0, iv = setInterval(function () {               /* the events panel is built by its own script */
       if (document.getElementById('evPanel') || ++tries > 40) { clearInterval(iv); garlands(); runLights(); }
     }, 250);
-    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { garlands(); runLights(); }, 150); });
+    var rt, later = function () { clearTimeout(rt); rt = setTimeout(garlands, 150); };
+    addEventListener('resize', later);
+    addEventListener('load', later);                                  /* the menu is sized by its own script */
+    if (window.ResizeObserver) {                                      /* events panel grows/shrinks with the page of events */
+      var ro = new ResizeObserver(later), watched = false;
+      var watch = setInterval(function () {
+        var ev = document.getElementById('evPanel'), blk = document.querySelector('#coverPage .cover-block');
+        if (ev && !watched) { ro.observe(ev); watched = true; }
+        if (blk) ro.observe(blk);
+        if (watched) clearInterval(watch);
+      }, 300);
+      setTimeout(function () { clearInterval(watch); }, 15000);
+    }
   }
 
   /* ---------- styles ---------- */
