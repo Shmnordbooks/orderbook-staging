@@ -104,7 +104,7 @@
     var rEtd = sumRow('ETD (backorder)', t.etd);
     var rVol = t.volumeSavings > 0 ? sumRow('Volume discount ' + PR.pctLabel(t.tier.pct) + ' on shippable amount', -t.volumeSavings) : -1;
     var rNet = t.volumeSavings > 0 ? sumRow('Shippable amount after ' + PR.pctLabel(t.tier.pct) + ' discount', t.available) : -1;
-    var rGrand = t.volumeSavings > 0 ? sumRow('ORDER TOTAL after discount (sum of lines)', t.grand) : -1;
+    var rGrand = -1;   // bottom 'order total after discount' row removed (confusing next to Shippable amount)
     var rSave = t.campaignSavings > 0 ? sumRow('Campaign savings (included in prices)', t.campaignSavings) : -1;
     rows[rTot][C['QTY']] = totQty;
     rows[rTot][C['Weight (kg)']] = anyKg ? Math.round(totKg * 100) / 100 : '';
