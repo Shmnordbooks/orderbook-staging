@@ -314,6 +314,8 @@
   max-height: none !important;
 }
 .sidebar::-webkit-scrollbar { display: none !important; }
+/* keep the header (logo, date, search) clear of the fixed 160px sidebar */
+@media (min-width: 769px) { body > header, header { padding-left: 184px !important; } }
 .main-content, .catalog-layout, .layout { margin-left: 160px !important; }
 
 .sidebar .cat-chip,
@@ -2503,6 +2505,6 @@ applyCatWave();
 })();
 </script>
 <script src="na-guard.js?v=1"></script>
-<script src="xmas.js?v=20261215o"></script>
+<script src="xmas.js?v=20261221a"></script>
 </body>
 </html>

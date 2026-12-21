@@ -340,6 +340,8 @@
   max-height: none !important;
 }
 .sidebar::-webkit-scrollbar { display: none !important; }
+/* keep the header (logo, date, search) clear of the fixed 160px sidebar */
+@media (min-width: 769px) { body > header, header { padding-left: 184px !important; } }
 
 /* Ana içerik — sidebar genişliği kadar sola margin */
 .main-content, .catalog-layout, .layout {
@@ -4129,6 +4131,6 @@ window.addEventListener('DOMContentLoaded',()=>{
 var a=document.getElementById('hModels'),b=document.getElementById('hSKUs');if(a)a.textContent=m;if(b)b.textContent=Object.keys(s).length;}catch(e){}})();
 </script>
 <script src="na-guard.js?v=1"></script>
-<script src="xmas.js?v=20261215o"></script>
+<script src="xmas.js?v=20261221a"></script>
 </body>
 </html>

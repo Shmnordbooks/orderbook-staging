@@ -253,7 +253,7 @@
     c.width = W * dpr; c.height = H * dpr; c.style.cssText = 'width:' + W + 'px;height:' + H + 'px;display:block';
     var x = c.getContext('2d'); x.scale(dpr, dpr);
     var R = rng(41);
-    var piles = W < 800 ? [[.03, .97]] : [[.05, .36], [.66, .95]];
+    var piles = W < 800 ? [[-.08, .37], [.63, 1.08]] : [[.05, .36], [.66, .95]];
     /* height fields: 3 layers (back, middle, front), several sine octaves each, faded out at the pile ends */
     function layer(seed, amp, base) {
       var r = rng(seed), oct = [[140, .5], [58, .42], [25, .16], [11, .05]].map(function (o) { return [o[0] * (.8 + r() * .4), o[1], r() * 6.28]; });
