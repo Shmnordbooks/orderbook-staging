@@ -97,7 +97,7 @@
     var last = rows.length - 1;
     rows.push(blank());
     var LT = C['Line Total'], LBL = C['Net Price'];
-    function sumRow(label, val) { var r = blank(); r[LBL] = label; r[LT] = Math.round(val * 100) / 100; rows.push(r); return rows.length - 1; }
+    function sumRow(label, val) { var r = blank(); r[C['List Price']] = label; r[LT] = Math.round(val * 100) / 100; rows.push(r); return rows.length - 1; }
     var availList = Math.round((t.available + t.volumeSavings) * 100) / 100;   // shippable at list / campaign prices
     var rTot = sumRow(t.volumeSavings > 0 ? 'ORDER TOTAL (list prices)' : 'ORDER TOTAL', availList + t.etd + t.other);
     var rAv = sumRow(t.volumeSavings > 0 ? 'Available (shippable), list prices' : 'Available (shippable)', availList);
@@ -106,6 +106,8 @@
     var rNet = t.volumeSavings > 0 ? sumRow('Shippable amount after ' + PR.pctLabel(t.tier.pct) + ' discount', t.available) : -1;
     var rGrand = -1;   // bottom 'order total after discount' row removed (confusing next to Shippable amount)
     var rSave = t.campaignSavings > 0 ? sumRow('Campaign savings (included in prices)', t.campaignSavings) : -1;
+    var rDisc = -1;   // disclaimer always right under the final amount
+    if (PR.disclaimer) { var rd = blank(); rd[0] = '*** ' + PR.disclaimer.replace(/^Prices and stock availability/, 'PRICES and STOCK AVAILABILITY'); rows.push(rd); rDisc = rows.length - 1; }
     rows[rTot][C['QTY']] = totQty;
     rows[rTot][C['Weight (kg)']] = anyKg ? Math.round(totKg * 100) / 100 : '';
 
@@ -113,7 +115,10 @@
     ws['!cols'] = [{ wch: 13 }, { wch: 20 }, { wch: 34 }, { wch: 26 }, { wch: 15 }, { wch: 6 }, { wch: 10 }, { wch: 16 },
       { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 15 }, { wch: 11 }, { wch: 12 }, { wch: 10 }];
     ws['!merges'] = [{ s: { r: 1, c: 0 }, e: { r: 1, c: NC - 1 } }, { s: { r: 2, c: 0 }, e: { r: 2, c: NC - 1 } }];
-    ws['!rows'] = []; ws['!rows'][1] = { hpt: 30 }; ws['!rows'][2] = { hpt: 40 };
+    // totals labels: merge List Price..Net Price so long labels are never cut off
+    for (var mr = last + 2; mr < rows.length; mr++) if (mr !== rDisc) ws['!merges'].push({ s: { r: mr, c: C['List Price'] }, e: { r: mr, c: LBL } });
+    if (rDisc > -1) ws['!merges'].push({ s: { r: rDisc, c: 0 }, e: { r: rDisc, c: NC - 1 } });
+    ws['!rows'] = []; ws['!rows'][1] = { hpt: 30 }; ws['!rows'][2] = { hpt: 40 }; if (rDisc > -1) ws['!rows'][rDisc] = { hpt: 22 };
     if (!ws['!sheetViews']) ws['!sheetViews'] = [{}];
     ws['!sheetViews'][0].showGridLines = false;
 
@@ -148,8 +153,12 @@
           if (r === rSave || r === rVol) { s.font.italic = true; s.font.color = { rgb: '0B8A5A' }; }
           if (r === rNet) { s.font.color = { rgb: '0B6B47' }; s.font.sz = 11; s.border = { top: { style: 'thin', color: { rgb: '0B8A5A' } } }; }
           if (r === rTot) s.border = { top: { style: 'thin', color: { rgb: '0082CA' } } };
-          if (c === LBL) s.alignment = { horizontal: 'right' };
+          if (c >= C['List Price'] && c <= LBL) s.alignment = { horizontal: 'right' };
           if (c === C['QTY'] || c === C['Weight (kg)']) s.alignment = { horizontal: 'center' };
+        }
+        if (r === rDisc) {
+          s = { font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '7A4B00' } }, fill: { fgColor: { rgb: 'FFF1C7' } },
+            alignment: { horizontal: 'left', vertical: 'center' }, border: { top: { style: 'thin', color: { rgb: 'E0A800' } }, bottom: { style: 'thin', color: { rgb: 'E0A800' } } } };
         }
         if (money.indexOf(c) > -1 && typeof ws[a].v === 'number' && r >= first) {
           ws[a].z = '"€"#,##0.00'; s.numFmt = '"€"#,##0.00'; s.alignment = { horizontal: 'right' };
