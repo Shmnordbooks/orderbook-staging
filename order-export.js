@@ -81,11 +81,12 @@
       if (p) {
         // volume discount is shown once on the shippable amount (totals), not per line;
         // campaign prices stay per line
-        var vol = ln.label && ln.label.indexOf('VOLUME') === 0;
+        // net price per line already includes the volume discount / campaign, so the dealer's
+        // prices can be entered as they are; the totals show the discount once more for clarity
         r[C['List Price']] = p.list;
-        r[C['Discount']] = vol ? '' : ln.label;
-        r[C['Net Price']] = vol ? p.list : ln.unit;
-        r[C['Line Total']] = vol ? Math.round(p.list * q * 100) / 100 : ln.total;
+        r[C['Discount']] = ln.label;
+        r[C['Net Price']] = ln.unit;
+        r[C['Line Total']] = ln.total;
         r[C['SRP']] = p.srp || '';
       } else {
         r[C['List Price']] = 'Price on request';
@@ -98,11 +99,12 @@
     var LT = C['Line Total'], LBL = C['Net Price'];
     function sumRow(label, val) { var r = blank(); r[LBL] = label; r[LT] = Math.round(val * 100) / 100; rows.push(r); return rows.length - 1; }
     var availList = Math.round((t.available + t.volumeSavings) * 100) / 100;   // shippable at list / campaign prices
-    var rTot = sumRow('ORDER TOTAL', availList + t.etd + t.other);
-    var rAv = sumRow('Available (shippable)', availList);
+    var rTot = sumRow(t.volumeSavings > 0 ? 'ORDER TOTAL (list prices)' : 'ORDER TOTAL', availList + t.etd + t.other);
+    var rAv = sumRow(t.volumeSavings > 0 ? 'Available (shippable), list prices' : 'Available (shippable)', availList);
     var rEtd = sumRow('ETD (backorder)', t.etd);
     var rVol = t.volumeSavings > 0 ? sumRow('Volume discount ' + PR.pctLabel(t.tier.pct) + ' on shippable amount', -t.volumeSavings) : -1;
     var rNet = t.volumeSavings > 0 ? sumRow('Shippable amount after ' + PR.pctLabel(t.tier.pct) + ' discount', t.available) : -1;
+    var rGrand = t.volumeSavings > 0 ? sumRow('ORDER TOTAL after discount (sum of lines)', t.grand) : -1;
     var rSave = t.campaignSavings > 0 ? sumRow('Campaign savings (included in prices)', t.campaignSavings) : -1;
     rows[rTot][C['QTY']] = totQty;
     rows[rTot][C['Weight (kg)']] = anyKg ? Math.round(totKg * 100) / 100 : '';
@@ -142,7 +144,7 @@
           if (r % 2 === 0) s.fill = { fgColor: { rgb: 'F6F8FA' } };
         }
         if (r > last + 1) {
-          s.font = { name: 'Arial', sz: 10, bold: r === rTot || r === rAv || r === rNet, color: { rgb: r === rSave ? '0B8A5A' : '222222' } };
+          s.font = { name: 'Arial', sz: 10, bold: r === rTot || r === rAv || r === rNet || r === rGrand, color: { rgb: r === rSave ? '0B8A5A' : '222222' } };
           if (r === rSave || r === rVol) { s.font.italic = true; s.font.color = { rgb: '0B8A5A' }; }
           if (r === rNet) { s.font.color = { rgb: '0B6B47' }; s.font.sz = 11; s.border = { top: { style: 'thin', color: { rgb: '0B8A5A' } } }; }
           if (r === rTot) s.border = { top: { style: 'thin', color: { rgb: '0082CA' } } };

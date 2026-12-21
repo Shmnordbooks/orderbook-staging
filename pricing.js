@@ -78,9 +78,9 @@
       else if (p.status === 'etd') t.etd += ln.total;
       else t.other += ln.total;
     });
-    if (t.tier && volBase) {   // discount is exactly pct of the shippable list value (no per-line rounding drift)
-      t.volumeSavings = r2(volBase * t.tier.pct);
-      t.available = r2(t.available - volNet + volBase - t.volumeSavings);
+    if (t.tier && volBase) {   // discount = list value minus the discounted line totals, so the lines add up exactly
+      t.volumeSavings = r2(volBase - volNet);
+      t.available = r2(t.available);
     }
     t.savings = t.campaignSavings + t.volumeSavings;
     t.grand = t.available + t.etd + t.other;
