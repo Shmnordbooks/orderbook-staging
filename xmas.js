@@ -356,6 +356,7 @@
     '#xmasSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000;transition:opacity 1.2s ease}' +
     '#xmasToggle{position:fixed;left:14px;bottom:14px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(4,16,31,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer;opacity:.55;transition:opacity .2s}' +
     '#xmasToggle:hover{opacity:1}' +
+    '@media (min-width:769px){#xmasToggle.beside{left:172px;bottom:46px}}' +
     '#xmasToggle.off{text-decoration:line-through;opacity:.35}' +
     '#xmasTop{position:absolute;left:0;right:0;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}' +
     
@@ -422,6 +423,7 @@
       if (off && c) c.remove(); else if (!off) snow();
     });
     sync();
+    if (document.querySelector('.sidebar') && !document.getElementById('coverPage')) b.classList.add('beside');   /* never cover menu rows */
     document.body.appendChild(b);
   }
 
