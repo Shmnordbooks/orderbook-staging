@@ -32,7 +32,11 @@
     var r = D.items[String(code || '').trim()];
     if (!r) return null;
     var status = normStatus(statusHint) || FLAG[r[2]] || 'unavailable';
-    var out = { list: r[0], srp: r[1], net: r[0], status: status, campaign: null, etd: (D.etd && D.etd[String(code).trim()]) || '' };
+    function fmtEtd(v) {   // 2027-01-15 -> 15 Jan 2027 (shoe pages store ISO dates)
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return v;
+      return (+m[3]) + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1] + ' ' + m[1];
+    }
+    var out = { list: r[0], srp: r[1], net: r[0], status: status, campaign: null, etd: fmtEtd((D.etd && D.etd[String(code).trim()]) || '') };
     if (r.length > 4 && status === 'available' && CAMP[r[3]]) {
       out.net = r[4];
       out.campaign = CAMP[r[3]];
