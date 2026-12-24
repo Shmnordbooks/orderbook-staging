@@ -1,0 +1,1053 @@
+{
+ "2027-01": {
+  "shoes": {
+   "grp": "RC910",
+   "name": "S-PHYRE SH-RC910",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/auavbd1zk9nbcfkk3bxl_b7aa6c24-6af9-4825-a429-2e98150c9da4.jpg?v=1794471692&width=640",
+   "desc": "The new flagship road shoe, built around SPD-SLR with the lowest stack height Shimano has ever made.",
+   "page": "shoes.html",
+   "local": "rc910.jpg",
+   "sell": "racers and riders moving to SPD-SLR."
+  },
+  "pedals": {
+   "grp": "PD-R9300",
+   "name": "DURA-ACE PD-R9300",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/tjgxdtib6le5dah9f2kp_589e31b9-c495-4a4a-81bc-6ca97577b057.jpg?v=1794470519&width=640",
+   "desc": "The first Dura-Ace SPD-SLR pedal, with a 12.5 mm stack, the lowest Shimano has produced.",
+   "page": "pedals.html",
+   "local": "r9300.jpg",
+   "sell": "road riders who want to keep their current SPD-SL shoes."
+  },
+  "lazer": {
+   "grp": "Sphere",
+   "name": "Lazer Sphere KinetiCore",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com/Shop/Artikel_KenmerkOptie/20250908_MY26_Sphere_KC_Black_Red_01.jpg&w=600",
+   "desc": "Multi-purpose helmet balancing aero looks and comfort: about 260 g, big front vents, built-in LED port.",
+   "page": "lazer.html",
+   "local": "sphere.jpg",
+   "sell": "riders who want one helmet for everything."
+  },
+  "pro": {
+   "codes": [
+    "PRSA0412",
+    "PRSA0413"
+   ],
+   "name": "PRO Stealth 3D Team saddle",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com/Shop/Artikel_KenmerkOptie/20250716_PRSA0412_Stealth_Team_3D_01.jpg&w=600",
+   "desc": "PRO's first 3D-printed saddle: three padding densities, carbon rails, from about 224 g.",
+   "page": "pro.html",
+   "local": "stealth3d.jpg",
+   "sell": "road riders ready to upgrade their saddle."
+  },
+  "focus": {
+   "title": "Easy add-ons at the counter",
+   "sub": "Four products that go well with almost any sale.",
+   "items": [
+    {
+     "code": "PRPU0102",
+     "name": "Floor Pump Team",
+     "desc": "Alloy barrel and base with a dual gauge.",
+     "sell": "Offer it with every new bike.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210217_PRPU0102_PRO%25202020_1.jpg&w=600",
+     "local": "pro-PRPU0102.jpg"
+    },
+    {
+     "code": "PRTL0131",
+     "name": "Mini Tool 13 Performance",
+     "desc": "13 functions in an alloy body. Fits the Smart bottle cage.",
+     "sell": "Show it together with the Smart cage.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210708_PRTL0131_01.jpg&w=600",
+     "local": "pro-PRTL0131.jpg"
+    },
+    {
+     "code": "PRTA0095",
+     "name": "Bar Tape Peaked Performance",
+     "desc": "2.5 mm EVA tape, also available in other colors.",
+     "sell": "Suggest it with every road bike service.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250714_PRTA0095_Peaked_Perform_Balck_01.jpg&w=600",
+     "local": "pro-PRTA0095.jpg"
+    },
+    {
+     "code": "PRBC0049",
+     "name": "Smart Bottle Cage",
+     "desc": "Bottle cage with built-in tire levers and room for a PRO mini tool.",
+     "sell": "A simple upgrade for any bike without a cage.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210707_PRBC0049_Smartcage_Base_Pose_01.jpg&w=600",
+     "local": "pro-PRBC0049.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "jHwKrah2BDo",
+   "title": "DEORE - Kickoff!"
+  },
+  "tip": {
+   "title": "One repair, three parts",
+   "text": "When a bike comes in for a new chain, check the cassette and the brake pads as well. Keeping all three on the shelf means the customer leaves with a finished bike instead of a second appointment."
+  },
+  "hero": "hero-dura-ace.jpg"
+ },
+ "2027-02": {
+  "shoes": {
+   "grp": "RX710",
+   "name": "Gravel shoe SH-RX710",
+   "desc": "New gravel race shoe with a carbon-reinforced midsole, taking its lead from the RX910.",
+   "sell": "gravel riders who want speed on mixed terrain.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/u5vw3lcvdtdhnarvqdw6_07b16f23-5e52-4df5-9f6a-77e089a650b4.jpg?v=1798100065&width=700",
+   "local": "rx710.jpg"
+  },
+  "pedals": {
+   "grp": "PD-M8220",
+   "name": "DEORE XT trail pedal PD-M8220",
+   "desc": "Wide SPD platform with four adjustable pins for steep, loose terrain.",
+   "sell": "trail riders who want support around the binding.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/imj3fcfbzveg4tsqppls_c5b8ffd0-c487-4fec-81c8-b56b63c63e4a.jpg?v=1798098650&width=700",
+   "local": "pd-m8220.jpg"
+  },
+  "lazer": {
+   "grp": "Cerro",
+   "name": "Lazer Cerro KinetiCore",
+   "desc": "Lightweight trail helmet with extended rear coverage, about 310 g.",
+   "sell": "trail and gravel riders.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20230608_MY2024_Cerro_Matte_Taupe_01.jpg&w=700",
+   "local": "lz-cerro.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRSA0405",
+    "PRSA0406"
+   ],
+   "name": "PRO Condor saddle",
+   "desc": "All-round short-nose saddle made with recycled materials and CrMo rails.",
+   "sell": "riders who want a comfortable upgrade at a fair price.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250911_PRSA0405_Condor_Black_01.jpg&w=700",
+   "local": "pro-PRSA0405.jpg"
+  },
+  "focus": {
+   "title": "Upgrade the cockpit",
+   "sub": "Easy upgrades your customers can feel on the first ride.",
+   "items": [
+    {
+     "code": "PRHA0617",
+     "name": "Vibe Aero Carbon Handlebar",
+     "desc": "Carbon road handlebar, 31.8 mm clamp.",
+     "sell": "Offer it with a stem and new bar tape.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20230920_PRHA0616_0615_0617_01.jpg&w=600",
+     "local": "pro-PRHA0617.jpg"
+    },
+    {
+     "code": "PRSS0561",
+     "name": "Vibe Superlight Stem",
+     "desc": "Road stem, available in several lengths.",
+     "sell": "Suggest it at every bike fit.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20220613_PRSS0559_PROVibeSuperlightStem_1.jpg&w=600",
+     "local": "pro-PRSS0561.jpg"
+    },
+    {
+     "code": "PRGP0120",
+     "name": "HeroDirt Team Grips",
+     "desc": "Lock-on MTB grips.",
+     "sell": "A quick upgrade for any mountain bike.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRGP0121_HERO_DIRT_TEAM_01.JPG&w=600",
+     "local": "pro-PRGP0120.jpg"
+    },
+    {
+     "code": "PRAC0247",
+     "name": "Stem Computer Mount",
+     "desc": "Alloy mount with adapter inserts.",
+     "sell": "Ask for the computer brand and add the mount.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250904_PRAC0247_PRO_Computer_Mount_01.jpg&w=600",
+     "local": "pro-PRAC0247.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "05FcJHUNbVo",
+   "title": "SHIMANO CUES for Recreational Road and Gravel Riding"
+  },
+  "tip": {
+   "title": "Offer the pedal with the shoe",
+   "text": "A customer who tries on cycling shoes also needs pedals and cleats that match. Keep one road set and one off-road set at the counter, so you can show all three parts together."
+  },
+  "hero": "banner-di2-2-poster.jpg"
+ },
+ "2027-03": {
+  "shoes": {
+   "grp": "RC503",
+   "name": "Road shoe SH-RC503",
+   "desc": "Single BOA L6 dial and a glass-fiber reinforced sole: a good balance of power and comfort.",
+   "sell": "enthusiast road riders buying their second pair.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/yhbcsq5ditpqts3swkev_208149a6-43f7-4dcf-890b-c6912b6bbc68.jpg?v=1798099568&width=700",
+   "local": "rc503.jpg"
+  },
+  "pedals": {
+   "grp": "PD-R7000",
+   "name": "105 pedal PD-R7000",
+   "desc": "Carbon composite SPD-SL pedal with an extra-wide platform, 265 g per pair.",
+   "sell": "road riders moving up from entry-level pedals.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/lgxbyzfb2mb8oa9ocwsy_525c0b81-162d-4306-bbfe-a2adb0ae807f.jpg?v=1798098707&width=700",
+   "local": "pd-r7000.jpg"
+  },
+  "lazer": {
+   "grp": "Tonic",
+   "name": "Lazer Tonic KinetiCore",
+   "desc": "Lightweight road helmet with 18 vents, about 240 g.",
+   "sell": "recreational road riders.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240426_LZH_R101_TONIC_KC_Stone_Blue_01.jpg&w=700",
+   "local": "lz-tonic.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRSA0380",
+    "PRSA0381"
+   ],
+   "name": "PRO Sirin Performance saddle",
+   "desc": "Road saddle designed for women, with a wide cut-out and stainless rails.",
+   "sell": "women who are not comfortable on their current saddle.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240708_PRSA0380_01.jpg&w=700",
+   "local": "pro-PRSA0380.jpg"
+  },
+  "focus": {
+   "title": "Pack, carry and store",
+   "sub": "For customers who travel, ride far or are short on space.",
+   "items": [
+    {
+     "code": "PRBA0049",
+     "name": "Bike Travel Case",
+     "desc": "Travel case with an internal frame.",
+     "sell": "Offer it to customers with a race abroad.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20191202_PRBA0049%2520travelbag.jpg&w=600",
+     "local": "pro-PRBA0049.jpg"
+    },
+    {
+     "code": "PRBA0072",
+     "name": "Saddlebag M Performance",
+     "desc": "0.6 liters, 420D nylon.",
+     "sell": "Fill it with a tube and a mini tool and sell the set.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20211011_PRBA0072_01.jpg&w=600",
+     "local": "pro-PRBA0072.jpg"
+    },
+    {
+     "code": "PRBT0020",
+     "name": "Storage Bottle 500 cc",
+     "desc": "Fits a bottle cage and keeps spares dry.",
+     "sell": "Good for bikes without room for a saddlebag.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20190709_PRBT0020.jpg&w=600",
+     "local": "pro-PRBT0020.jpg"
+    },
+    {
+     "code": "PRAC0237",
+     "name": "Bike Wall Mount",
+     "desc": "Holds the bike by the pedal.",
+     "sell": "For customers who store the bike at home.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210708_PRAC0237_01.jpg&w=600",
+     "local": "pro-PRAC0237.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "MYOzEPpph3o",
+   "title": "SHIMANO Chains: Checking for wear and tear"
+  },
+  "tip": {
+   "title": "Check the chain on every visit",
+   "text": "It takes a few seconds with a chain checker. A chain replaced in time protects the cassette and the chainrings, and customers remember who told them early."
+  },
+  "hero": "banner-cassettes-1-poster.jpg"
+ },
+ "2027-04": {
+  "shoes": {
+   "grp": "XC703",
+   "name": "XC shoe SH-XC703",
+   "desc": "Carbon composite sole, BOA closure and a grippy rubber outsole.",
+   "sell": "cross-country riders who race now and then.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/vufb9esnd4l5bumopyo4_c65a9cee-34f4-4284-b605-76fcd10fb827.jpg?v=1798100555&width=700",
+   "local": "xc703.jpg"
+  },
+  "pedals": {
+   "grp": "PD-M8100",
+   "name": "DEORE XT pedal PD-M8100",
+   "desc": "The benchmark XC pedal: aluminium body, chromoly axle, long-lasting.",
+   "sell": "every mountain biker who asks for one pedal that lasts.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/zptttpa9zkdusiblztgg_987906a3-0323-4509-82df-ef685ac78d8f.jpg?v=1798098631&width=700",
+   "local": "pd-m8100.jpg"
+  },
+  "lazer": {
+   "grp": "Cage",
+   "name": "Lazer Cage KinetiCore",
+   "desc": "Full-face MTB helmet with an integrated visor and extended rear coverage.",
+   "sell": "enduro and bike park riders.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250908_MY26_Cage_KC_Matte_White_Black_01.jpg&w=700",
+   "local": "lz-cage.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRHA0584"
+   ],
+   "name": "PRO Discover Aero handlebar",
+   "desc": "Carbon gravel handlebar with an aero shape, 31.8 mm clamp.",
+   "sell": "gravel riders building a faster bike.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRHA0584_585_586_%252001.JPG&w=700",
+   "local": "pro-PRHA0584.jpg"
+  },
+  "focus": {
+   "title": "Find the right saddle",
+   "sub": "Four PRO saddles for four types of rider.",
+   "items": [
+    {
+     "code": "PRSA0350",
+     "name": "Stealth Performance",
+     "desc": "Short race saddle with a wide cut-out and stainless rails.",
+     "sell": "For riders in a low, aggressive position.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210707_PRSA0350_Stealth_Performance_S21_01.jpg&w=700",
+     "local": "pro-PRSA0350.jpg"
+    },
+    {
+     "code": "PRSA0388",
+     "name": "Sirin Sport",
+     "desc": "Women's saddle with a wide cut-out.",
+     "sell": "Keep one on a test bike for customers to try.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250716_PRSA0388_Sirin_Sport_01.jpg&w=700",
+     "local": "pro-PRSA0388.jpg"
+    },
+    {
+     "code": "PRSA0372",
+     "name": "Enduro saddle",
+     "desc": "Off-road saddle for long days on rough trails.",
+     "sell": "Offer it with every enduro bike.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20230511_PRSA0372_3_Offroad_S_Enduro_01.jpg&w=700",
+     "local": "pro-PRSA0372.jpg"
+    },
+    {
+     "code": "PRSA0386",
+     "name": "Stealth Sport",
+     "desc": "The Stealth shape with CrMo rails.",
+     "sell": "The easy first upgrade.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240708_PRSA0386_01.jpg&w=700",
+     "local": "pro-PRSA0386.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "7hpS3_WQ9Vw",
+   "title": "SHIMANO Cassettes: Checking and cleaning your cassette"
+  },
+  "tip": {
+   "title": "Ask what hurts",
+   "text": "Most saddle sales start with one question: where does it hurt after an hour? Measure, show two widths and let the customer sit on both."
+  },
+  "hero": "banner-wheels-poster.jpg"
+ },
+ "2027-05": {
+  "shoes": {
+   "grp": "TR903",
+   "name": "Triathlon shoe SH-TR903",
+   "desc": "S-PHYRE triathlon shoe with one pull strap and a carbon sole.",
+   "sell": "triathletes who want faster transitions.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/iiwhgky0zdxqgu8bqstg_40e4267e-60c3-4f19-8797-8ea2c956575c.jpg?v=1798100284&width=700",
+   "local": "tr903.jpg"
+  },
+  "pedals": {
+   "grp": "PD-RS500",
+   "name": "Road pedal PD-RS500",
+   "desc": "SPD-SL pedal with light spring tension, easy to clip in and out.",
+   "sell": "riders buying their first clipless road pedals.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/de20w37zlklmilfk1lj4_39682e1e-7792-46b3-8f73-a29c3d2b787e.jpg?v=1798098747&width=700",
+   "local": "pd-rs500.jpg"
+  },
+  "lazer": {
+   "grp": "VOLANTE",
+   "name": "Lazer Volante KinetiCore",
+   "desc": "Time trial and triathlon helmet with a magnetic panoramic lens.",
+   "sell": "triathletes and time trial riders.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FMY2023_VOLANTE_KC_MATTE_WHITE_SILVER_01.JPG&w=700",
+   "local": "lz-volante.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRSA0352"
+   ],
+   "name": "PRO Stealth Team saddle",
+   "desc": "Short race saddle with a wide cut-out and carbon rails.",
+   "sell": "racers who spend hours in the drops.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210707_PRSA0352_Stealth_Team_Saddle_S21_01.jpg&w=700",
+   "local": "pro-PRSA0352.jpg"
+  },
+  "focus": {
+   "title": "Ready for triathlon",
+   "sub": "Small upgrades that make a road bike race-ready.",
+   "items": [
+    {
+     "code": "PRAB0076",
+     "name": "Clip-on J-Bend 45",
+     "desc": "Alloy aero extensions.",
+     "sell": "The first step from road bike to triathlon bike.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRAB0076_CLIP_ON_J_BEND_45_01.JPG&w=700",
+     "local": "pro-PRAB0076.jpg"
+    },
+    {
+     "code": "PRBC0009",
+     "name": "Triathlon Bottle Cage",
+     "desc": "Cage bracket that mounts behind the saddle.",
+     "sell": "For long-distance races.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210824_PRBC0009_Aerofuel-bracket.jpg&w=700",
+     "local": "pro-PRBC0009.jpg"
+    },
+    {
+     "code": "PRAC0128",
+     "name": "Race Number Holder",
+     "desc": "Clean, integrated number mount.",
+     "sell": "A small item for every race entry.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRO_AC_NUMBERHOLDER_1.JPG&w=700",
+     "local": "pro-PRAC0128.jpg"
+    },
+    {
+     "code": "PRAC0265",
+     "name": "Adjustable Armpads",
+     "desc": "Alloy armpads with pads for clip-on bars.",
+     "sell": "Comfort for long rides in the aero position.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRAB0071_ADJ_ARMPADS_01.JPG&w=700",
+     "local": "pro-PRAC0265.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "Y7ZhbQYAstE",
+   "title": "New DURA-ACE C99 and Disc Wheels: Time Trial & Triathlon"
+  },
+  "tip": {
+   "title": "Know the race calendar",
+   "text": "Ask customers which event they are training for. The answer tells you what they need next: tires, a fresh chain, a bottle setup or a race-day helmet."
+  },
+  "hero": "banner-derailleur-1-poster.jpg"
+ },
+ "2027-06": {
+  "shoes": {
+   "grp": "RC302",
+   "name": "Road shoe SH-RC302",
+   "desc": "BOA L6 dial and a comfortable fit at entry level.",
+   "sell": "fitness riders buying their first road shoes.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/pjydnmjicsjy8txcmpnd_0215e59d-4439-4e4f-9f99-d49bded683f9.jpg?v=1798099464&width=700",
+   "local": "rc302.jpg"
+  },
+  "pedals": {
+   "grp": "PD-EH510",
+   "name": "Hybrid pedal PD-EH510",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/dmqsegatoufmj6bema2a_e253eab3-9bd7-4f3e-b359-7f32207184f0.jpg?v=1794470330&width=640",
+   "desc": "SPD clip-in on one side, a wide 111 x 96 mm flat platform with 8 pins on the other.",
+   "page": "pedals.html",
+   "sell": "commuters and riders new to clipless pedals.",
+   "local": "pd-eh510.jpg"
+  },
+  "lazer": {
+   "grp": "Finch",
+   "name": "Lazer Finch KinetiCore",
+   "desc": "Youth trail helmet with visor and deep side coverage, one size.",
+   "sell": "parents buying a real helmet for a young rider.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240426_MY2025_Finch_KC_Matte_Sedona_Red_01.jpg&w=700",
+   "local": "lz-finch.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRSS0618"
+   ],
+   "name": "PRO Vibe Aero stem",
+   "desc": "Aero road stem, -17 degrees, 31.8 mm clamp.",
+   "sell": "road riders who want a clean, low front end.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRO_STEM_VIBE_AERO_01.JPG&w=700",
+   "local": "pro-PRSS0618.jpg"
+  },
+  "focus": {
+   "title": "Keep them drinking",
+   "sub": "Bottles and cages for the warm months.",
+   "items": [
+    {
+     "code": "PRBT0055",
+     "name": "Performance Bottle 800",
+     "desc": "800 ml bottle with an automatic flow valve.",
+     "sell": "Put a full basket next to the till.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRBT0055_PERFORM_BOTTLE_800ML_BLACK_TRANSP_01.JPG&w=700",
+     "local": "pro-PRBT0055.jpg"
+    },
+    {
+     "code": "PRBC0055",
+     "name": "Performance Cage",
+     "desc": "Light nylon bottle cage.",
+     "sell": "Fit one on every new bike.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRBC0055_PERFORM_BOTTLE_CAGE_NYLON_BLACK_01.JPG&w=700",
+     "local": "pro-PRBC0055.jpg"
+    },
+    {
+     "code": "PRBC0066",
+     "name": "Side Cage",
+     "desc": "Alloy cage with side entry for small frames.",
+     "sell": "For small frames and frame bags.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRBC0066_SIDE_CAGE_BLUE_01.JPG&w=700",
+     "local": "pro-PRBC0066.jpg"
+    },
+    {
+     "code": "PRBC0038",
+     "name": "Adjustable Cage Mount",
+     "desc": "Alloy rail that moves a bottle cage up or down.",
+     "sell": "Helps on small and unusual frames.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20190707_PRBC0038_Adjustable_mount.jpg&w=700",
+     "local": "pro-PRBC0038.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "kkdo5WMEeoE",
+   "title": "SHIMANO Brake Pads: How to check for wear and tear"
+  },
+  "tip": {
+   "title": "Brake pads before the summer",
+   "text": "Pads are easy to check and quick to change. Look at them on every bike that comes in and keep the most common types ready on the wall."
+  },
+  "hero": "banner-rotors-1-poster.jpg"
+ },
+ "2027-07": {
+  "shoes": {
+   "grp": "GF400",
+   "name": "Flat-pedal shoe SH-GF400",
+   "desc": "Grippy rubber outsole for flat pedals, for trails and bike parks.",
+   "sell": "riders who do not want to clip in.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/q4blvo4u0iez6gihbeo6_237a1e0b-4bf1-4b47-8753-4568308a4a6b.jpg?v=1798099174&width=700",
+   "local": "gf400.jpg"
+  },
+  "pedals": {
+   "grp": "PD-GR400",
+   "name": "Flat pedal PD-GR400",
+   "desc": "Light resin body with 9 adjustable pins per side.",
+   "sell": "trail riders on flat pedals.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/io2ymcpzqq8bctqlxrxb_c60460f6-3916-4dee-9e41-ae40f7c9fc09.jpg?v=1798098593&width=700",
+   "local": "pd-gr400.jpg"
+  },
+  "lazer": {
+   "grp": "Tempo",
+   "name": "Lazer Tempo KinetiCore",
+   "desc": "Comfortable entry-level helmet, one size, about 290 g.",
+   "sell": "new riders who need a helmet today.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240426_MY2025_Tempo_KC_Latte_01.jpg&w=700",
+   "local": "lz-tempo.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRBC0063",
+    "PRBC0064"
+   ],
+   "name": "PRO Team carbon cage",
+   "desc": "Light carbon bottle cage.",
+   "sell": "anyone who just bought a carbon bike.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRBC0063_TEAM_BOTTLE_CAGE_CARBON_BLACK_01.JPG&w=700",
+   "local": "pro-PRBC0063.jpg"
+  },
+  "focus": {
+   "title": "Built for the trail",
+   "sub": "PRO parts for mountain bikes.",
+   "items": [
+    {
+     "code": "PRSP0250",
+     "name": "Tharsis Dropper Post 160",
+     "desc": "160 mm travel, internal routing.",
+     "sell": "The upgrade trail riders notice most.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210707_PRSP0250.jpg&w=700",
+     "local": "pro-PRSP0250.jpg"
+    },
+    {
+     "code": "PRHA0669",
+     "name": "Tharsis Riser 10",
+     "desc": "Alloy riser bar, 760 mm, 35 mm clamp.",
+     "sell": "Offer it with new grips.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRHA0669_THARSIS_10_ALLOY_01.JPG&w=700",
+     "local": "pro-PRHA0669.jpg"
+    },
+    {
+     "code": "PRGP0140",
+     "name": "SlickRock Team Grips",
+     "desc": "Lock-on grips, also available in colors.",
+     "sell": "An easy way to refresh a bike.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRGP0141_SLICK_ROCK_TEAM_01.JPG&w=700",
+     "local": "pro-PRGP0140.jpg"
+    },
+    {
+     "code": "PRSS0669",
+     "name": "Koryak Stem",
+     "desc": "Short 35 mm stem, 31.8 mm clamp.",
+     "sell": "For quicker steering.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRSS0669_01.JPG&w=700",
+     "local": "pro-PRSS0669.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "D7c-DWiyJ18",
+   "title": "DEORE XT M8200 Di2: First Ride"
+  },
+  "tip": {
+   "title": "Show the dropper post",
+   "text": "Many riders have never tried one. Keep a bike with a dropper post on the floor and let customers push the lever."
+  },
+  "hero": "banner-hubs-1-poster.jpg"
+ },
+ "2027-08": {
+  "shoes": {
+   "grp": "RX600",
+   "name": "Gravel shoe SH-RX600",
+   "desc": "Comfortable all-round gravel shoe with a BOA L6 dial.",
+   "sell": "riders who do long gravel rides and commute.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/ggtftnei8vfybvg0fhif_28f68338-7ac9-4e71-80cb-72599ee16199.jpg?v=1798099984&width=700",
+   "local": "rx600.jpg"
+  },
+  "pedals": {
+   "grp": "PD-MT520",
+   "name": "SPD pedal PD-MT520",
+   "desc": "The successor to the best-selling M520: double-sided SPD, easy clip-in.",
+   "sell": "new mountain bikers and gravel riders.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/feixadpgc1r3wpfrbt4u_a766c593-b919-4976-af05-cc50356b4b15.jpg?v=1798098686&width=700",
+   "local": "pd-mt520.jpg"
+  },
+  "lazer": {
+   "grp": "Lupo",
+   "name": "Lazer Lupo KinetiCore",
+   "desc": "Trail helmet with fixed visor and brow vents, one size.",
+   "sell": "trail riders who want an easy choice.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240426_MY2025_Lupo_KC_Matte_Dusk_Blue_Uni_01.jpg&w=700",
+   "local": "lz-lupo.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRHA0666"
+   ],
+   "name": "PRO Tharsis Riser 20 Carbon",
+   "desc": "Carbon riser bar, 780 mm, 35 mm clamp.",
+   "sell": "mountain bikers saving weight up front.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRHA0666_THARSIS_20_CARBON_01.JPG&w=700",
+   "local": "pro-PRHA0666.jpg"
+  },
+  "focus": {
+   "title": "Gravel, the PRO way",
+   "sub": "Turn an all-road bike into a gravel bike.",
+   "items": [
+    {
+     "code": "PRHA0663",
+     "name": "Discover 12 Handlebar",
+     "desc": "Alloy gravel bar with 12 degrees of flare.",
+     "sell": "More control on rough roads.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRHA0664_DISCOVER_RACER_ALLOY_01.JPG&w=700",
+     "local": "pro-PRHA0663.jpg"
+    },
+    {
+     "code": "PRSS0625",
+     "name": "Discover 10 Stem",
+     "desc": "Short gravel stem, 31.8 mm clamp.",
+     "sell": "Sell it together with the bar.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRO_STEM_DISCOVER_10_01.JPG&w=700",
+     "local": "pro-PRSS0625.jpg"
+    },
+    {
+     "code": "PRTA0128",
+     "name": "Pioneer Sport Bar Tape",
+     "desc": "Thick 3.5 mm tape in dark brown.",
+     "sell": "Extra comfort for gravel.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250714_PRTA0128_Pilgrim_Sport_Dark_Brown_01.jpg&w=700",
+     "local": "pro-PRTA0128.jpg"
+    },
+    {
+     "code": "PRSP0234",
+     "name": "Discover Dropper 70",
+     "desc": "27.2 mm dropper post with internal routing.",
+     "sell": "For steep gravel descents.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRSP0234.JPG&w=700",
+     "local": "pro-PRSP0234.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "OvJ4CofzRlE",
+   "title": "Introducing GRX RX827 1x12 Di2"
+  },
+  "tip": {
+   "title": "One bike, two uses",
+   "text": "Many customers ride road on weekdays and gravel on weekends. Ask about both. A second set of wheels or tires can be the easiest sale of the day."
+  },
+  "hero": "banner-chainring-1-poster.jpg"
+ },
+ "2027-09": {
+  "shoes": {
+   "grp": "XC903",
+   "name": "S-PHYRE XC shoe SH-XC903",
+   "desc": "World Cup cross-country shoe: carbon sole, two BOA dials, Michelin outsole.",
+   "sell": "racers who want the best off-road shoe.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/koklw655vkykxvqxfqho_67f59c8d-283a-4dec-a628-1f03a611b8b8.jpg?v=1798100672&width=700",
+   "local": "xc903.jpg"
+  },
+  "pedals": {
+   "grp": "PD-M9200",
+   "name": "XTR pedal PD-M9200",
+   "desc": "XC race pedal, 314 g per pair, with excellent mud shedding.",
+   "sell": "cross-country racers.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/zvlz6nzlm0dkozgqsx7a_76497ba3-8c84-43d3-8185-84debe510b84.jpg?v=1798098665&width=700",
+   "local": "pd-m9200.jpg"
+  },
+  "lazer": {
+   "grp": "CityZen",
+   "name": "Lazer CityZen KinetiCore",
+   "desc": "City helmet that can take an LED light.",
+   "sell": "commuters.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20220321_MY2022_CITYZEN-KC_MT-DARK-GREEN_01.jpg&w=700",
+   "local": "lz-cityzen.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRSA0384",
+    "PRSA0385"
+   ],
+   "name": "PRO Stealth Offroad saddle",
+   "desc": "The Stealth shape for XC and trail, with stainless rails.",
+   "sell": "mountain bikers who race.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRSA0384_01.JPG&w=700",
+   "local": "pro-PRSA0384.jpg"
+  },
+  "focus": {
+   "title": "New color, new bike",
+   "sub": "Bar tape and grips for a fresh look.",
+   "items": [
+    {
+     "code": "PRTA0106",
+     "name": "Pursuit Team Tape",
+     "desc": "3 mm PU tape in black and red.",
+     "sell": "Hang all colors at eye level.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20260703_PRTA0106_01.jpg&w=700",
+     "local": "pro-PRTA0106.jpg"
+    },
+    {
+     "code": "PRTA0112",
+     "name": "Pursuit Performance Tape",
+     "desc": "3 mm tape in a color-changing finish.",
+     "sell": "The one customers point at.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250714_PRTA0112_Pursuit_Perform_Cameleon_01.jpg&w=700",
+     "local": "pro-PRTA0112.jpg"
+    },
+    {
+     "code": "PRTA0097",
+     "name": "Peaked Performance Tape",
+     "desc": "2.5 mm EVA tape in black and red.",
+     "sell": "A clean match for many frames.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250714_PRTA0097_Peaked_Perform_Black_Red_01.jpg&w=700",
+     "local": "pro-PRTA0097.jpg"
+    },
+    {
+     "code": "PRGP0142",
+     "name": "SlickRock Team Grips Blue",
+     "desc": "Lock-on MTB grips in blue.",
+     "sell": "Also in orange and beige.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRGP0142_01.JPG&w=700",
+     "local": "pro-PRGP0142.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "Pw1Wkiobr6c",
+   "title": "XTR Explained - Episode 1: Robust"
+  },
+  "tip": {
+   "title": "Fresh tape sells the service",
+   "text": "New bar tape is the first thing a customer sees when picking up a serviced bike. Offer a color when the bike comes in."
+  },
+  "hero": "banner-sti-sets-1-poster.jpg"
+ },
+ "2027-10": {
+  "shoes": {
+   "grp": "RC703",
+   "name": "Road shoe SH-RC703",
+   "desc": "Carbon composite sole and a precise BOA closure.",
+   "sell": "club riders who want race performance.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/hsmotawuyphp2ryj427a_77aae535-f510-49ba-a8ca-28d5771c3757.jpg?v=1798099664&width=700",
+   "local": "rc703.jpg"
+  },
+  "pedals": {
+   "grp": "PD-R8200",
+   "name": "ULTEGRA pedal PD-R8200",
+   "desc": "SPD-SLR pedal with the same engagement as Dura-Ace.",
+   "sell": "road riders who upgrade in the off-season.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/w2osf6lvpc2jrbnmkat1_1bd5e89c-9c90-4716-bc4d-61554dd3044e.jpg?v=1798098722&width=700",
+   "local": "pd-r8200.jpg"
+  },
+  "lazer": {
+   "grp": "Sphere",
+   "name": "Lazer Sphere KinetiCore",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com/Shop/Artikel_KenmerkOptie/20250908_MY26_Sphere_KC_Black_Red_01.jpg&w=600",
+   "desc": "Multi-purpose helmet balancing aero looks and comfort: about 260 g, big front vents, built-in LED port.",
+   "page": "lazer.html",
+   "local": "sphere.jpg",
+   "sell": "riders who want one helmet for everything."
+  },
+  "pro": {
+   "codes": [
+    "PRSP0253"
+   ],
+   "name": "PRO Tharsis Dropper Post 200",
+   "desc": "200 mm travel with internal routing, 30.9 mm.",
+   "sell": "tall riders and steep trails.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210707_PRSP0253.jpg&w=700",
+   "local": "pro-PRSP0253.jpg"
+  },
+  "focus": {
+   "title": "Ready for the roadside",
+   "sub": "Everything a rider needs to get home.",
+   "items": [
+    {
+     "code": "PRTL0133",
+     "name": "Mini Tool 22 Performance",
+     "desc": "22 functions in an alloy body.",
+     "sell": "For riders who fix things themselves.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20210708_PRTL0133_01.jpg&w=700",
+     "local": "pro-PRTL0133.jpg"
+    },
+    {
+     "code": "APRAC0225",
+     "name": "Smart Combi Pack",
+     "desc": "Smart bottle cage with a 9-function mini tool and tire levers.",
+     "sell": "A good gift for a new rider.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FAPRAC0225_01.JPG&w=700",
+     "local": "pro-APRAC0225.jpg"
+    },
+    {
+     "code": "PRBA0067",
+     "name": "Tool Wrap",
+     "desc": "Saddle bag with separate tool pouches.",
+     "sell": "Fill it and sell it as a set.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20211011_PRBA0067_01.jpg&w=700",
+     "local": "pro-PRBA0067.jpg"
+    },
+    {
+     "code": "PRPU0095C",
+     "name": "Digital Pressure Checker",
+     "desc": "For Presta and Schrader valves.",
+     "sell": "For riders who care about tire pressure.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRPU0095_1_01.JPG&w=700",
+     "local": "pro-PRPU0095C.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "SD7nDypz_jw",
+   "title": "SPD-SLR Pedal and Cleat System Explained"
+  },
+  "tip": {
+   "title": "Selling SPD-SLR: start with one question",
+   "text": "Ask the customer which road shoes they ride today. SPD-SLR cleats fit existing SPD-SL shoes, and the pedals come with cleats in the box. The customer can change the pedals first and the shoes later. SPD-SLR cleats do not work with SPD-SL pedals."
+  },
+  "hero": "banner-chain-2-poster.jpg"
+ },
+ "2027-11": {
+  "shoes": {
+   "grp": "MW702",
+   "name": "Winter shoe SH-MW702",
+   "img": "https://cdn.shopify.com/s/files/1/0435/0040/4899/files/ebrou34vmnihkuvqhpvw.jpg?v=1738818430&width=640",
+   "desc": "GORE-TEX Insulated liner, fleece-lined insole and a glove-friendly BOA L6 dial. Sizes 38-48, wide 40-46.",
+   "page": "shoes.html",
+   "sell": "riders who keep training through the cold months.",
+   "local": "mw702.jpg"
+  },
+  "pedals": {
+   "grp": "PD-M8240",
+   "name": "DEORE XT flat pedal PD-M8240",
+   "desc": "Wide dual-concave platform, 121 x 109 mm.",
+   "sell": "trail and enduro riders on flat pedals.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/talens0ssxq8ugbfakms_4ffdef8d-3de3-43cd-a407-4b10f93f4d2a.jpg?v=1798098657&width=700",
+   "local": "pd-m8240.jpg"
+  },
+  "lazer": {
+   "grp": "Codax",
+   "name": "Lazer Codax KinetiCore",
+   "desc": "Comfortable everyday helmet, one size, about 310 g.",
+   "sell": "leisure riders and families.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250908_MY26_Codax_KC_Matte_Blue_01.jpg&w=700",
+   "local": "lz-codax.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRGP0105",
+    "PRGP0106"
+   ],
+   "name": "PRO MoonDust Team grips",
+   "desc": "Lock-on MTB grips, 138 mm long.",
+   "sell": "mountain bikers with tired hands.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRGP0106_MOON_DUST_TEAM_01.JPG&w=700",
+   "local": "pro-PRGP0105.jpg"
+  },
+  "focus": {
+   "title": "Light and fast on the road",
+   "sub": "PRO parts for a lighter road bike.",
+   "items": [
+    {
+     "code": "PRHA0579",
+     "name": "Vibe Superlight Handlebar",
+     "desc": "Carbon road handlebar.",
+     "sell": "For riders who weigh everything.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20220613_PRHA0579_PROVibeSuperlightHandlebar_1.jpg&w=700",
+     "local": "pro-PRHA0579.jpg"
+    },
+    {
+     "code": "PRSS0502",
+     "name": "Vibe Carbon Stem",
+     "desc": "UD carbon road stem.",
+     "sell": "The matching partner for the bar.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20190904_PRSS0505angleleft-v2.jpg&w=700",
+     "local": "pro-PRSS0502.jpg"
+    },
+    {
+     "code": "PRSP0297",
+     "name": "Vibe Carbon Seatpost",
+     "desc": "31.6 mm carbon post.",
+     "sell": "Less weight, more comfort.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRSP0296_CARBON_SEATPOST_01.JPG&w=700",
+     "local": "pro-PRSP0297.jpg"
+    },
+    {
+     "code": "PRTA0105",
+     "name": "Pursuit Team Tape",
+     "desc": "3 mm PU tape in black.",
+     "sell": "Finish the job with new tape.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250714_PRTA0105_Pursuit_Team_Black_01.jpg&w=700",
+     "local": "pro-PRTA0105.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "uHDBBNQwLdk",
+   "title": "SHIMANO DYNALAST 2.0 Fit Systems Explained"
+  },
+  "tip": {
+   "title": "Measure both feet",
+   "text": "Cycling shoes fit closer than street shoes. Measure both feet, start with the longer one and offer a wide model when it feels tight."
+  },
+  "hero": "banner-switch-1-poster.jpg"
+ },
+ "2027-12": {
+  "shoes": {
+   "grp": "IC100",
+   "name": "Indoor shoe SH-IC100",
+   "desc": "Simple indoor shoe that takes SPD and SPD-SL cleats.",
+   "sell": "spin class and home trainer customers.",
+   "page": "shoes.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/tqesonrwooo6jymm6x6n_01e6bf28-e634-4302-bf7a-5eef5f56ed6a.jpg?v=1798099315&width=700",
+   "local": "ic100.jpg"
+  },
+  "pedals": {
+   "grp": "PD-EF202",
+   "name": "Flat pedal PD-EF202",
+   "desc": "Light aluminium flat pedal in five colors.",
+   "sell": "anyone who wants a quick, colorful upgrade.",
+   "page": "pedals.html",
+   "img": "https://cdn.shopify.com/s/files/1/0279/2485/6904/files/tz6bnd9cbcgur4cmh1rj_2c7d213e-e694-458a-b2f5-24212c2020c2.jpg?v=1798098542&width=700",
+   "local": "pd-ef202.jpg"
+  },
+  "lazer": {
+   "grp": "Nutz",
+   "name": "Lazer Nutz KinetiCore",
+   "desc": "Kids helmet with rotational impact protection and colorful designs.",
+   "sell": "parents looking for a useful gift.",
+   "page": "lazer.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20250410_MY26_Nutz_KC_Green_Dots_01.jpg&w=700",
+   "local": "lz-nutz.jpg"
+  },
+  "pro": {
+   "codes": [
+    "PRSA0378",
+    "PRSA0379"
+   ],
+   "name": "PRO Stealth Superlight saddle",
+   "desc": "The lightest Stealth, with carbon rails.",
+   "sell": "road riders building a light bike.",
+   "page": "pro.html",
+   "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20231211_PRSA0378_379_01.jpg&w=700",
+   "local": "pro-PRSA0378.jpg"
+  },
+  "focus": {
+   "title": "Gifts for riders",
+   "sub": "Easy presents for every budget.",
+   "items": [
+    {
+     "code": "PRPU0083",
+     "name": "Floor Pump Performance",
+     "desc": "Steel barrel with a clear gauge.",
+     "sell": "The gift every rider uses.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20170817_PRO_PU_FPPERF_1.jpg&w=700",
+     "local": "pro-PRPU0083.jpg"
+    },
+    {
+     "code": "PRBT0051",
+     "name": "Performance Bottle 600",
+     "desc": "600 ml bottle with an automatic flow valve.",
+     "sell": "Add it to any gift.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FPRBT0051_01.JPG&w=700",
+     "local": "pro-PRBT0051.jpg"
+    },
+    {
+     "code": "PRTL0132",
+     "name": "Mini Tool 17 Performance",
+     "desc": "17 functions, fits the Smart cage.",
+     "sell": "Small, useful and easy to wrap.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20240711_PRTL0132_01.jpg&w=700",
+     "local": "pro-PRTL0132.jpg"
+    },
+    {
+     "code": "PRBA0071",
+     "name": "Saddlebag S Performance",
+     "desc": "0.4 liters, 420D nylon.",
+     "sell": "Sell it with a tube inside.",
+     "img": "https://wsrv.nl/?url=www.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2F20211011_PRBA0071_01.jpg&w=700",
+     "local": "pro-PRBA0071.jpg"
+    }
+   ]
+  },
+  "video": {
+   "id": "msBnZasOoQg",
+   "title": "SHIMANO Di2: How to check your battery"
+  },
+  "tip": {
+   "title": "Plan the new season now",
+   "text": "December is a good month to count your stock. Note what sold out during the year and order those items first."
+  },
+  "hero": "banner-brake-sets-1-poster.jpg"
+ }
+}
