@@ -1,0 +1,6 @@
+{"_note": "Shown only when the first model lost stock since the last issue AND the alternative is well in stock. cat/grp as in the catalogs.",
+ "pairs": [
+  {"cat": "shoes", "from": "RX801", "from_name": "SH-RX801", "to": "RX710", "to_name": "SH-RX710", "kind": "gravel shoe"},
+  {"cat": "shoes", "from": "XC302", "from_name": "SH-XC302", "to": "XC102", "to_name": "SH-XC102", "kind": "MTB shoe"},
+  {"cat": "shoes", "from": "GF600", "from_name": "SH-GF600", "to": "GF400", "to_name": "SH-GF400", "kind": "flat-pedal shoe"}
+ ]}
