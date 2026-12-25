@@ -691,10 +691,11 @@ html.light .sidebar a:hover {
   .item-row .item-code { font-size:12px; font-weight:500; color:var(--text-muted); overflow:visible; }
   .sg-size { display:block; }
   .bf-gallery-main, .bf-thumb { background:#fff !important; }
+  .sg-coverimg { position:absolute; top:0; right:0; width:80%; height:100%; object-fit:cover; object-position:35% 40%; filter:brightness(.78) saturate(.92); }
+  .sg-covershade { position:absolute; inset:0; background:linear-gradient(90deg,#0b1018 20%,rgba(11,16,24,.72) 36%,rgba(11,16,24,.12) 60%,transparent 75%); }
+  @media (max-width: 900px) { .sg-coverimg { width:100%; object-position:50% 40%; } .sg-covershade { background:rgba(11,16,24,.35); } }
   .bf-gallery-main.noimg { height:90px; background:var(--surface) !important; cursor:default; }
-  .sg-covertiles { position:absolute; top:7%; right:4%; width:min(46%,560px); display:grid; grid-template-columns:1fr 1fr; gap:14px; opacity:.92; }
-  .sg-covertiles img { width:100%; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:14px; }
-  @media (max-width: 900px) { .sg-color { grid-template-columns:1fr; } .sg-covertiles { width:auto; left:6%; right:6%; top:4%; grid-template-columns:repeat(4,1fr); gap:8px; } }
+  @media (max-width: 900px) { .sg-color { grid-template-columns:1fr; } }
   html.light .bf-gallery-main, html.light .bf-thumb { background:#fff; }
   @media (max-width: 900px) { .bf-body { grid-template-columns: 1fr; } .bf-feats { grid-template-columns: 1fr; } }
 </style>
@@ -818,18 +819,20 @@ html.light .sidebar a:hover {
     </div>
 
     <div id="coverPageView" style="display:none;">
-      <div style="position:relative;min-height:calc(100vh - 120px);border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;background:linear-gradient(135deg,#1a2410 0%,#0d120b 60%,#0a0a0f 100%);">
-        <div class="sg-covertiles"><img src="https://wsrv.nl/?url=http%3A%2F%2Fwww.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FCW-GLBS-ZS31U-SHIC539_01.JPG&w=600" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><img src="https://wsrv.nl/?url=http%3A%2F%2Fwww.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FCW-SCBS-ZS11U-SHIC539_01.JPG&w=600" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><img src="https://wsrv.nl/?url=http%3A%2F%2Fwww.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FCW-GLBS-ZS61U-SHIC524_01.JPG&w=600" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><img src="https://wsrv.nl/?url=http%3A%2F%2Fwww.shimanoshop-eu.com%2FShop%2FArtikel_KenmerkOptie%2FCW-SCBS-ZS31U-SHIC377_01.JPG&w=600" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div style="position:relative;min-height:calc(100vh - 120px);border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;background:linear-gradient(135deg,#0e1a26 0%,#0b1018 60%,#0a0a0f 100%);">
+        <img src="https://ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg?width=2000" alt="" referrerpolicy="no-referrer"
+             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://wsrv.nl/?url=ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg&w=1800';}else{this.remove();}"
+             class="sg-coverimg"><div class="sg-covershade"></div>
         <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(10,14,20,0.6) 65%,rgba(10,14,20,0.92) 100%);"></div>
         <div style="position:relative;z-index:2;padding:48px 52px;width:100%;">
-          <div id="coverOrderBookLabel" style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:#84cc16;margin-bottom:10px;">Order Book — December 2026</div>
-          <h1 style="font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:#fff;letter-spacing:-0.02em;line-height:0.95;margin:0 0 12px 0;text-shadow:0 2px 24px rgba(0,0,0,0.4);">SOFT<span style="color:#84cc16">GOODS</span></h1>
-          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:22px;">Shimano cycling gloves, socks and shoe covers</div>
-          <div style="width:60px;height:3px;background:#84cc16;border-radius:2px;margin-bottom:28px;"></div>
+          <div id="coverOrderBookLabel" style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:#0082CA;margin-bottom:10px;">Order Book — December 2026</div>
+          <h1 style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(46px,12vw,80px);font-weight:900;color:#fff;letter-spacing:-0.02em;line-height:0.95;margin:0 0 12px 0;text-shadow:0 2px 24px rgba(0,0,0,0.4);">SHIMANO<br><span style="color:#0082CA">SOFTGOODS</span></h1>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:22px;">Gloves · Socks · Shoe Covers</div>
+          <div style="width:60px;height:3px;background:#0082CA;border-radius:2px;margin-bottom:28px;"></div>
           <div style="display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;">
             <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:#fff;line-height:1;" id="cpStatModels">—</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:2px;">Models</div></div>
             <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:#fff;line-height:1;" id="cpStatSkus">—</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:2px;">SKUs</div></div>
-            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:#84cc16;line-height:1;" id="cpStatOrdered">0</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:2px;">In Order</div></div>
+            <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:#0082CA;line-height:1;" id="cpStatOrdered">0</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:2px;">In Order</div></div>
           </div>
         </div>
       </div>
