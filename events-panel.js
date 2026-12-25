@@ -193,7 +193,7 @@
   }
 
   function alignToLazer() {
-    var ref = root.querySelector('a[href="lazer.html"].cover-title');
+    var ref = root.querySelector('a[href="softgoods.html"].cover-title') || root.querySelector('a[href="lazer.html"].cover-title');
     if (!ref || window.innerWidth <= 768 || !ref.offsetParent) { panel.style.bottom = ''; return; }
     var mark = document.createElement('span');
     mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline;';
