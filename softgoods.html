@@ -857,7 +857,8 @@ html.light .sidebar a:hover {
 <script>
 /* ═══ SOFTGOODS catalog data (gloves + socks) ═══
    status: 'available' | 'etd' (etd = YYYY-MM-DD) | 'unavailable'
-   Lists Ecom Flag Y items, plus YS items that have a next stock date and quantity. */
+   Lists Ecom Flag Y items, plus YS items that have a next stock date and quantity.
+   Codes ending in P1 (possible prototypes) are left out. */
 const SOFT_DATA = [
  {"group": "Escape Gloves", "model": "CW-GLBS-YS21", "cat": "SUMMER", "type": "Short finger", "tagline": "Race-ready grip with targeted padding", "desc": "Short-finger gloves with a three-piece palm and PORON XRD pads placed to work with the latest Shimano shifters.", "feats": ["Three-piece palm with ergonomic finger gussets", "Grip layout limits slip between palm, glove and shifter", "PORON XRD palm padding", "Breathable, aero back of hand", "Center pull-off tab", "Soft terry thumb for wiping sweat"], "material": "Palm: synthetic leather", "note": "", "images": {"Black": ["20240805_ECWGLBSYS21ML01_01.jpg"], "White": ["20240805_ECWGLBSYS21MW01_01.jpg"]}, "items": [
    {"code": "ECWGLBSYS21ML0104", "desc1": "Escape Gloves", "desc2": "Black S", "color": "Black", "size": "S", "fit": "", "status": "available", "etd": ""},
@@ -1162,34 +1163,6 @@ const SOFT_DATA = [
    {"code": "ECWGLMSAS72UN1507", "desc1": "Trail Gloves", "desc2": "Smoky Navy XL", "color": "Smoky Navy", "size": "XL", "fit": "", "status": "etd", "etd": "2027-04-12"},
    {"code": "ECWGLMSAS72UN1508", "desc1": "Trail Gloves", "desc2": "Smoky Navy XXL", "color": "Smoky Navy", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-04-12"}
  ]},
- {"group": "Escape Gloves (SS28)", "model": "CW-GLBS-BS21", "cat": "SUMMER", "type": "SS28", "tagline": "Next-season Escape Gloves", "desc": "2028 season version of the Escape Gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Gray": [], "Glacier Gray": [], "Ivory": [], "Black": [], "White": []}, "items": [
-   {"code": "ECWGLBSBS21UG0106P1", "desc1": "Escape Gloves (SS28)", "desc2": "Gray L", "color": "Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS21UG1005P1", "desc1": "Escape Gloves (SS28)", "desc2": "Glacier Gray M", "color": "Glacier Gray", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS21UG1006P1", "desc1": "Escape Gloves (SS28)", "desc2": "Glacier Gray L", "color": "Glacier Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS21UG3106P1", "desc1": "Escape Gloves (SS28)", "desc2": "Ivory L", "color": "Ivory", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS21UL0105P1", "desc1": "Escape Gloves (SS28)", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS21UL0106P1", "desc1": "Escape Gloves (SS28)", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS21UW0106P1", "desc1": "Escape Gloves (SS28)", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
- ]},
- {"group": "Shimano Advanced Gloves (SS28)", "model": "CW-GLBS-BS41", "cat": "SUMMER", "type": "SS28", "tagline": "Next-season Advanced Gloves", "desc": "2028 season version of the Shimano Advanced Gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Gray": [], "Glacier Gray": [], "Ivory": [], "Black": [], "White": []}, "items": [
-   {"code": "ECWGLBSBS41UG0106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Gray L", "color": "Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS41UG1006P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Glacier Gray L", "color": "Glacier Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS41UG3106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Ivory L", "color": "Ivory", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS41UL0106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS41UW0106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
- ]},
- {"group": "Evolve Gloves (SS28)", "model": "CW-GLBS-BS51", "cat": "SUMMER", "type": "SS28", "tagline": "Next-season Evolve Gloves", "desc": "2028 season version of the Evolve Gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Dark Gray": [], "Ivory": [], "Navy": []}, "items": [
-   {"code": "ECWGLBSBS51UG2006P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Dark Gray L", "color": "Dark Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS51UG3105P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Ivory M", "color": "Ivory", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS51UG3106P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Ivory L", "color": "Ivory", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLBSBS51UN0106P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Navy L", "color": "Navy", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
- ]},
- {"group": "S-PHYRE FF Gloves (SS28)", "model": "CW-GLRS-BS12", "cat": "SUMMER", "type": "Full finger · SS28", "tagline": "Next-season S-PHYRE full-finger gloves", "desc": "2028 season S-PHYRE full-finger gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Black": [], "White": []}, "items": [
-   {"code": "ECWGLRSBS12UL0105P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLRSBS12UL0106P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLRSBS12UW0105P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWGLRSBS12UW0106P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
- ]},
  {"group": "S-PHYRE Speed Socks", "model": "CW-SCRS-AS41", "cat": "SOCKS", "type": "Tall · SS27", "tagline": "Tall aero socks for 2027", "desc": "New S-PHYRE race sock with a tall ribbed leg. Full product details will follow closer to the season launch.", "feats": ["Tall, vertically ribbed leg", "Knitted foot"], "material": "", "note": "", "images": {"Black": ["ECWSCRSAS41UL0123-SHIC6_01.JPG", "ECWSCRSAS41UL0123-SHIC6_02.JPG", "ECWSCRSAS41UL0123-SHIC6_03.JPG", "ECWSCRSAS41UL0123-SHIC6_04.JPG"], "White": ["ECWSCRSAS41UW0123-SHIC165_01.JPG", "ECWSCRSAS41UW0123-SHIC165_02.JPG", "ECWSCRSAS41UW0123-SHIC165_03.JPG", "ECWSCRSAS41UW0123-SHIC165_04.JPG"]}, "items": [
    {"code": "ECWSCRSAS41UL0160", "desc1": "S-PHYRE Speed Socks", "desc2": "Black S-M (Shoe 36-40)", "color": "Black", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-03-08"},
    {"code": "ECWSCRSAS41UL0123", "desc1": "S-PHYRE Speed Socks", "desc2": "Black M-L (Shoe 41-44)", "color": "Black", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-03-08"},
@@ -1222,15 +1195,6 @@ const SOFT_DATA = [
  {"group": "Performance Oversocks", "model": "CW-SCBW-AS61", "cat": "SOCKS", "type": "Oversocks · 2027", "tagline": "One-size oversocks for 2027", "desc": "New season oversocks in one size (shoe 40-45). Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Black": [], "White": []}, "items": [
    {"code": "ECWSCBWAS61UL0101", "desc1": "Performance Oversocks", "desc2": "Black One Size (Shoe 40-45)", "color": "Black", "size": "One Size", "fit": "Shoe 40-45", "status": "etd", "etd": "2027-08-02"},
    {"code": "ECWSCBWAS61UW0101", "desc1": "Performance Oversocks", "desc2": "White One Size (Shoe 40-45)", "color": "White", "size": "One Size", "fit": "Shoe 40-45", "status": "etd", "etd": "2027-08-02"}
- ]},
- {"group": "Evolve Socks (SS28)", "model": "CW-SCBS-BS51", "cat": "SOCKS", "type": "SS28", "tagline": "Next-season Evolve Socks", "desc": "2028 season version of the Evolve Socks. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Black": [], "White": []}, "items": [
-   {"code": "ECWSCBSBS51UL0123P1", "desc1": "Evolve Socks (SS28)", "desc2": "Black M-L (Shoe 41-44)", "color": "Black", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWSCBSBS51UW0123P1", "desc1": "Evolve Socks (SS28)", "desc2": "White M-L (Shoe 41-44)", "color": "White", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"}
- ]},
- {"group": "Performance Thin Socks (SS28)", "model": "CW-SCBS-BS61", "cat": "SOCKS", "type": "SS28", "tagline": "Next-season thin performance socks", "desc": "2028 season Performance Thin Socks. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Teal": [], "Beige": [], "White": []}, "items": [
-   {"code": "ECWSCBSBS61UE2623P1", "desc1": "Performance Thin Socks (SS28)", "desc2": "Teal M-L (Shoe 41-44)", "color": "Teal", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWSCBSBS61UF0123P1", "desc1": "Performance Thin Socks (SS28)", "desc2": "Beige M-L (Shoe 41-44)", "color": "Beige", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"},
-   {"code": "ECWSCBSBS61UW0123P1", "desc1": "Performance Thin Socks (SS28)", "desc2": "White M-L (Shoe 41-44)", "color": "White", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"}
  ]}
 ];
 const SOFT_IMG = 'www.shimanoshop-eu.com/Shop/Artikel_KenmerkOptie/';
