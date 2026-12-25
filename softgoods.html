@@ -674,7 +674,7 @@ html.light .sidebar a:hover {
   .items-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; padding-top:0 !important; }
   .sg-galfoot { display:flex; justify-content:space-between; align-items:center; gap:10px; }
   .sg-colname { font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); text-align:right; }
-  .bf-gallery-main.noimg::after { content:'Photo not available'; font-size:12px; color:#6b7280; }
+  .bf-gallery-main.noimg::after { content:'Photo coming soon'; font-size:12px; color:#6b7280; }
   .sg-mat { font-size:11.5px; color:var(--text-muted); line-height:1.5; margin-bottom:10px; }
   .sg-mat b { color:var(--text); font-weight:600; margin-right:4px; }
   .sg-color { display:grid; grid-template-columns:132px 1fr; gap:12px; align-items:start; padding:10px 0; border-top:1px solid var(--border); }
@@ -691,6 +691,7 @@ html.light .sidebar a:hover {
   .item-row .item-code { font-size:12px; font-weight:500; color:var(--text-muted); overflow:visible; }
   .sg-size { display:block; }
   .bf-gallery-main, .bf-thumb { background:#fff !important; }
+  .bf-gallery-main.noimg { height:90px; background:var(--surface) !important; cursor:default; }
   .sg-covertiles { position:absolute; top:7%; right:4%; width:min(46%,560px); display:grid; grid-template-columns:1fr 1fr; gap:14px; opacity:.92; }
   .sg-covertiles img { width:100%; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:14px; }
   @media (max-width: 900px) { .sg-color { grid-template-columns:1fr; } .sg-covertiles { width:auto; left:6%; right:6%; top:4%; grid-template-columns:repeat(4,1fr); gap:8px; } }
@@ -856,7 +857,7 @@ html.light .sidebar a:hover {
 <script>
 /* ═══ SOFTGOODS catalog data (gloves + socks) ═══
    status: 'available' | 'etd' (etd = YYYY-MM-DD) | 'unavailable'
-   Only items with Ecom Flag Y are listed. */
+   Lists Ecom Flag Y items, plus YS items that have a next stock date and quantity. */
 const SOFT_DATA = [
  {"group": "Escape Gloves", "model": "CW-GLBS-YS21", "cat": "SUMMER", "type": "Short finger", "tagline": "Race-ready grip with targeted padding", "desc": "Short-finger gloves with a three-piece palm and PORON XRD pads placed to work with the latest Shimano shifters.", "feats": ["Three-piece palm with ergonomic finger gussets", "Grip layout limits slip between palm, glove and shifter", "PORON XRD palm padding", "Breathable, aero back of hand", "Center pull-off tab", "Soft terry thumb for wiping sweat"], "material": "Palm: synthetic leather", "note": "", "images": {"Black": ["20240805_ECWGLBSYS21ML01_01.jpg"], "White": ["20240805_ECWGLBSYS21MW01_01.jpg"]}, "items": [
    {"code": "ECWGLBSYS21ML0104", "desc1": "Escape Gloves", "desc2": "Black S", "color": "Black", "size": "S", "fit": "", "status": "available", "etd": ""},
@@ -881,6 +882,8 @@ const SOFT_DATA = [
    {"code": "ECWGLBSZS31UG3506", "desc1": "Explorer Gel Gloves", "desc2": "Jade Gray L", "color": "Jade Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS31UG3507", "desc1": "Explorer Gel Gloves", "desc2": "Jade Gray XL", "color": "Jade Gray", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS31UG3508", "desc1": "Explorer Gel Gloves", "desc2": "Jade Gray XXL", "color": "Jade Gray", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLBSZS31UL0102", "desc1": "Explorer Gel Gloves", "desc2": "Black XXS", "color": "Black", "size": "XXS", "fit": "", "status": "available", "etd": ""},
+   {"code": "ECWGLBSZS31UL0103", "desc1": "Explorer Gel Gloves", "desc2": "Black XS", "color": "Black", "size": "XS", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS31UL0104", "desc1": "Explorer Gel Gloves", "desc2": "Black S", "color": "Black", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS31UL0105", "desc1": "Explorer Gel Gloves", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS31UL0106", "desc1": "Explorer Gel Gloves", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-25"},
@@ -891,6 +894,8 @@ const SOFT_DATA = [
    {"code": "ECWGLBSZS31UN0106", "desc1": "Explorer Gel Gloves", "desc2": "Navy L", "color": "Navy", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-08"},
    {"code": "ECWGLBSZS31UN0107", "desc1": "Explorer Gel Gloves", "desc2": "Navy XL", "color": "Navy", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-08"},
    {"code": "ECWGLBSZS31UN0108", "desc1": "Explorer Gel Gloves", "desc2": "Navy XXL", "color": "Navy", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLBSZS31UW0102", "desc1": "Explorer Gel Gloves", "desc2": "White XXS", "color": "White", "size": "XXS", "fit": "", "status": "available", "etd": ""},
+   {"code": "ECWGLBSZS31UW0103", "desc1": "Explorer Gel Gloves", "desc2": "White XS", "color": "White", "size": "XS", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS31UW0104", "desc1": "Explorer Gel Gloves", "desc2": "White S", "color": "White", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS31UW0105", "desc1": "Explorer Gel Gloves", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS31UW0106", "desc1": "Explorer Gel Gloves", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-08"},
@@ -905,6 +910,8 @@ const SOFT_DATA = [
    {"code": "ECWGLBSZS32UE0706", "desc1": "Explorer FF Gel Gloves", "desc2": "Olive L", "color": "Olive", "size": "L", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS32UE0707", "desc1": "Explorer FF Gel Gloves", "desc2": "Olive XL", "color": "Olive", "size": "XL", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS32UE0708", "desc1": "Explorer FF Gel Gloves", "desc2": "Olive XXL", "color": "Olive", "size": "XXL", "fit": "", "status": "available", "etd": ""},
+   {"code": "ECWGLBSZS32UL0102", "desc1": "Explorer FF Gel Gloves", "desc2": "Black XXS", "color": "Black", "size": "XXS", "fit": "", "status": "available", "etd": ""},
+   {"code": "ECWGLBSZS32UL0103", "desc1": "Explorer FF Gel Gloves", "desc2": "Black XS", "color": "Black", "size": "XS", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS32UL0104", "desc1": "Explorer FF Gel Gloves", "desc2": "Black S", "color": "Black", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-08"},
    {"code": "ECWGLBSZS32UL0105", "desc1": "Explorer FF Gel Gloves", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-08"},
    {"code": "ECWGLBSZS32UL0106", "desc1": "Explorer FF Gel Gloves", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "available", "etd": ""},
@@ -951,6 +958,8 @@ const SOFT_DATA = [
    {"code": "ECWGLBSZS61UR2706", "desc1": "Airway Gloves", "desc2": "Dark Red L", "color": "Dark Red", "size": "L", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS61UR2707", "desc1": "Airway Gloves", "desc2": "Dark Red XL", "color": "Dark Red", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-08"},
    {"code": "ECWGLBSZS61UR2708", "desc1": "Airway Gloves", "desc2": "Dark Red XXL", "color": "Dark Red", "size": "XXL", "fit": "", "status": "available", "etd": ""},
+   {"code": "ECWGLBSZS61UW0102", "desc1": "Airway Gloves", "desc2": "White XXS", "color": "White", "size": "XXS", "fit": "", "status": "available", "etd": ""},
+   {"code": "ECWGLBSZS61UW0103", "desc1": "Airway Gloves", "desc2": "White XS", "color": "White", "size": "XS", "fit": "", "status": "available", "etd": ""},
    {"code": "ECWGLBSZS61UW0104", "desc1": "Airway Gloves", "desc2": "White S", "color": "White", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS61UW0105", "desc1": "Airway Gloves", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-25"},
    {"code": "ECWGLBSZS61UW0106", "desc1": "Airway Gloves", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-25"},
@@ -1102,6 +1111,126 @@ const SOFT_DATA = [
    {"code": "ECWSCBWZS11UN0160", "desc1": "Performance Wool Socks", "desc2": "Navy S-M (Shoe 36-40)", "color": "Navy", "size": "S-M", "fit": "Shoe 36-40", "status": "available", "etd": ""},
    {"code": "ECWSCBWZS11UN0123", "desc1": "Performance Wool Socks", "desc2": "Navy M-L (Shoe 41-44)", "color": "Navy", "size": "M-L", "fit": "Shoe 41-44", "status": "available", "etd": ""},
    {"code": "ECWSCBWZS11UN0161", "desc1": "Performance Wool Socks", "desc2": "Navy L-XL (Shoe 45-48)", "color": "Navy", "size": "L-XL", "fit": "Shoe 45-48", "status": "available", "etd": ""}
+ ]},
+ {"group": "S-PHYRE Gloves", "model": "CW-GLRS-AS11", "cat": "SUMMER", "type": "Short finger · SS27", "tagline": "S-PHYRE short-finger gloves for 2027", "desc": "New S-PHYRE road glove with a light mesh back of hand. Full product details will follow closer to the season launch.", "feats": ["Mesh back of hand", "Short-finger cut"], "material": "", "note": "", "images": {"White": ["ECWGLRSAS11UW0106-SHIC165_01.JPG", "ECWGLRSAS11UW0106-SHIC165_02.JPG"]}, "items": [
+   {"code": "ECWGLRSAS11UW0103", "desc1": "S-PHYRE Gloves", "desc2": "White XS", "color": "White", "size": "XS", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS11UW0104", "desc1": "S-PHYRE Gloves", "desc2": "White S", "color": "White", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS11UW0105", "desc1": "S-PHYRE Gloves", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS11UW0106", "desc1": "S-PHYRE Gloves", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS11UW0107", "desc1": "S-PHYRE Gloves", "desc2": "White XL", "color": "White", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS11UW0108", "desc1": "S-PHYRE Gloves", "desc2": "White XXL", "color": "White", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-03-08"}
+ ]},
+ {"group": "S-PHYRE Speed Gloves", "model": "CW-GLRS-AS13", "cat": "SUMMER", "type": "Short finger · SS27", "tagline": "Aero short-finger gloves for 2027", "desc": "New S-PHYRE race glove with a ribbed back of hand and a long, close-fitting cuff. Full product details will follow closer to the season launch.", "feats": ["Ribbed back of hand", "Long, close-fitting cuff", "Short-finger cut"], "material": "", "note": "", "images": {"Blue": ["ECWGLRSAS13UB0106-SHIC8_01.JPG", "ECWGLRSAS13UB0106-SHIC8_02.JPG"], "Black": ["ECWGLRSAS13UL0106-SHIC6_01.JPG", "ECWGLRSAS13UL0106-SHIC6_02.JPG"], "White": ["ECWGLRSAS13UW0106-SHIC165_01.JPG", "ECWGLRSAS13UW0106-SHIC165_02.JPG"]}, "items": [
+   {"code": "ECWGLRSAS13UB0104", "desc1": "S-PHYRE Speed Gloves", "desc2": "Blue S", "color": "Blue", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UB0105", "desc1": "S-PHYRE Speed Gloves", "desc2": "Blue M", "color": "Blue", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UB0106", "desc1": "S-PHYRE Speed Gloves", "desc2": "Blue L", "color": "Blue", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UB0107", "desc1": "S-PHYRE Speed Gloves", "desc2": "Blue XL", "color": "Blue", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UB0108", "desc1": "S-PHYRE Speed Gloves", "desc2": "Blue XXL", "color": "Blue", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UL0104", "desc1": "S-PHYRE Speed Gloves", "desc2": "Black S", "color": "Black", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UL0105", "desc1": "S-PHYRE Speed Gloves", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UL0106", "desc1": "S-PHYRE Speed Gloves", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UL0107", "desc1": "S-PHYRE Speed Gloves", "desc2": "Black XL", "color": "Black", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UL0108", "desc1": "S-PHYRE Speed Gloves", "desc2": "Black XXL", "color": "Black", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UW0104", "desc1": "S-PHYRE Speed Gloves", "desc2": "White S", "color": "White", "size": "S", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UW0105", "desc1": "S-PHYRE Speed Gloves", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UW0106", "desc1": "S-PHYRE Speed Gloves", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UW0107", "desc1": "S-PHYRE Speed Gloves", "desc2": "White XL", "color": "White", "size": "XL", "fit": "", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWGLRSAS13UW0108", "desc1": "S-PHYRE Speed Gloves", "desc2": "White XXL", "color": "White", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-03-08"}
+ ]},
+ {"group": "S-PHYRE OR Gloves", "model": "CW-GLRS-AS14", "cat": "SUMMER", "type": "Full finger · SS27", "tagline": "S-PHYRE full-finger gloves for 2027", "desc": "New S-PHYRE full-finger glove with a light mesh back of hand. Full product details will follow closer to the season launch.", "feats": ["Mesh back of hand", "Full-finger cover", "Slip-on cuff"], "material": "", "note": "", "images": {"Black": ["ECWGLRSAS14UL0106-SHIC6_01.JPG", "ECWGLRSAS14UL0106-SHIC6_02.JPG"], "White": ["ECWGLRSAS14UW0106-SHIC165_01.JPG", "ECWGLRSAS14UW0106-SHIC165_02.JPG"]}, "items": [
+   {"code": "ECWGLRSAS14UL0108", "desc1": "S-PHYRE OR Gloves", "desc2": "Black XXL", "color": "Black", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLRSAS14UW0104", "desc1": "S-PHYRE OR Gloves", "desc2": "White S", "color": "White", "size": "S", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLRSAS14UW0105", "desc1": "S-PHYRE OR Gloves", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLRSAS14UW0106", "desc1": "S-PHYRE OR Gloves", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLRSAS14UW0107", "desc1": "S-PHYRE OR Gloves", "desc2": "White XL", "color": "White", "size": "XL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLRSAS14UW0108", "desc1": "S-PHYRE OR Gloves", "desc2": "White XXL", "color": "White", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-04-12"}
+ ]},
+ {"group": "Trail Gloves", "model": "CW-GLMS-AS72", "cat": "SUMMER", "type": "Full finger · SS27", "tagline": "Full-finger trail gloves for 2027", "desc": "New full-finger glove for trail riding with a clean, slip-on cuff. Full product details will follow closer to the season launch.", "feats": ["Full-finger cover", "Slip-on cuff"], "material": "", "note": "", "images": {"Blue Gray": ["ECWGLMSAS72UG2906-SHIC397_01.JPG", "ECWGLMSAS72UG2906-SHIC397_02.JPG"], "Black": ["ECWGLMSAS72UL0106-SHIC6_01.JPG", "ECWGLMSAS72UL0106-SHIC6_02.JPG"], "Smoky Navy": ["ECWGLMSAS72UN1506-SHIC439_01.JPG", "ECWGLMSAS72UN1506-SHIC439_02.JPG"]}, "items": [
+   {"code": "ECWGLMSAS72UG2904", "desc1": "Trail Gloves", "desc2": "Blue Gray S", "color": "Blue Gray", "size": "S", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UG2905", "desc1": "Trail Gloves", "desc2": "Blue Gray M", "color": "Blue Gray", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UG2906", "desc1": "Trail Gloves", "desc2": "Blue Gray L", "color": "Blue Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UG2907", "desc1": "Trail Gloves", "desc2": "Blue Gray XL", "color": "Blue Gray", "size": "XL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UG2908", "desc1": "Trail Gloves", "desc2": "Blue Gray XXL", "color": "Blue Gray", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UL0104", "desc1": "Trail Gloves", "desc2": "Black S", "color": "Black", "size": "S", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UL0105", "desc1": "Trail Gloves", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UL0106", "desc1": "Trail Gloves", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UL0107", "desc1": "Trail Gloves", "desc2": "Black XL", "color": "Black", "size": "XL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UL0108", "desc1": "Trail Gloves", "desc2": "Black XXL", "color": "Black", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UN1504", "desc1": "Trail Gloves", "desc2": "Smoky Navy S", "color": "Smoky Navy", "size": "S", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UN1505", "desc1": "Trail Gloves", "desc2": "Smoky Navy M", "color": "Smoky Navy", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UN1506", "desc1": "Trail Gloves", "desc2": "Smoky Navy L", "color": "Smoky Navy", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UN1507", "desc1": "Trail Gloves", "desc2": "Smoky Navy XL", "color": "Smoky Navy", "size": "XL", "fit": "", "status": "etd", "etd": "2027-04-12"},
+   {"code": "ECWGLMSAS72UN1508", "desc1": "Trail Gloves", "desc2": "Smoky Navy XXL", "color": "Smoky Navy", "size": "XXL", "fit": "", "status": "etd", "etd": "2027-04-12"}
+ ]},
+ {"group": "Escape Gloves (SS28)", "model": "CW-GLBS-BS21", "cat": "SUMMER", "type": "SS28", "tagline": "Next-season Escape Gloves", "desc": "2028 season version of the Escape Gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Gray": [], "Glacier Gray": [], "Ivory": [], "Black": [], "White": []}, "items": [
+   {"code": "ECWGLBSBS21UG0106P1", "desc1": "Escape Gloves (SS28)", "desc2": "Gray L", "color": "Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS21UG1005P1", "desc1": "Escape Gloves (SS28)", "desc2": "Glacier Gray M", "color": "Glacier Gray", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS21UG1006P1", "desc1": "Escape Gloves (SS28)", "desc2": "Glacier Gray L", "color": "Glacier Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS21UG3106P1", "desc1": "Escape Gloves (SS28)", "desc2": "Ivory L", "color": "Ivory", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS21UL0105P1", "desc1": "Escape Gloves (SS28)", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS21UL0106P1", "desc1": "Escape Gloves (SS28)", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS21UW0106P1", "desc1": "Escape Gloves (SS28)", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
+ ]},
+ {"group": "Shimano Advanced Gloves (SS28)", "model": "CW-GLBS-BS41", "cat": "SUMMER", "type": "SS28", "tagline": "Next-season Advanced Gloves", "desc": "2028 season version of the Shimano Advanced Gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Gray": [], "Glacier Gray": [], "Ivory": [], "Black": [], "White": []}, "items": [
+   {"code": "ECWGLBSBS41UG0106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Gray L", "color": "Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS41UG1006P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Glacier Gray L", "color": "Glacier Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS41UG3106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Ivory L", "color": "Ivory", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS41UL0106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS41UW0106P1", "desc1": "Shimano Advanced Gloves (SS28)", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
+ ]},
+ {"group": "Evolve Gloves (SS28)", "model": "CW-GLBS-BS51", "cat": "SUMMER", "type": "SS28", "tagline": "Next-season Evolve Gloves", "desc": "2028 season version of the Evolve Gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Dark Gray": [], "Ivory": [], "Navy": []}, "items": [
+   {"code": "ECWGLBSBS51UG2006P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Dark Gray L", "color": "Dark Gray", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS51UG3105P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Ivory M", "color": "Ivory", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS51UG3106P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Ivory L", "color": "Ivory", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLBSBS51UN0106P1", "desc1": "Evolve Gloves (SS28)", "desc2": "Navy L", "color": "Navy", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
+ ]},
+ {"group": "S-PHYRE FF Gloves (SS28)", "model": "CW-GLRS-BS12", "cat": "SUMMER", "type": "Full finger · SS28", "tagline": "Next-season S-PHYRE full-finger gloves", "desc": "2028 season S-PHYRE full-finger gloves. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Black": [], "White": []}, "items": [
+   {"code": "ECWGLRSBS12UL0105P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "Black M", "color": "Black", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLRSBS12UL0106P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "Black L", "color": "Black", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLRSBS12UW0105P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "White M", "color": "White", "size": "M", "fit": "", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWGLRSBS12UW0106P1", "desc1": "S-PHYRE FF Gloves (SS28)", "desc2": "White L", "color": "White", "size": "L", "fit": "", "status": "etd", "etd": "2027-04-16"}
+ ]},
+ {"group": "S-PHYRE Speed Socks", "model": "CW-SCRS-AS41", "cat": "SOCKS", "type": "Tall · SS27", "tagline": "Tall aero socks for 2027", "desc": "New S-PHYRE race sock with a tall ribbed leg. Full product details will follow closer to the season launch.", "feats": ["Tall, vertically ribbed leg", "Knitted foot"], "material": "", "note": "", "images": {"Black": ["ECWSCRSAS41UL0123-SHIC6_01.JPG", "ECWSCRSAS41UL0123-SHIC6_02.JPG", "ECWSCRSAS41UL0123-SHIC6_03.JPG", "ECWSCRSAS41UL0123-SHIC6_04.JPG"], "White": ["ECWSCRSAS41UW0123-SHIC165_01.JPG", "ECWSCRSAS41UW0123-SHIC165_02.JPG", "ECWSCRSAS41UW0123-SHIC165_03.JPG", "ECWSCRSAS41UW0123-SHIC165_04.JPG"]}, "items": [
+   {"code": "ECWSCRSAS41UL0160", "desc1": "S-PHYRE Speed Socks", "desc2": "Black S-M (Shoe 36-40)", "color": "Black", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS41UL0123", "desc1": "S-PHYRE Speed Socks", "desc2": "Black M-L (Shoe 41-44)", "color": "Black", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS41UL0161", "desc1": "S-PHYRE Speed Socks", "desc2": "Black L-XL (Shoe 45-48)", "color": "Black", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS41UW0160", "desc1": "S-PHYRE Speed Socks", "desc2": "White S-M (Shoe 36-40)", "color": "White", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS41UW0123", "desc1": "S-PHYRE Speed Socks", "desc2": "White M-L (Shoe 41-44)", "color": "White", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS41UW0161", "desc1": "S-PHYRE Speed Socks", "desc2": "White L-XL (Shoe 45-48)", "color": "White", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-03-08"}
+ ]},
+ {"group": "S-PHYRE Short Socks", "model": "CW-SCRS-AS32", "cat": "SOCKS", "type": "Short · SS27", "tagline": "Low-cut S-PHYRE socks for 2027", "desc": "New ankle-height S-PHYRE sock. Full product details will follow closer to the season launch.", "feats": ["Low, ankle-height cut"], "material": "", "note": "", "images": {"White": ["ECWSCRSAS32UW0123-SHIC165_01.JPG", "ECWSCRSAS32UW0123-SHIC165_02.JPG", "ECWSCRSAS32UW0123-SHIC165_03.JPG", "ECWSCRSAS32UW0123-SHIC165_04.JPG"]}, "items": [
+   {"code": "ECWSCRSAS32UW0160", "desc1": "S-PHYRE Short Socks", "desc2": "White S-M (Shoe 36-40)", "color": "White", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS32UW0123", "desc1": "S-PHYRE Short Socks", "desc2": "White M-L (Shoe 41-44)", "color": "White", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCRSAS32UW0161", "desc1": "S-PHYRE Short Socks", "desc2": "White L-XL (Shoe 45-48)", "color": "White", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-03-08"}
+ ]},
+ {"group": "S-PHYRE Merino Socks", "model": "CW-SCRW-AS31", "cat": "SOCKS", "type": "Merino · 2027", "tagline": "S-PHYRE merino socks for 2027", "desc": "New season S-PHYRE merino socks. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Gray": [], "Light Gray": [], "Black": []}, "items": [
+   {"code": "ECWSCRWAS31UG0160", "desc1": "S-PHYRE Merino Socks", "desc2": "Gray S-M (Shoe 36-40)", "color": "Gray", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UG0123", "desc1": "S-PHYRE Merino Socks", "desc2": "Gray M-L (Shoe 41-44)", "color": "Gray", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UG0161", "desc1": "S-PHYRE Merino Socks", "desc2": "Gray L-XL (Shoe 45-48)", "color": "Gray", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UG2160", "desc1": "S-PHYRE Merino Socks", "desc2": "Light Gray S-M (Shoe 36-40)", "color": "Light Gray", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UG2123", "desc1": "S-PHYRE Merino Socks", "desc2": "Light Gray M-L (Shoe 41-44)", "color": "Light Gray", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UG2161", "desc1": "S-PHYRE Merino Socks", "desc2": "Light Gray L-XL (Shoe 45-48)", "color": "Light Gray", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UL0160", "desc1": "S-PHYRE Merino Socks", "desc2": "Black S-M (Shoe 36-40)", "color": "Black", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UL0123", "desc1": "S-PHYRE Merino Socks", "desc2": "Black M-L (Shoe 41-44)", "color": "Black", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCRWAS31UL0161", "desc1": "S-PHYRE Merino Socks", "desc2": "Black L-XL (Shoe 45-48)", "color": "Black", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-08-02"}
+ ]},
+ {"group": "Evolve Socks", "model": "CW-SCBS-YS51", "cat": "SOCKS", "type": "All season", "tagline": "Durable all-season socks", "desc": "Hard-wearing cycling socks with a knit that holds its place on the calf.", "feats": ["Calf knit helps stop the sock sliding down", "Breathable mesh instep", "Extra cushioning under the ball of the foot", "Reinforced heel"], "material": "", "note": "", "images": {"Frost Gray": ["ECWSCBSYS51UG12_01.JPG", "ECWSCBSYS51UG12_02.JPG", "ECWSCBSYS51UG12_03.JPG", "ECWSCBSYS51UG12_04.JPG", "ECWSCBSYS51UG12_05.JPG"]}, "items": [
+   {"code": "ECWSCBSYS51UG1260", "desc1": "Evolve Socks", "desc2": "Frost Gray S-M (Shoe 36-40)", "color": "Frost Gray", "size": "S-M", "fit": "Shoe 36-40", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCBSYS51UG1223", "desc1": "Evolve Socks", "desc2": "Frost Gray M-L (Shoe 41-44)", "color": "Frost Gray", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-03-08"},
+   {"code": "ECWSCBSYS51UG1261", "desc1": "Evolve Socks", "desc2": "Frost Gray L-XL (Shoe 45-48)", "color": "Frost Gray", "size": "L-XL", "fit": "Shoe 45-48", "status": "etd", "etd": "2027-03-08"}
+ ]},
+ {"group": "Performance Oversocks", "model": "CW-SCBW-AS61", "cat": "SOCKS", "type": "Oversocks · 2027", "tagline": "One-size oversocks for 2027", "desc": "New season oversocks in one size (shoe 40-45). Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Black": [], "White": []}, "items": [
+   {"code": "ECWSCBWAS61UL0101", "desc1": "Performance Oversocks", "desc2": "Black One Size (Shoe 40-45)", "color": "Black", "size": "One Size", "fit": "Shoe 40-45", "status": "etd", "etd": "2027-08-02"},
+   {"code": "ECWSCBWAS61UW0101", "desc1": "Performance Oversocks", "desc2": "White One Size (Shoe 40-45)", "color": "White", "size": "One Size", "fit": "Shoe 40-45", "status": "etd", "etd": "2027-08-02"}
+ ]},
+ {"group": "Evolve Socks (SS28)", "model": "CW-SCBS-BS51", "cat": "SOCKS", "type": "SS28", "tagline": "Next-season Evolve Socks", "desc": "2028 season version of the Evolve Socks. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Black": [], "White": []}, "items": [
+   {"code": "ECWSCBSBS51UL0123P1", "desc1": "Evolve Socks (SS28)", "desc2": "Black M-L (Shoe 41-44)", "color": "Black", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWSCBSBS51UW0123P1", "desc1": "Evolve Socks (SS28)", "desc2": "White M-L (Shoe 41-44)", "color": "White", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"}
+ ]},
+ {"group": "Performance Thin Socks (SS28)", "model": "CW-SCBS-BS61", "cat": "SOCKS", "type": "SS28", "tagline": "Next-season thin performance socks", "desc": "2028 season Performance Thin Socks. Full product details will follow closer to the season launch.", "feats": [], "material": "", "note": "", "images": {"Teal": [], "Beige": [], "White": []}, "items": [
+   {"code": "ECWSCBSBS61UE2623P1", "desc1": "Performance Thin Socks (SS28)", "desc2": "Teal M-L (Shoe 41-44)", "color": "Teal", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWSCBSBS61UF0123P1", "desc1": "Performance Thin Socks (SS28)", "desc2": "Beige M-L (Shoe 41-44)", "color": "Beige", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"},
+   {"code": "ECWSCBSBS61UW0123P1", "desc1": "Performance Thin Socks (SS28)", "desc2": "White M-L (Shoe 41-44)", "color": "White", "size": "M-L", "fit": "Shoe 41-44", "status": "etd", "etd": "2027-04-16"}
  ]}
 ];
 const SOFT_IMG = 'www.shimanoshop-eu.com/Shop/Artikel_KenmerkOptie/';
@@ -1214,7 +1343,7 @@ function renderModelCard(m) {
   if (searchQuery) { const f = items.filter(it => (it.code + ' ' + it.desc1 + ' ' + it.desc2).toLowerCase().includes(searchQuery)); if (f.length) items = f; }
   const colors = [...new Set(items.map(i => i.color))];
   const cur = selColor[id] = colors.includes(selColor[id]) ? selColor[id] : colors[0];
-  const first = m.images[cur][0];
+  const first = m.images[cur][0] || '';
   return `
   <div class="model-card open" id="mc-${id}">
     <div class="model-card-header" onclick="toggleCard('${id}')">
@@ -1226,7 +1355,7 @@ function renderModelCard(m) {
     <div class="model-items">
       <div class="bf-body">
         <div>
-          <div class="bf-gallery-main" onclick="openLightbox('${id}')"><img id="gal-mainimg-${id}" src="${imgUrl(first, 700)}" data-file="${first}" alt="${escHtml(m.group + ' ' + cur)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"></div>
+          <div class="bf-gallery-main ${first ? '' : 'noimg'}" onclick="openLightbox('${id}')"><img id="gal-mainimg-${id}" ${first ? `src="${imgUrl(first, 700)}"` : 'style="display:none"'} data-file="${first}" alt="${escHtml(m.group + ' ' + cur)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"></div>
           <div class="sg-galfoot"><div class="bf-thumbs" id="gal-thumbs-${id}">${thumbsHtml(m, id, cur)}</div><span class="sg-colname" id="gal-color-${id}">${cur}</span></div>
         </div>
         <div class="bf-info">
@@ -1247,7 +1376,7 @@ function renderColor(m, id, color, items, on) {
   return `
   <div class="sg-color ${on ? 'active' : ''}" data-color="${color}">
     <button type="button" class="sg-colhead" onclick="setColor('${id}','${color}')" title="Show ${color} photos">
-      <span class="sg-colimg"><img src="${imgUrl(f, 120)}" data-file="${f}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"></span>
+      ${f ? `<span class="sg-colimg"><img src="${imgUrl(f, 120)}" data-file="${f}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"></span>` : ''}
       <span>${color}</span>
     </button>
     <div class="items-grid">${items.map(renderItemRow).join('')}</div>
