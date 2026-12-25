@@ -1481,7 +1481,7 @@ function isNew(it) {
 const NEW_BADGE = '<span class="new-badge">NEW</span>';
 function fmtEtd(d) { const p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d; }
 function statusBadge(it) {
-  if (it.status === 'available') return '<span class="badge avail"><span class="badge-dot"></span>AVAIL</span>';
+  if (it.status === 'available') return '<span class="badge avail"><span class="badge-dot"></span>IN STOCK</span>';
   if (it.status === 'etd') return `<span class="badge etd"><span class="badge-dot"></span>ETD${it.etd ? ' ' + fmtEtd(it.etd) : ''}</span>`;
   return '<span class="badge unavail"><span class="badge-dot"></span>N/A</span>';
 }

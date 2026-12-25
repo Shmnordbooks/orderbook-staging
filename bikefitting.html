@@ -1115,7 +1115,7 @@ function renderModelCard(m) {
 }
 
 function statusBadge(it) {
-  if (it.status === 'available') return '<span class="badge avail"><span class="badge-dot"></span>AVAIL</span>';
+  if (it.status === 'available') return '<span class="badge avail"><span class="badge-dot"></span>IN STOCK</span>';
   if (it.status === 'etd') return `<span class="badge etd"><span class="badge-dot"></span>ETD${it.etd ? ' ' + it.etd : ''}</span>`;
   if (it.status === 'request') return '<span class="badge req"><span class="badge-dot"></span>ON REQUEST</span>';
   return '<span class="badge unavail"><span class="badge-dot"></span>N/A</span>';

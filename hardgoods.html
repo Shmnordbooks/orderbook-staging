@@ -2473,7 +2473,7 @@ html.light .sidebar a:hover {
       <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search">✕</button>
     </div>
     <div class="header-stats">
-      <div class="stat-pill avail"><div class="stat-dot"></div><span id="headerAvail">3,619</span> Available</div>
+      <div class="stat-pill avail"><div class="stat-dot"></div><span id="headerAvail">3,619</span> In stock</div>
       <div class="stat-pill etd"><div class="stat-dot"></div><span id="headerEtd">641</span> ETD</div>
       <div class="stat-pill unavail"><div class="stat-dot"></div><span id="headerUnavail">49</span> N/A</div>
     </div>
@@ -2495,7 +2495,7 @@ html.light .sidebar a:hover {
     <div class="sidebar-donut-wrap">
       <canvas id="stockDonut" class="sidebar-donut-canvas" width="64" height="64"></canvas>
       <div class="sidebar-donut-legend">
-        <div class="sidebar-donut-item"><span class="sidebar-donut-dot" style="background:var(--avail)"></span><span id="legendAvail">—</span> Avail</div>
+        <div class="sidebar-donut-item"><span class="sidebar-donut-dot" style="background:var(--avail)"></span><span id="legendAvail">—</span> In stock</div>
         <div class="sidebar-donut-item"><span class="sidebar-donut-dot" style="background:var(--etd)"></span><span id="legendEtd">—</span> ETD</div>
         <div class="sidebar-donut-item"><span class="sidebar-donut-dot" style="background:var(--unavail)"></span><span id="legendUnavail">—</span> N/A</div>
       </div>
@@ -38909,7 +38909,7 @@ function getFiltered() {
 }
 
 function badgeHtml(status, etd) {
-  if (status === 'available') return '<span class="badge avail"><span class="badge-dot"></span>Available</span>';
+  if (status === 'available') return '<span class="badge avail"><span class="badge-dot"></span>In stock</span>';
   if (status === 'etd') return `<span class="badge etd"><span class="badge-dot"></span>${etd}</span>`;
   return '<span class="badge unavail"><span class="badge-dot"></span>N/A</span>';
 }
@@ -39394,7 +39394,7 @@ function updateGsConfigDisplay(key, prefix, opt) {
   
   document.getElementById(prefix+'-config-display').innerHTML = display;
   document.getElementById(prefix+'-stats').innerHTML = `
-    <div class="gs-config-stat"><span class="badge-dot" style="width:6px;height:6px;border-radius:50%;background:var(--avail);display:inline-block;"></span> <strong>${avail}</strong> Available</div>
+    <div class="gs-config-stat"><span class="badge-dot" style="width:6px;height:6px;border-radius:50%;background:var(--avail);display:inline-block;"></span> <strong>${avail}</strong> In stock</div>
     <div class="gs-config-stat"><span class="badge-dot" style="width:6px;height:6px;border-radius:50%;background:var(--etd);display:inline-block;"></span> <strong>${etd}</strong> ETD</div>
     <div class="gs-config-stat"><span class="badge-dot" style="width:6px;height:6px;border-radius:50%;background:var(--unavail);display:inline-block;"></span> <strong>${unavail}</strong> N/A</div>
     <div class="gs-config-stat" style="margin-left:8px;"><strong>${items.length}</strong> total components</div>
@@ -39481,7 +39481,7 @@ function buildGsRows(items, tableId) {
     const qtyVal = orderList[item.code] ? (typeof orderList[item.code] === 'object' ? orderList[item.code].qty : orderList[item.code]) : '';
     const hasVal = qtyVal ? 'true' : 'false';
     let badge = '';
-    if (item.status==='available') badge = '<span class="badge avail"><span class="badge-dot"></span>Available</span>';
+    if (item.status==='available') badge = '<span class="badge avail"><span class="badge-dot"></span>In stock</span>';
     else if (item.status==='etd') badge = `<span class="badge etd"><span class="badge-dot"></span>${item.etd}</span>`;
     else badge = '<span class="badge unavail"><span class="badge-dot"></span>N/A</span>';
     
@@ -39703,7 +39703,7 @@ function renderSummaryPage() {
       else unavailCount++;
 
       var badge = '';
-      if (status === 'available') badge = '<span class="badge avail"><span class="badge-dot"></span>Available</span>';
+      if (status === 'available') badge = '<span class="badge avail"><span class="badge-dot"></span>In stock</span>';
       else if (status === 'etd') badge = '<span class="badge etd"><span class="badge-dot"></span>' + (etd || 'ETD') + '</span>';
       else badge = '<span class="badge unavail"><span class="badge-dot"></span>N/A</span>';
 
@@ -40013,7 +40013,7 @@ addSummaryChip();
 
   const stockFilters = [
     {id:'filterAll',   label:'All Products', status:'all',        cls:''},
-    {id:'filterAvail', label:'Available',    status:'available',  cls:'active-avail', dot:'var(--avail)'},
+    {id:'filterAvail', label:'In stock',     status:'available',  cls:'active-avail', dot:'var(--avail)'},
     {id:'filterEtd',   label:'ETD',          status:'etd',        cls:'active-etd',   dot:'var(--etd)'},
     {id:'filterUnavail',label:'Not Available',status:'unavailable',cls:'active-unavail',dot:'var(--unavail)'},
   ];
@@ -40087,7 +40087,7 @@ function drawStockDonut(cat) {
   // IN STOCK yazısı
   ctx.fillStyle = 'rgba(255,255,255,0.45)';
   ctx.font = '600 6px "Barlow Condensed", sans-serif';
-  ctx.fillText('AVAIL', cx, cy + 6);
+  ctx.fillText('IN STOCK', cx, cy + 6);
 }
 
 // Sidebar artık dikey scroll kullanıyor, yatay scrollbar widget'ına gerek yok

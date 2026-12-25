@@ -910,7 +910,7 @@ html.light .sidebar a:hover {
   <!-- ORDER SUMMARY PANEL -->
   <aside class="order-panel">
     <div class="os-stats-bar">
-      <div class="os-stat-pill"><div class="os-dot" style="background:var(--avail)"></div><span id="osAvail">0</span> Avail</div>
+      <div class="os-stat-pill"><div class="os-dot" style="background:var(--avail)"></div><span id="osAvail">0</span> In stock</div>
       <div class="os-stat-pill"><div class="os-dot" style="background:var(--etd)"></div><span id="osEtd">0</span> ETD</div>
     </div>
     <div class="order-panel-header">
@@ -1189,7 +1189,7 @@ function renderItemRow(it) {
   const hasVal = qty > 0 ? 'true' : 'false';
   let statusBadge = '';
   if (it.status === 'available') {
-    statusBadge = '<span class="badge avail"><span class="badge-dot"></span>AVAIL</span>';
+    statusBadge = '<span class="badge avail"><span class="badge-dot"></span>IN STOCK</span>';
   } else if (it.status === 'etd') {
     const etdDate = it.etd ? new Date(it.etd).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'}) : '';
     statusBadge = `<span class="badge etd"><span class="badge-dot"></span>ETD${etdDate ? ' ' + etdDate : ''}</span>`;

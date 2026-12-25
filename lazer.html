@@ -3505,7 +3505,7 @@ function toggleModel(mn){
 }
 
 function fmtBadge(e){
-  if(e==='available')return'<span class="badge avail"><span class="badge-dot"></span>AVAIL</span>';
+  if(e==='available')return'<span class="badge avail"><span class="badge-dot"></span>IN STOCK</span>';
   if(e==='unavail')return'<span class="badge unavail"><span class="badge-dot"></span>N/A</span>';
   if(e&&e.match(/^\d{8}$/)){var d=e.slice(6,8)+'/'+e.slice(4,6)+'/'+e.slice(0,4);return'<span class="badge etd"><span class="badge-dot"></span>ETD '+d+'</span>';}
   return'<span class="badge" style="color:var(--text-muted)">\u2014</span>';
