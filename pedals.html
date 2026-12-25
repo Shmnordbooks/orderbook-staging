@@ -804,7 +804,7 @@ html.light .sidebar a:hover {
       <div class="hero-stats">
         <div class="hero-stat">
           <div class="hero-stat-val" id="statAvail">33</div>
-          <div class="hero-stat-lbl">Available</div>
+          <div class="hero-stat-lbl">In stock</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-val" id="statEtd">0</div>
@@ -879,7 +879,7 @@ html.light .sidebar a:hover {
     <div class="order-stats">
       <div class="order-stat">
         <div class="order-stat-val" id="panelAvail">0</div>
-        <div class="order-stat-lbl">Avail</div>
+        <div class="order-stat-lbl">In stock</div>
       </div>
       <div class="order-stat">
         <div class="order-stat-val" id="panelEtd">0</div>
@@ -1246,7 +1246,7 @@ function renderItemRow(it) {
   const hasVal = qty > 0 ? 'true' : 'false';
   let badge = '';
   if(it.status === 'available') {
-    badge = '<span class="badge avail"><span class="badge-dot"></span>AVAIL</span>';
+    badge = '<span class="badge avail"><span class="badge-dot"></span>IN STOCK</span>';
   } else if(it.status === 'etd') {
     const etdDate = it.etd ? ` ${it.etd}` : '';
     badge = `<span class="badge etd"><span class="badge-dot"></span>ETD${etdDate}</span>`;
