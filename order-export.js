@@ -108,6 +108,8 @@
     var rSave = t.campaignSavings > 0 ? sumRow('Campaign savings (included in prices)', t.campaignSavings) : -1;
     var rDisc = -1;   // disclaimer always right under the final amount
     if (PR.disclaimer) { var rd = blank(); rd[0] = '*** ' + PR.disclaimer.replace(/^Prices and stock availability/, 'PRICES and STOCK AVAILABILITY'); rows.push(rd); rDisc = rows.length - 1; }
+    // import / customs reminder (orders come from many countries)
+    var rCust = -1, rc = blank(); rc[0] = '*** IMPORT & CUSTOMS: Please have your customs agent confirm that all items can be cleared in your country before ordering. Duties, taxes and clearance are the buyer\'s responsibility (FCA Venray).'; rows.push(rc); rCust = rows.length - 1;
     rows[rTot][C['QTY']] = totQty;
     rows[rTot][C['Weight (kg)']] = anyKg ? Math.round(totKg * 100) / 100 : '';
 
@@ -116,9 +118,10 @@
       { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 15 }, { wch: 11 }, { wch: 12 }, { wch: 10 }];
     ws['!merges'] = [{ s: { r: 1, c: 0 }, e: { r: 1, c: NC - 1 } }, { s: { r: 2, c: 0 }, e: { r: 2, c: NC - 1 } }];
     // totals labels: merge List Price..Net Price so long labels are never cut off
-    for (var mr = last + 2; mr < rows.length; mr++) if (mr !== rDisc) ws['!merges'].push({ s: { r: mr, c: C['List Price'] }, e: { r: mr, c: LBL } });
+    for (var mr = last + 2; mr < rows.length; mr++) if (mr !== rDisc && mr !== rCust) ws['!merges'].push({ s: { r: mr, c: C['List Price'] }, e: { r: mr, c: LBL } });
     if (rDisc > -1) ws['!merges'].push({ s: { r: rDisc, c: 0 }, e: { r: rDisc, c: NC - 1 } });
-    ws['!rows'] = []; ws['!rows'][1] = { hpt: 30 }; ws['!rows'][2] = { hpt: 40 }; if (rDisc > -1) ws['!rows'][rDisc] = { hpt: 22 };
+    ws['!merges'].push({ s: { r: rCust, c: 0 }, e: { r: rCust, c: NC - 1 } });
+    ws['!rows'] = []; ws['!rows'][1] = { hpt: 30 }; ws['!rows'][2] = { hpt: 40 }; if (rDisc > -1) ws['!rows'][rDisc] = { hpt: 22 }; ws['!rows'][rCust] = { hpt: 22 };
     if (!ws['!sheetViews']) ws['!sheetViews'] = [{}];
     ws['!sheetViews'][0].showGridLines = false;
 
@@ -159,6 +162,10 @@
         if (r === rDisc) {
           s = { font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '7A4B00' } }, fill: { fgColor: { rgb: 'FFF1C7' } },
             alignment: { horizontal: 'left', vertical: 'center' }, border: { top: { style: 'thin', color: { rgb: 'E0A800' } }, bottom: { style: 'thin', color: { rgb: 'E0A800' } } } };
+        }
+        if (r === rCust) {
+          s = { font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '0B4F7A' } }, fill: { fgColor: { rgb: 'E3F2FC' } },
+            alignment: { horizontal: 'left', vertical: 'center' }, border: { bottom: { style: 'thin', color: { rgb: '0082CA' } } } };
         }
         if (money.indexOf(c) > -1 && typeof ws[a].v === 'number' && r >= first) {
           ws[a].z = '"€"#,##0.00'; s.numFmt = '"€"#,##0.00'; s.alignment = { horizontal: 'right' };
