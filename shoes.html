@@ -877,7 +877,7 @@ html.light .sidebar a:hover {
   <div class="sidebar-sep"></div>
   <div id="stockUpdatedBlock" style="padding: 12px 16px 16px;">
     <div style="font-size:9px;letter-spacing:0.12em;color:var(--text3,#555);text-transform:uppercase;margin-bottom:5px;">Stock Updated</div>
-    <div id="stockUpdatedTime" style="font-size:11px;font-weight:600;color:var(--text2,#aaa);letter-spacing:0.03em;">28 Oct 2026  10:54</div>
+    <div id="stockUpdatedTime" style="font-size:11px;font-weight:600;color:var(--text2,#aaa);letter-spacing:0.03em;">28 Dec 2026  10:44</div>
   </div>
   </nav>
 
@@ -13211,7 +13211,9 @@ window.addEventListener('DOMContentLoaded', function() {
     return (MS[m[2]]||m[2])+' '+m[3];
   }
   function update(){
-    var txt='Order Book — '+new Date().getFullYear();
+    var label=getLabel()||String(new Date().getFullYear());
+    var txt='Order Book — '+label;
+    document.title='Shimano — Shoes | '+label;
     document.querySelectorAll('[data-orderbook]').forEach(function(e){e.textContent=txt;});
     var cob=document.getElementById('coverOrderBookLabel');if(cob)cob.textContent=txt;
     document.querySelectorAll('p').forEach(function(p){
