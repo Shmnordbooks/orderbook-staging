@@ -273,7 +273,7 @@
     }).join(' ');
     return '<div class="aos">' +
       '<div class="aos-top"><div class="aos-small">' +
-        '<div><span>Order total</span><b>' + PR.eur(T.grand) + '</b></div>' +
+        '<div><span>Order total after discount</span><b>' + PR.eur(T.grand) + '</b></div>' +
         (T.etd > 0 ? '<div><span>ETD (backorder)</span><b>' + PR.eur(T.etd) + '</b></div>' : '') +
         (T.campaignSavings > 0 ? '<div class="save"><span>Campaign savings</span><b>' + PR.eur(T.campaignSavings) + '</b></div>' : '') +
         (T.volumeSavings > 0 ? '<div class="save"><span>Volume discount ' + PR.pctLabel(T.tier.pct) + '</span><b>' + PR.eur(T.volumeSavings) + '</b></div>' : '') +

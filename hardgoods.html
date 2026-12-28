@@ -39693,7 +39693,7 @@ function renderSummaryPage() {
       // BIKEFITTING.COM and SOFTGOODS keep their own availability in the shared cart
       if ((pg === 'bikefitting' || pg === 'softgoods') && v.status) {
         status = (v.status === 'request') ? 'etd' : v.status;
-        etd = (v.status === 'request') ? 'On request' : (v.etd ? 'ETD ' + v.etd : '');
+        etd = (v.status === 'request') ? 'On request' : (v.etd ? 'ETD ' + (window.ShimanoPricing && ShimanoPricing.fmtEtd ? ShimanoPricing.fmtEtd(v.etd) : v.etd) : '');
       }
 
       totalSkus++;
@@ -39771,7 +39771,7 @@ function renderSummaryPage() {
           (T.noPrice > 0 ? '<div class="oss-note muted">' + T.noPrice + ' pcs without a list price (price on request) are not included.</div>' : '') +
         '</div>' +
         '<div class="oss-nums">' +
-          '<div class="oss-num"><span>Order total</span><b>' + PR.eur(T.grand) + '</b></div>' +
+          '<div class="oss-num"><span>Order total after discount</span><b>' + PR.eur(T.grand) + '</b></div>' +
           (T.etd > 0 ? '<div class="oss-num muted"><span>ETD (backorder)</span><b>' + PR.eur(T.etd) + '</b></div>' : '') +
           (T.campaignSavings > 0 ? '<div class="oss-num save"><span>Campaign savings</span><b>' + PR.eur(T.campaignSavings) + '</b></div>' : '') +
           (T.volumeSavings > 0 ? '<div class="oss-num save"><span>Volume discount ' + PR.pctLabel(T.tier.pct) + '</span><b>' + PR.eur(T.volumeSavings) + '</b></div>' : '') +
@@ -40416,11 +40416,11 @@ document.addEventListener('click', e => {
 })();
 </script>
 <script>/* daily prices: always fetch the latest file (no browser cache) */document.write('<script src="prices-data.js?v='+Math.floor(Date.now()/300000)+'"><\/script>');</script>
-<script src="pricing.js?v=20261224a"></script>
+<script src="pricing.js?v=20261228a"></script>
 <script src="order-export.js?v=20261221c"></script>
-<script src="shared-cart.js?v=20261225a"></script>
-<script src="top-picks.js?v=20261109e"></script>
-<script src="cross-sell.js"></script>
+<script src="shared-cart.js?v=20261228a"></script>
+<script src="top-picks.js?v=20261228a"></script>
+<script src="cross-sell.js?v=20261228a"></script>
 <script>
 // Auto-open Order Summary when navigating from shoes/pedals via #openOrderSummary
 (function(){

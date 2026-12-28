@@ -499,7 +499,7 @@
 
   function stBadge(it) {
     if (it.status === 'available') return '<span class="tp-st av">In stock</span>';
-    return '<span class="tp-st etd">ETD' + (it.etd ? ' ' + esc(it.etd) : '') + '</span>';
+    return '<span class="tp-st etd">ETD' + (it.etd ? ' ' + esc((window.ShimanoPricing && ShimanoPricing.fmtEtd ? ShimanoPricing.fmtEtd(it.etd) : it.etd)) : '') + '</span>';
   }
 
   /* Photo on hover: reuses the page's product-photo map (pvHas / pvUrls). On touch screens a tap toggles it. */

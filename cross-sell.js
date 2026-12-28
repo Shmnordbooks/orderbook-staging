@@ -349,7 +349,7 @@
   }
   function statusTag(it) {
     if (it.status === 'available') return '<span class="xs-st xs-ok">In stock</span>';
-    return '<span class="xs-st xs-etd">ETD ' + esc(it.etd || '') + '</span>';
+    return '<span class="xs-st xs-etd">ETD ' + esc((window.ShimanoPricing && ShimanoPricing.fmtEtd ? ShimanoPricing.fmtEtd(it.etd || '') : it.etd || '')) + '</span>';
   }
 
   var actions = [];

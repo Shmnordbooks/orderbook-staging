@@ -32,10 +32,6 @@
     var r = D.items[String(code || '').trim()];
     if (!r) return null;
     var status = normStatus(statusHint) || FLAG[r[2]] || 'unavailable';
-    function fmtEtd(v) {   // 2027-01-15 -> 15 Jan 2027 (shoe pages store ISO dates)
-      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return v;
-      return (+m[3]) + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1] + ' ' + m[1];
-    }
     var out = { list: r[0], srp: r[1], net: r[0], status: status, campaign: null, etd: fmtEtd((D.etd && D.etd[String(code).trim()]) || '') };
     if (r.length > 4 && status === 'available' && CAMP[r[3]]) {
       out.net = r[4];
@@ -260,7 +256,17 @@
   }
   window.addEventListener('load', function () { unifyExport(); setTimeout(unifyExport, 1500); });
 
-  window.ShimanoPricing = { info: info, totals: totals, tiers: TIERS, pctLabel: pctLabel, minOrderNote: minOrderNote, panelHTML: panelHTML, eur: eur,
+  // ETD dates come as 2027-01-15 (shoes, softgoods), 20270115 (Lazer) or 15.01.2027; show all as "15 Jan 2027"
+  function fmtEtd(v) {
+    v = String(v || '').trim();
+    var m = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(v), d, mo, y;
+    if (m) { y = m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/.exec(v))) { d = +m[1]; mo = +m[2]; y = m[3]; }
+    else return v;
+    if (mo < 1 || mo > 12) return v;
+    return d + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo - 1] + ' ' + y;
+  }
+  window.ShimanoPricing = { fmtEtd: fmtEtd, info: info, totals: totals, tiers: TIERS, pctLabel: pctLabel, minOrderNote: minOrderNote, panelHTML: panelHTML, eur: eur,
     generated: D.generated, minOrder: MIN,
     disclaimer: 'Prices and stock availability are shown for guidance only and may contain errors or change without notice (E&OE).' };
 })();
