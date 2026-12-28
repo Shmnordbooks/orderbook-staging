@@ -321,6 +321,8 @@
   function injectUI() {
     var css = document.createElement('style');
     css.textContent = '\
+/* Order Summary count sits on the cart icon so it never runs past the narrow sidebar */\
+:has(> #sharedCartBadge),:has(> #summaryBadge),:has(> #oBdg){position:relative}#sharedCartBadge,#summaryBadge,#oBdg{position:absolute!important;left:15px!important;top:0!important;margin:0!important;min-width:15px!important;height:15px!important;padding:0 4px!important;font-size:9px!important;line-height:15px!important;border-radius:8px!important;justify-content:center;align-items:center;box-shadow:0 0 0 2px var(--sidebar-bg,#0d1117);pointer-events:none}\
 .ao-fab{position:fixed;bottom:20px;right:20px;z-index:9999;width:56px;height:56px;border-radius:14px;\
 background:linear-gradient(135deg,#0066cc,#0044aa);border:none;cursor:pointer;\
 display:flex;align-items:center;justify-content:center;\
