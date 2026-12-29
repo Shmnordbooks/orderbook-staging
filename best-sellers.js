@@ -197,7 +197,14 @@
       '<span class="tp-net' + (best.campaign ? ' tp-deal' : '') + '">' + (more ? '<small>from</small> ' : '') + eur(best.net) + '</span>' +
       (best.srp ? '<span class="tp-srp">SRP ' + eur(best.srp) + '</span>' : '');
   }
-  function etd(i) { return 'ETD' + (i.etd ? ' ' + (window.ShimanoPricing && ShimanoPricing.fmtEtd ? ShimanoPricing.fmtEtd(i.etd) : i.etd) : ''); }
+  /* ETD as "10 Mar 2027", also while the pricing script is not on the page */
+  function fmtDate(v) {
+    if (window.ShimanoPricing && ShimanoPricing.fmtEtd) return ShimanoPricing.fmtEtd(v);
+    var m = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(String(v || '').trim()), t = m ? null : /^(\d{2})[\/.](\d{2})[\/.](\d{4})$/.exec(String(v || '').trim());
+    if (t) m = [0, t[3], t[2], t[1]];
+    return m ? +m[3] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1] + ' ' + m[1] : String(v || '');
+  }
+  function etd(i) { return 'ETD' + (i.etd ? ' ' + fmtDate(i.etd) : ''); }
   function stockHTML(items, all) {
     if (items.length === 1) return items[0].status === 'available' ? '<span class="tp-st av">In stock</span>' : '<span class="tp-st etd">' + esc(etd(items[0])) + '</span>';
     var n = items.filter(function (i) { return i.status === 'available'; }).length;

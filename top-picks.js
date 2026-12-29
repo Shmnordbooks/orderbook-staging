@@ -565,9 +565,16 @@
     } catch (e) { return ''; }
   }
 
+  /* ETD as "10 Mar 2027", also while the pricing script is not on the page */
+  function fmtDate(v) {
+    if (window.ShimanoPricing && ShimanoPricing.fmtEtd) return ShimanoPricing.fmtEtd(v);
+    var m = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(String(v || '').trim()), t = m ? null : /^(\d{2})[\/.](\d{2})[\/.](\d{4})$/.exec(String(v || '').trim());
+    if (t) m = [0, t[3], t[2], t[1]];
+    return m ? +m[3] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1] + ' ' + m[1] : String(v || '');
+  }
   function stBadge(it) {
     if (it.status === 'available') return '<span class="tp-st av">In stock</span>';
-    return '<span class="tp-st etd">ETD' + (it.etd ? ' ' + esc((window.ShimanoPricing && ShimanoPricing.fmtEtd ? ShimanoPricing.fmtEtd(it.etd) : it.etd)) : '') + '</span>';
+    return '<span class="tp-st etd">ETD' + (it.etd ? ' ' + esc(fmtDate(it.etd)) : '') + '</span>';
   }
 
   /* Photo on hover: reuses the page's product-photo map (pvHas / pvUrls). On touch screens a tap toggles it. */
