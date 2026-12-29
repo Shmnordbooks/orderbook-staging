@@ -641,16 +641,16 @@ html.light .sidebar a:hover {
 #lensGuide .lg-tg{margin-left:auto;font-size:12px;opacity:.85}
 #lensGuide .lg-tg:after{content:'Hide \25B4'}
 #lensGuide:not([open]) .lg-tg:after{content:'Show \25BE'}
-#lensGuide .lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:2px 14px 12px}
-#lensGuide .lg-card{border:1px solid var(--border,#1e2a3a);border-radius:10px;padding:11px 12px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:5px}
-#lensGuide .lg-top{display:flex;align-items:center;gap:9px}
-#lensGuide .lg-top>div{min-width:0;flex:1}
-#lensGuide .lg-sw{width:30px;height:18px;border-radius:9px 9px 12px 12px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-#lensGuide .lg-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text,#fff);line-height:1}
-#lensGuide .lg-code{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:#22b8d6;white-space:nowrap;margin-top:2px}
-#lensGuide .lg-vlt{margin-left:auto;text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;line-height:1.05;color:var(--text,#fff);opacity:.85;white-space:nowrap}
-#lensGuide .lg-use{font-family:'Barlow',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text,#e8e8f0);opacity:.95}
-#lensGuide .lg-in{font-family:'Barlow',sans-serif;font-size:11px;line-height:1.35;color:var(--text,#e8e8f0);opacity:.8}
+#lensGuide .lg-grid,#lensBar .lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:2px 14px 12px}
+#lensGuide .lg-card,#lensBar .lg-card{border:1px solid var(--border,#1e2a3a);border-radius:10px;padding:11px 12px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:5px}
+#lensGuide .lg-top,#lensBar .lg-top{display:flex;align-items:center;gap:9px}
+#lensGuide .lg-top>div,#lensBar .lg-top>div{min-width:0;flex:1}
+#lensGuide .lg-sw,#lensBar .lg-sw{width:30px;height:18px;border-radius:9px 9px 12px 12px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+#lensGuide .lg-name,#lensBar .lg-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text,#fff);line-height:1}
+#lensGuide .lg-code,#lensBar .lg-code{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:#22b8d6;white-space:nowrap;margin-top:2px}
+#lensGuide .lg-vlt,#lensBar .lg-vlt{margin-left:auto;text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;line-height:1.05;color:var(--text,#fff);opacity:.85;white-space:nowrap}
+#lensGuide .lg-use,#lensBar .lg-use{font-family:'Barlow',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text,#e8e8f0);opacity:.95}
+#lensGuide .lg-in,#lensBar .lg-in{font-family:'Barlow',sans-serif;font-size:11px;line-height:1.35;color:var(--text,#e8e8f0);opacity:.8}
 @media (max-width:760px){#lensGuide .lg-sub{display:none}}
 /* lens type chip: same colours as the lens guide */
 .lens-chip{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;padding:3px 9px 3px 5px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:none;line-height:1.1;white-space:nowrap}
@@ -664,6 +664,24 @@ html.light .sidebar a:hover {
 .color-group-label.has-lens{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:3px 0 5px;margin-top:6px;font-size:13px;letter-spacing:.05em}
 .lens-code{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--text-muted)}
 html.light .lens-chip{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.14)}
+/* slim lens bar: takes over at the top once the guide has scrolled away */
+#lensBar{position:sticky;top:var(--lb-top,64px);height:0;z-index:90}
+#lensBar .lb-in{position:absolute;left:0;right:0;top:0;background:var(--surface,#11161f);border:1px solid var(--border,#1e2a3a);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility .18s}
+#lensBar.on .lb-in{opacity:1;visibility:visible;transform:none}
+#lensBar .lb-row{display:flex;align-items:center;gap:8px;padding:7px 10px}
+#lensBar .lb-chips{display:flex;flex:1;min-width:0;gap:6px;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+#lensBar .lb-chips::-webkit-scrollbar{display:none}
+#lensBar .lens-chip{flex:0 0 auto;max-width:none}
+#lensBar .lens-chip em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--text,#fff);opacity:.75}
+#lensBar .lb-more{flex:0 0 auto;cursor:pointer;background:none;border:1px solid rgba(34,184,214,.5);border-radius:20px;color:#22b8d6;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 11px}
+#lensBar .lb-more:after{content:' \25BE'}
+#lensBar.full .lb-more:after{content:' \25B4'}
+#lensBar .lb-full{display:none;max-height:60vh;overflow-y:auto;padding-top:4px}
+#lensBar.full .lb-full{display:block}
+@media (max-width:1500px){#lensBar .lens-chip em{display:none}}
+@media (max-width:1150px){#lensBar .lens-chip i{display:none}}
+@media (max-width:768px){#lensBar .lb-chips{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){#lensBar .lb-in{transition:none}}
 #lensGuide .lg-note{padding:0 16px 12px;font-family:'Barlow',sans-serif;font-size:12px;opacity:.8;color:var(--text,#e8e8f0)}
 </style>
 </head>
@@ -945,6 +963,10 @@ html.light .lens-chip{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.14)}
       <div class="lg-grid" id="lensGuideGrid"></div>
       <div class="lg-note">VLT = visible light transmission: the lower the %, the darker the lens. &ldquo;In this book&rdquo; lists the frames in this order book that are offered with, or take a spare, lens of that type.</div>
     </details>
+    <div id="lensBar" lang="en" aria-hidden="true"><div class="lb-in">
+      <div class="lb-row"><div class="lb-chips" id="lensBarChips"></div><button type="button" class="lb-more" id="lensBarMore" aria-expanded="false">Details</button></div>
+      <div class="lb-full"><div class="lg-grid"></div></div>
+    </div></div>
     <div id="catalogContent"></div>
   </main>
 
@@ -1972,7 +1994,27 @@ window.addEventListener('DOMContentLoaded', function() {
         (models.length?'<div class="lg-in">In this book: '+models.join(', ')+'</div>':'')+'</div>';
     }).join('');
   }
-  function init(){ build(); var d=document.getElementById('lensGuide'); if(d && window.innerWidth<760) d.removeAttribute('open'); }
+  function bar(){
+    var g=document.getElementById('lensGuide'),b=document.getElementById('lensBar'),hd=document.querySelector('header'); if(!g||!b) return;
+    var more=document.getElementById('lensBarMore');
+    document.getElementById('lensBarChips').innerHTML=LENSES.map(function(L){
+      return '<span class="lens-chip" title="'+L.use+'"><span class="lens-sw" style="background:'+L.sw+'"></span><b>'+L.name.replace('&shy;','')+'</b><i>'+L.short.replace('&','&amp;')+'</i>'+(L.vlt?'<em>VLT '+L.vlt+'</em>':'')+'</span>';
+    }).join('');
+    b.querySelector('.lg-grid').innerHTML=document.getElementById('lensGuideGrid').innerHTML;
+    function full(v){ b.classList.toggle('full',v); more.setAttribute('aria-expanded',v); more.textContent=v?'Close':'Details'; }
+    more.addEventListener('click',function(){ full(!b.classList.contains('full')); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') full(false); });
+    var wait=false;
+    function upd(){
+      wait=false;
+      var top=hd?Math.max(0,hd.getBoundingClientRect().bottom):0, r=g.getBoundingClientRect(), on=r.height>0&&r.bottom<top;
+      b.style.setProperty('--lb-top',top+'px');
+      if(on!==b.classList.contains('on')){ b.classList.toggle('on',on); b.setAttribute('aria-hidden',!on); if(!on) full(false); }
+    }
+    function ask(){ if(!wait){ wait=true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll',ask,{passive:true}); window.addEventListener('resize',ask); upd();
+  }
+  function init(){ build(); bar(); var d=document.getElementById('lensGuide'); if(d && window.innerWidth<760) d.removeAttribute('open'); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
