@@ -320,6 +320,7 @@
   .clr-block.n1 { grid-column: span 1; }
   .clr-block.n1 .items-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .clr-block .color-group-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clr-flow .item-desc { white-space: normal; overflow: visible; line-height: 1.25; } /* never cut the size off */
   @media (min-width: 421px) {
     .clr-block.n2 { grid-column: span 2; }
     .clr-block.n2 .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
