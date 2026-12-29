@@ -631,6 +631,29 @@ html.light .sidebar a:hover {
 }
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/* RIDESCAPE lens guide */
+#lensGuide{margin:0 0 18px;border:1px solid var(--border,#1e2a3a);border-radius:12px;background:var(--surface,#11161f);overflow:hidden}
+#lensGuide summary{list-style:none;cursor:pointer;padding:12px 16px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text,#e8e8f0);display:flex;align-items:center;gap:8px}
+#lensGuide summary::-webkit-details-marker{display:none}
+#lensGuide .lg-k{color:#22b8d6;letter-spacing:.18em}
+#lensGuide .lg-sub{font-family:'Barlow',sans-serif;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;opacity:.6}
+#lensGuide .lg-tg{margin-left:auto;font-size:12px;opacity:.6}
+#lensGuide .lg-tg:after{content:'Hide \25B4'}
+#lensGuide:not([open]) .lg-tg:after{content:'Show \25BE'}
+#lensGuide .lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:2px 14px 12px}
+#lensGuide .lg-card{border:1px solid var(--border,#1e2a3a);border-radius:10px;padding:11px 12px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;gap:5px}
+#lensGuide .lg-top{display:flex;align-items:center;gap:9px}
+#lensGuide .lg-top>div{min-width:0;flex:1}
+#lensGuide .lg-sw{width:30px;height:18px;border-radius:9px 9px 12px 12px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+#lensGuide .lg-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text,#fff);line-height:1}
+#lensGuide .lg-code{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:#22b8d6;white-space:nowrap;margin-top:2px}
+#lensGuide .lg-vlt{margin-left:auto;text-align:right;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;line-height:1.05;color:var(--text,#fff);opacity:.85;white-space:nowrap}
+#lensGuide .lg-use{font-family:'Barlow',sans-serif;font-size:12.5px;line-height:1.4;color:var(--text,#e8e8f0);opacity:.8}
+#lensGuide .lg-in{font-family:'Barlow',sans-serif;font-size:11px;line-height:1.35;color:var(--text,#e8e8f0);opacity:.55}
+@media (max-width:760px){#lensGuide .lg-sub{display:none}}
+#lensGuide .lg-note{padding:0 16px 12px;font-family:'Barlow',sans-serif;font-size:11px;opacity:.5;color:var(--text,#e8e8f0)}
+</style>
 </head>
 <body data-catalog="eyewear">
 <!-- ═══════════════════════════════════════════════════════════
@@ -904,6 +927,12 @@ html.light .sidebar a:hover {
       </div>
     </div>
     <div class="results-info" id="resultsInfo"></div>
+    <!-- RIDESCAPE lens guide (dealer help: which lens for which ride) -->
+    <details id="lensGuide" lang="en" open>
+      <summary><span class="lg-k">RIDESCAPE</span> Lens guide <span class="lg-sub">&mdash; which lens for which ride?</span><span class="lg-tg"></span></summary>
+      <div class="lg-grid" id="lensGuideGrid"></div>
+      <div class="lg-note">VLT = visible light transmission: the lower the %, the darker the lens. &ldquo;In this book&rdquo; lists the frames in this order book that are offered with, or take a spare, lens of that type.</div>
+    </details>
     <div id="catalogContent"></div>
   </main>
 
@@ -963,6 +992,7 @@ function showCoverPage(btn) {
   document.getElementById('resultsInfo').style.display = 'none';
   document.getElementById('catalogContent').style.display = 'none';
   document.querySelector('header').style.display = 'none';
+  var _lg=document.getElementById('lensGuide'); if(_lg) _lg.style.display='none';
   document.getElementById('eyewearHero').style.display = 'none';
   // update cover page stats
   const totalModels = EYEWEAR_DATA.length;
@@ -982,6 +1012,7 @@ function setCat(cat, btn) {
   document.getElementById('resultsInfo').style.display = '';
   document.getElementById('catalogContent').style.display = '';
   document.querySelector('header').style.display = '';
+  var _lg=document.getElementById('lensGuide'); if(_lg) _lg.style.display='';
   document.getElementById('eyewearHero').style.display = '';
   // Update hero stats for selected category
   const catModels = EYEWEAR_DATA.filter(m => m.cat === cat);
@@ -1889,5 +1920,35 @@ window.addEventListener('DOMContentLoaded', function() {
 </script>
 <script src="na-guard.js?v=1"></script>
 <script src="xmas.js?v=20261222a"></script>
+<script>
+/* RIDESCAPE lens guide: lens facts from Shimano's RIDESCAPE pages; "In this book" is worked out from EYEWEAR_DATA */
+(function(){
+  var LENSES=[
+    {code:'BR',name:'Bright',vlt:'13%',use:'Bright, sunny road rides — glare-free.',sw:'linear-gradient(135deg,#b23a7a,#e0702d)',m:/\b(?:[A-Z0-9]+BR)\b|Ridescape Bright/i},
+    {code:'AR',name:'All-Road',vlt:'14%',use:'Road and gravel, sun or cloud. Blue multi-layer mirror.',sw:'linear-gradient(135deg,#1f4fb8,#3aa0e8)',m:/\b(?:[A-Z0-9]+AR)\b|Ridescape All Road/i},
+    {code:'RD',name:'Road',vlt:'22%',use:'Everyday road riding — spot road hazards, less eye strain.',sw:'linear-gradient(135deg,#7a3fb0,#d24b8a)',m:/\b(?:[A-Z0-9]+RD)\b|Ridescape RD|Ridescape Road/i},
+    {code:'TR',name:'Trail',vlt:'38%',use:'MTB and shaded trails — in and out of the shade.',sw:'linear-gradient(135deg,#c9703a,#e8b04a)',m:/\b(?:[A-Z0-9]+TR)\b|Ridescape Trail/i},
+    {code:'CL',name:'Cloudy',vlt:'',use:'Dim, cloudy and low-light days.',sw:'linear-gradient(135deg,#d9a14a,#f2d27a)',m:/Ridescape Cloudy/i},
+    {code:'PH',name:'Photo&shy;chromic',vlt:'17–85%',use:'Changing light — darkens in sun, clears in shade.',sw:'linear-gradient(135deg,#3b3f46,#a9aeb6)',m:/Photochromic/i}
+  ];
+  function build(){
+    var grid=document.getElementById('lensGuideGrid'); if(!grid||typeof EYEWEAR_DATA==='undefined') return;
+    grid.innerHTML=LENSES.map(function(L){
+      var models=[];
+      EYEWEAR_DATA.forEach(function(g){
+        if(String(g.cat).toUpperCase()==='ACCESSORIES') return;
+        var hit=(g.items||[]).some(function(it){ return L.m.test((it.desc1||'')+' / '+(it.desc2||'')); });
+        if(hit && models.indexOf(g.group)<0) models.push(g.group);
+      });
+      return '<div class="lg-card"><div class="lg-top"><span class="lg-sw" style="background:'+L.sw+'"></span>'+
+        '<div><div class="lg-name">'+L.name+'</div><div class="lg-code">RIDESCAPE '+(L.code==='PH'?'GRAY':L.code)+'</div></div>'+(L.vlt?'<span class="lg-vlt">VLT<br>'+L.vlt+'</span>':'')+'</div>'+
+        '<div class="lg-use">'+L.use+'</div>'+
+        (models.length?'<div class="lg-in">In this book: '+models.join(', ')+'</div>':'')+'</div>';
+    }).join('');
+  }
+  function init(){ build(); var d=document.getElementById('lensGuide'); if(d && window.innerWidth<760) d.removeAttribute('open'); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
