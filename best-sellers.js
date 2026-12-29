@@ -28,16 +28,33 @@
   function st(s) { return s === 'a' || s === 'available' ? 'available' : s === 'e' || s === 'etd' || /^\d{8}$/.test(s || '') ? 'etd' : 'unavailable'; }
   function norm(code, s, etd, d1, d2) { return { code: code, status: st(s), etd: etd || '', d1: d1 || '', d2: d2 || '' }; }
 
-  /* photo from ride.shimano.com, like the galleries on these pages */
-  function shopPhoto(handle) {
-    if (!handle) return Promise.resolve('');
-    return fetch('https://ride.shimano.com/products/' + handle + '.js').then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (d) {
-        var u = d.featured_image || (d.images || [])[0] || '';
-        if (u && typeof u === 'object') u = u.src || '';
-        if (u.indexOf('//') === 0) u = 'https:' + u;
-        return u ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'width=360' : '';
-      }).catch(function () { return ''; });
+  /* Photos from ride.shimano.com, like the galleries on these pages. Shimano's product
+     data lists every version with its item code and its own photo. */
+  var shop = {};
+  function shopData(handle) {
+    if (!handle) return Promise.resolve({});
+    return shop[handle] = shop[handle] || fetch('https://ride.shimano.com/products/' + handle + '.js')
+      .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  }
+  function sized(u) {
+    if (u && typeof u === 'object') u = u.src || '';
+    if (!u) return '';
+    if (u.indexOf('//') === 0) u = 'https:' + u;
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + 'width=480';
+  }
+  function plain(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  /* "Women Black Wide 42.0" -> "Black" */
+  function colourName(d2) { return String(d2).replace(/\s\d{2}(\.\d)?$/, '').replace(/^Women\s+/, '').replace(/\s+(Wide|Narrow)$/, ''); }
+  /* ESHRC910M C [W01] N 36000: the colour code inside a shoe item code */
+  function shoeColour(code) { var m = /^ESH.+[MWU][A-Z]([A-Z]\d\d)[A-Z]\d{5}$/.exec(code || ''); return m ? m[1] : ''; }
+  /* photo of exactly this item: same code, else same colour code, else same colour name; '' if unsure */
+  function versionPhoto(d, i) {
+    var vs = d.variants || [], cc = shoeColour(i.code), name = plain(colourName(i.d2));
+    var v = vs.find(function (x) { return x.sku === i.code && x.featured_image; }) ||
+      (cc && vs.find(function (x) { return shoeColour(x.sku) === cc && x.featured_image; }));
+    if (v) return sized(v.featured_image);
+    var m = name && (d.media || []).find(function (x) { return /^#color_/.test(x.alt || '') && plain(x.alt.split('|')[0].slice(7)) === name; });
+    return m ? sized(m.src || (m.preview_image || {}).src) : '';
   }
   /* first part of the tagline that says more than the model name does */
   function subtitle(t, key) {
@@ -48,7 +65,17 @@
       var m = list().find(function (x) { return x.group === key; });
       return m && {
         tag: tag(m), title: m.group.replace(/^Shoe Cleats /, 'Cleats '), sub: subtitle((details()[key] || {}).tagline || m.name, key), items: m.items.map(function (i) { return norm(i.code, i.status, i.etd, i.desc1, i.desc2); }),
-        photo: function () { var s = extra && extra(key); return s ? Promise.resolve(s) : shopPhoto(handles()[key]); },
+        photo: function (i) {
+          var g = extra && extra(key);
+          if (g) {   // fixed galleries: "SM-SH12 - Road Blue 2 Degrees Clearance", or just the colour
+            var hit = !i ? g[0] : g.find(function (x) {
+              var p = x.color.split(' - ');
+              return p.length > 1 ? p.slice(1).join(' - ') === i.d2 && plain(i.code).indexOf(plain(p[0])) >= 0 : plain(x.color) === plain(colourName(i.d2));
+            });
+            return Promise.resolve(hit ? hit.images[0] : '');
+          }
+          return shopData(handles()[key]).then(function (d) { return i ? versionPhoto(d, i) : sized(d.featured_image || (d.images || [])[0]); });
+        },
         open: function () {
           var c = document.getElementById('mc-' + key);
           if (c && !c.classList.contains('open')) toggleCard(key);
@@ -65,7 +92,7 @@
       model: byGroup(function () { return SHOE_DATA; }, function () { return SHIMANO_HANDLES; }, function () { return SHOE_DETAILS; }, function (m) {
         return m.cat === 'SHOE CLEATS' ? 'Cleats' : m.cat + ' shoe';
       }, function (k) {
-        var g = STATIC_GALLERY[k]; return g && g[0] && g[0].images[0];
+        var g = STATIC_GALLERY[k]; return g && g.length ? g : null;
       })
     },
     pedals: {
@@ -80,8 +107,11 @@
         var m = RAW[key]; if (!m) return null;
         return {
           tag: (CL[m.cat] || '') + ' helmet', title: key, sub: ((LAZER_DETAILS[key] || {}).tagline || '').replace(/\.$/, ''), items: m.items.map(function (i) { return norm(i.sku, i.etd, i.etd, i.desc1, i.desc2); }),
-          photo: function () {
-            var u = ''; Object.keys(m.colors || {}).some(function (c) { u = imgCandidates(key, c)[0] || ''; return u; });
+          photo: function (i) {
+            var u = ''; Object.keys(m.colors || {}).some(function (c) {
+              if (i && !m.colors[c].some(function (x) { return x.sku === i.code; })) return false;
+              u = imgCandidates(key, c)[0] || ''; return u;
+            });
             return Promise.resolve(u);
           },
           open: function () {
@@ -101,7 +131,7 @@
         var m = PRO_MODELS.find(function (x) { return x.name === k[0] && x.disc === k[1] && x.sub === k[2]; });
         return m && {
           tag: SUB_LABELS[m.sub] || m.sub, title: m.name.replace(/^PRO (Tool )?/, ''), sub: m.items.length === 1 ? m.items[0].d2 : '', items: m.items.map(function (i) { return norm(i.s, i.st, i.ed, i.d1, i.d2); }),
-          photo: function () { return Promise.resolve(proImgSrc(proModelImages(m)[0])); },
+          photo: function (i) { return Promise.resolve(proImgSrc(proModelImages(i ? { items: [{ s: i.code }] } : m)[0])); },
           open: function () {
             var id = slugify(m.name + '-' + m.disc + '-' + m.sub), c = document.getElementById('mc-' + id);
             if (c && !c.classList.contains('open')) toggleCard(id);
@@ -264,6 +294,7 @@
         el.querySelector('.tp-code').textContent = l.length === 1 ? l[0].code : CHOOSE(m);
         el.querySelector('.tp-price').innerHTML = priceHTML(l);
         el.querySelector('.tp-stw').innerHTML = stockHTML(l, m.items.length);
+        setPhoto(l.length === 1 ? l[0] : null);
       });
       btn.addEventListener('click', function () {
         if (pick && pick.value === '') { pick.classList.add('miss'); pick.focus(); return; }
@@ -278,7 +309,17 @@
         if (touch && url) { if (pop && pop.style.display === 'block') hidePhoto(); else showPhoto(name, url); return; }
         hidePhoto(); go(m);
       });
-      (photos[m.key] = photos[m.key] || m.photo()).then(function (u) { if (u) { url = u; name.classList.add('tp-ph'); } });
+      /* photo of the chosen item, or of the model while nothing is chosen */
+      var turn = 0;
+      function setPhoto(i) {
+        var t = ++turn, k = m.key + '|' + (i ? i.code : '');
+        url = ''; name.classList.remove('tp-ph');
+        (photos[k] = photos[k] || m.photo(i)).then(function (u) {
+          if (t !== turn || !u) return;   // another choice was made meanwhile, or no photo of this version
+          url = u; name.classList.add('tp-ph');
+        });
+      }
+      setPhoto(m.can.length === 1 ? m.can[0] : null);
     });
   }
   /* Jump to the model. Galleries on the way load and change the page height, so keep
