@@ -670,8 +670,6 @@ html.light .lens-chip{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.14)}
 #lensTip{position:fixed;z-index:9000;left:0;top:0;width:max-content;max-width:min(270px,calc(100vw - 20px));padding:10px 13px;border-radius:10px;background:#1d2532;border:1px solid #22b8d6;box-shadow:0 10px 26px rgba(0,0,0,.55);color:#fff;font-family:'Barlow',sans-serif;font-size:13.5px;line-height:1.4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}
 #lensTip.on{opacity:1;visibility:visible}
 #lensTip b{display:block;margin-bottom:3px;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.05em;color:#5fd3ea}
-.model-gallery-main{transition:transform .25s ease}
-@media (prefers-reduced-motion:reduce){.model-gallery-main{transition:none}}
 /* slim lens bar: takes over at the top once the guide has scrolled away */
 #lensBar{position:sticky;top:var(--lb-top,64px);height:0;z-index:90}
 #lensBar .lb-in{position:absolute;left:0;right:0;top:0;background:var(--surface,#11161f);border:1px solid var(--border,#1e2a3a);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility .18s}
@@ -1424,30 +1422,6 @@ function setGalImg(group, idx) {
   // Update lightbox click index
   const mainDiv = document.getElementById('gal-main-' + group);
   if (mainDiv) mainDiv.onclick = () => openLightbox(group, idx);
-  moveMainPhoto(group, idx);
-}
-
-// Slide the big photo next to the row that was clicked, so it is on screen
-// however far down the list the row is.
-function moveMainPhoto(group, idx) {
-  const gal = document.getElementById('gal-' + group);
-  const main = document.getElementById('gal-main-' + group);
-  const thumb = gal && gal.querySelector(`.model-gallery-thumb[data-gidx="${idx}"]`);
-  if (!main || !thumb) return;
-  const row = thumb.closest('.color-group-grid');
-  const label = row && row.previousElementSibling;
-  const list = gal.querySelector('.model-gallery-colors');
-  const base = list.getBoundingClientRect().top;
-  let y = (label || row || thumb).getBoundingClientRect().top - base;
-  // keep it clear of the header, the lens bar and the news line
-  const bar = document.querySelector('#lensBar.on .lb-row');
-  const hd = document.querySelector('header');
-  const top = (bar ? bar.getBoundingClientRect().bottom : hd ? hd.getBoundingClientRect().bottom : 0) + 8;
-  const bottom = window.innerHeight - 48;
-  y = Math.min(y, bottom - main.offsetHeight - base);
-  y = Math.max(y, top - base);
-  y = Math.max(0, Math.min(y, list.offsetHeight - main.offsetHeight));
-  main.style.transform = `translateY(${Math.round(y)}px)`;
 }
 
 // Only show photos of the versions we sell. Shimano's product data lists every
@@ -2006,6 +1980,7 @@ window.addEventListener('DOMContentLoaded', function() {
   setTimeout(stagger, 800);
 })();
 </script>
+<script src="photo-follow.js?v=20261229a"></script>
 <script src="na-guard.js?v=1"></script>
 <script src="xmas.js?v=20261222a"></script>
 <script>

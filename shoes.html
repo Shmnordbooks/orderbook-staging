@@ -12740,7 +12740,7 @@ function setGalImg(group, idx) {
   const mainImg = document.getElementById('gal-mainimg-' + group);
   if (!mainImg || !allImgs[idx]) return;
   mainImg.src = allImgs[idx];
-  const thumbs = document.querySelectorAll(`#gal-${group} .model-gallery-thumb`);
+  const thumbs = document.getElementById('gal-' + group).querySelectorAll('.model-gallery-thumb');
   thumbs.forEach(t => t.classList.toggle('active', parseInt(t.dataset.gidx) === idx));
   // Update lightbox click index
   const mainDiv = document.getElementById('gal-main-' + group);
@@ -13253,6 +13253,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <script src="news-data.js"></script>
 <script src="ticker-data.js"></script>
 <script src="news-ticker.js"></script>
+<script src="photo-follow.js?v=20261229a"></script>
 <script src="na-guard.js?v=1"></script>
 <script>
 /* ── Gallery duplicate-photo filter ──

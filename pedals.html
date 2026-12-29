@@ -1146,7 +1146,7 @@ function buildGallery(group, images) {
 
 function setGalImg(group, idx) {
   const mainImg = document.getElementById('gal-mainimg-' + group);
-  const thumbs = document.querySelectorAll('#gal-' + group + ' .model-gallery-thumb');
+  const thumbs = document.getElementById('gal-' + group).querySelectorAll('.model-gallery-thumb');
   if (!mainImg || !thumbs.length) return;
   mainImg.src = thumbs[idx].dataset.src;
   thumbs.forEach((t, i) => t.classList.toggle('active', i === idx));
@@ -1867,6 +1867,7 @@ window.addEventListener('DOMContentLoaded', function() {
   setTimeout(stagger, 800);
 })();
 </script>
+<script src="photo-follow.js?v=20261229a"></script>
 <script src="na-guard.js?v=1"></script>
 <script src="xmas.js?v=20261222a"></script>
 </body>
