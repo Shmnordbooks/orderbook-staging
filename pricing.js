@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    SHIMANO PRICING — dealer list price, SRP, campaigns, minimum order
    Data: prices-data.js (window.SHIMANO_PRICES), written daily by
-   tools/build_prices.py. Shared by all catalog pages, the cart panel
+   the daily price update. Shared by all catalog pages, the cart panel
    (shared-cart.js) and the Excel export (order-export.js).
    Rules: campaign prices apply to IN-STOCK items only; ETD items keep
    the list price. Minimum order counts in-stock value only.
