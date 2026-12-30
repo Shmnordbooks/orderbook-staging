@@ -48,7 +48,7 @@
     'html.mnav-open .sidebar.sidebar{-webkit-mask-image:none!important;mask-image:none!important}' +
     'html.mnav-open .sidebar.sidebar::after,html.mnav-open .sidebar.sidebar::before{display:none!important}' +
     /* every product group uses the full phone width */
-    '.catalog-layout>.main{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}' +
+    '.catalog-layout>:not(.sidebar),.catalog-layout .main{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}' +
     /* header in one row: logo, a usable search box, theme switch */
     '#main-content>header{padding-left:12px!important;padding-right:12px!important}' +
     '#main-content>header .header-inner{gap:10px!important;padding:0!important;min-width:0}' +
