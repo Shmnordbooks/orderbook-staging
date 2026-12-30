@@ -191,3 +191,28 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Desktop and tablet: when a product page opens, the left menu slides up by itself
+   so its product groups are in view. It stays put once the dealer touches the menu. */
+(function () {
+  function init() {
+    var sb = document.querySelector('.sidebar');
+    if (!sb || matchMedia('(max-width:768px)').matches || location.hash === '#openOrderSummary') return;
+    var stop = false, n = 0, last = -1, ok = 0;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { sb.addEventListener(e, function () { stop = true; }, { passive: true }); });
+    /* the page builds its menu while loading, which also cancels a running scroll:
+       wait until the height has settled, then check that the menu really arrived */
+    (function go() {
+      if (stop || n++ > 30) return;
+      var lb = [].filter.call(sb.querySelectorAll('.sidebar-section-label'), function (e) { return /^\s*(categories|product groups)\s*$/i.test(e.textContent) && e.offsetParent; })[0];
+      if (!lb || document.readyState === 'loading' || sb.scrollHeight !== last) { last = sb.scrollHeight; setTimeout(go, 200); return; }
+      var y = sb.scrollTop + lb.getBoundingClientRect().top - sb.getBoundingClientRect().top - 8;
+      y = Math.max(0, Math.min(y, sb.scrollHeight - sb.clientHeight));
+      if (Math.abs(sb.scrollTop - y) < 3) { if (++ok < 4) setTimeout(go, 400); return; }
+      ok = 0;
+      sb.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      setTimeout(go, 900);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
