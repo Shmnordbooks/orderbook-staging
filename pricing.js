@@ -224,7 +224,7 @@
     th.style.textAlign = 'right';
     if (window.PRICE_SORT && typeof window.sortBy === 'function') {
       var on = (typeof sortCol !== 'undefined' && sortCol === 'price');
-      th.innerHTML = 'Price <span class="sort-arrow' + (on ? ' active' : '') + '">' + (!on ? '↕' : (sortDir === 1 ? '↑' : '↓')) + '</span>';
+      th.innerHTML = 'Price <span class="sort-arrow' + (on ? ' active' : '') + '">' + (!on ? '↕\uFE0E' : (sortDir === 1 ? '↑' : '↓')) + '</span>';
       th.style.cursor = 'pointer';
       th.title = 'Sort by price';
       th.addEventListener('click', function () { window.sortBy('price'); });

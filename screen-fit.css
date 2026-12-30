@@ -106,8 +106,8 @@
    shared equally between the columns, so all gaps are the same on every screen */
 @supports (grid-template-columns: subgrid) {
   @media (min-width: 769px) {
-    .table-wrap > table { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; column-gap: 20px; width: 100%; }
-    .table-wrap > table:has(th.pp-th) { grid-template-columns: repeat(7, auto); }
+    .table-wrap > table { display: grid; grid-template-columns: repeat(6, auto); justify-content: stretch; column-gap: 20px; width: 100%; }   /* not space-between: Safari ignores it here */
+    .table-wrap > table:has(th.pp-th) { grid-template-columns: repeat(5, auto) max-content auto; }
     .table-wrap > table > thead,
     .table-wrap > table > tbody,
     .table-wrap > table > thead > tr,
@@ -116,14 +116,15 @@
     .table-wrap > table > tbody > tr { padding: 0 20px; }
     .table-wrap > table th,
     .table-wrap > table td { min-width: 0; padding-left: 0 !important; padding-right: 0 !important; }
-    .table-wrap > table th:last-child { text-align: center; }
+    .table-wrap > table th:last-child,
+    .table-wrap > table td:last-child:not([colspan]) { justify-self: end; width: 60px; text-align: center; }
     /* photo panel and other full-width rows: span the table without widening any column */
     .table-wrap > table td[colspan] { grid-column: 1 / -1; width: 0; min-width: 100%; }
   }
   /* narrow windows: the category is already in the sign above, its room goes to the descriptions */
   @media (min-width: 769px) and (max-width: 1200px) {
     .table-wrap > table { grid-template-columns: repeat(5, auto); }
-    .table-wrap > table:has(th.pp-th) { grid-template-columns: repeat(6, auto); }
+    .table-wrap > table:has(th.pp-th) { grid-template-columns: repeat(4, auto) max-content auto; }
     .table-wrap > table th:nth-child(4), .table-wrap > table td.td-cat { display: none; }
   }
 }
@@ -147,3 +148,29 @@
   html body #topPicks .tp-foot { flex-wrap: wrap; row-gap: 4px; }
   html body #topPicks .tp-foot .tp-add { margin-left: auto; }
 }
+
+/* tablets lying down: Top Picks in five columns, two full rows */
+@media (min-width: 1000px) and (max-width: 1200px) {
+  html body #topPicks .tp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  html body #topPicks .tp-foot { flex-wrap: wrap; row-gap: 4px; }
+  html body #topPicks .tp-foot .tp-add { margin-left: auto; }
+}
+/* sort arrows stay plain text on iPad and iPhone */
+.sort-arrow { font-variant-emoji: text; }
+/* tablets standing up: codes, stock and prices keep their full width, descriptions wrap */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 769px) and (max-width: 999px) {
+    .table-wrap > table { grid-template-columns: max-content minmax(0, 1.5fr) minmax(0, 1fr) max-content 74px; column-gap: 14px; }
+    .table-wrap > table:has(th.pp-th) { grid-template-columns: max-content minmax(0, 1.5fr) minmax(0, 1fr) max-content max-content 74px; }   /* 60px box + row padding */
+    .table-wrap > table > thead > tr, .table-wrap > table > tbody > tr { padding: 0 14px; }
+    .table-wrap > table th { letter-spacing: .04em; }
+  }
+}
+
+/* colour / size boxes in Top Picks: same look in every browser (Safari draws its own otherwise) */
+.tp-card select {
+  -webkit-appearance: none; appearance: none; padding-right: 22px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238fa3b8' stroke-width='1.6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 7px center !important;
+}
+@media (min-width: 769px) and (max-width: 999px) { .table-wrap .sort-arrow:not(.active) { display: none; } }
