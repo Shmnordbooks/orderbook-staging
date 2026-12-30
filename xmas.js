@@ -14,6 +14,7 @@
   /* Turkey time (UTC+3), so it ends at the same moment for every dealer */
   var md = new Date(Date.now() + 3 * 3600000).toISOString().slice(5, 13).replace('T', ' ');
   var force = /[?&]xmas=1/.test(location.search);
+  if (!force && window.XMAS_OFF) return;
   if (!force && !(md >= ACTIVE_FROM || md < ACTIVE_TO)) return;
 
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },

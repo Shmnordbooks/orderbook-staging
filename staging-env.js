@@ -6,6 +6,8 @@
   // never send Google Analytics hits from the test site
   window['ga-disable-G-R5E515WN5S'] = true;
   window.gtag = function () {};
+  // holiday decorations are off on the test site (open a page with ?xmas=1 to see them)
+  window.XMAS_OFF = true;
   var P = 'STG_';
   var proto = Storage.prototype;
   var g = proto.getItem, s = proto.setItem, r = proto.removeItem;
