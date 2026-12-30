@@ -96,6 +96,8 @@
     .table-wrap > table th,
     .table-wrap > table td { min-width: 0; padding-left: 0 !important; padding-right: 0 !important; }
     .table-wrap > table th:last-child { text-align: center; }
+    /* photo panel and other full-width rows: span the table without widening any column */
+    .table-wrap > table td[colspan] { grid-column: 1 / -1; width: 0; min-width: 100%; }
   }
   /* narrow windows: the category is already in the sign above, its room goes to the descriptions */
   @media (min-width: 769px) and (max-width: 1200px) {
