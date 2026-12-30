@@ -147,6 +147,9 @@
 @media (max-width: 429px) {
   html body #topPicks .tp-foot { flex-wrap: wrap; row-gap: 4px; }
   html body #topPicks .tp-foot .tp-add { margin-left: auto; }
+  html body .tp-foot { flex-wrap: wrap; row-gap: 4px; }
+  html body .tp-foot .tp-st { white-space: nowrap; }
+  html body .tp-foot .tp-add { margin-left: auto; }
 }
 
 /* tablets lying down: Top Picks in five columns, two full rows */

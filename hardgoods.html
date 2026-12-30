@@ -2390,8 +2390,8 @@ html.light .sidebar a:hover {
   }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-<link rel="stylesheet" href="screen-fit.css?v=20261230s">
-<link rel="stylesheet" href="readable.css?v=20261230k">
+<link rel="stylesheet" href="screen-fit.css?v=20261230u">
+<link rel="stylesheet" href="readable.css?v=20261230t">
 </head>
 <body data-catalog="hardgoods">
 <!-- ═══════════════════════════════════════════════════════════
@@ -40033,101 +40033,7 @@ function showToast(message, duration) {
 
 
 
-<script>
-// ============================================================================
-// TOPLAM ADET SAYACI v3 – Tutarsızlığı önlemek için net başlık ekleme
-// ============================================================================
 
-function toplamAdetHesaplaVeGoster() {
-    let toplamAdet = 0;
-    
-    // Tüm QTY input'larını tara (en geniş kapsama)
-    document.querySelectorAll('input[type="number"], input.qty-input, input[data-id], .qty-input, .quantity, .item-qty').forEach(input => {
-        const val = parseInt(input.value, 10) || 0;
-        toplamAdet += val;
-    });
-    
-    console.log('Toplam hesaplanan adet:', toplamAdet);  // debug için
-
-    // 1. Mevcut rozetleri (SKU sayısı için) dokunmadan bırak
-    // 2. Bunun yerine Order Summary başlığına veya altına net toplam ekle
-    
-    // Önce eski toplam gösterimini temizle (tekrar eklenmesin)
-    document.querySelectorAll('#toplam-adet-goster, .toplam-adet-yeni').forEach(el => el.remove());
-
-    // Yeni gösterim elementi oluştur ve ekle
-    const orderSummaryBaslik = document.querySelector('h1, #OrderSummary h1, .order-summary-title, h2, [class*="order-summary"] h');
-    
-    if (orderSummaryBaslik) {
-        const adetSpan = document.createElement('span');
-        adetSpan.id = 'toplam-adet-goster';
-        adetSpan.className = 'toplam-adet-yeni';
-        adetSpan.style.marginLeft = '15px';
-        adetSpan.style.fontSize = '1.3em';
-        adetSpan.style.fontWeight = '600';
-        adetSpan.style.color = 'var(--accent)';  // kırmızı/önemli renk
-        adetSpan.style.background = 'rgba(232,0,61,0.12)';
-        adetSpan.style.padding = '4px 12px';
-        adetSpan.style.borderRadius = '12px';
-        
-        if (toplamAdet > 0) {
-            adetSpan.textContent = `Toplam ${toplamAdet} adet`;
-        } else {
-            adetSpan.textContent = 'Sepet boş';
-            adetSpan.style.color = 'var(--text-muted)';
-            adetSpan.style.background = 'none';
-        }
-        
-        orderSummaryBaslik.appendChild(adetSpan);
-    } else {
-        // Eğer başlık bulunamazsa sol sidebar'daki Order Summary sekmesine ekle
-        // Find tab by text content (safe version - no :contains)
-        const allTabs = document.querySelectorAll('[data-tab="OrderSummary"], .order-summary-tab, li');
-        const tab = Array.from(allTabs).find(el => el.textContent.includes('Order Summary')) || null;
-        if (tab) {
-            const adetDiv = document.createElement('div');
-            adetDiv.id = 'toplam-adet-goster';
-            adetDiv.style.fontSize = '0.95em';
-            adetDiv.style.marginTop = '6px';
-            adetDiv.style.color = 'var(--accent)';
-            adetDiv.textContent = toplamAdet > 0 ? `(${toplamAdet} adet)` : '';
-            tab.appendChild(adetDiv);
-        }
-    }
-}
-
-// Tetikleyiciler
-function adetDegisimTetikle() {
-    clearTimeout(window.adetTimeout);
-    window.adetTimeout = setTimeout(toplamAdetHesaplaVeGoster, 180);
-}
-
-document.addEventListener('input', e => {
-    const hedef = e.target;
-    if (hedef.tagName === 'INPUT' && 
-        (hedef.type === 'number' || 
-         hedef.className.includes('qty') || 
-         hedef.hasAttribute('data-id'))) {
-        adetDegisimTetikle();
-    }
-});
-
-// Sayfa yüklenince + dinamik değişikliklerde çalıştır
-window.addEventListener('load', () => setTimeout(toplamAdetHesaplaVeGoster, 600));
-
-const adetObserver = new MutationObserver(() => {
-    setTimeout(toplamAdetHesaplaVeGoster, 250);
-});
-adetObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
-
-// Clear All sonrası sıfırla
-document.addEventListener('click', e => {
-    if (e.target.closest('.btn-clear') || 
-        e.target.textContent.toUpperCase().includes('CLEAR ALL')) {
-        setTimeout(toplamAdetHesaplaVeGoster, 900);
-    }
-});
-</script>
 <script>
 (function() {
   function updateClock() {
@@ -40394,5 +40300,6 @@ document.addEventListener('click', e => {
 <script src="na-guard.js?v=1"></script>
 <script src="xmas.js?v=20261230n"></script>
 <script src="mobile-nav.js?v=20261230h"></script>
+<script src="quick-order.js?v=20261230a"></script>
 </body>
 </html>

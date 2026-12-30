@@ -116,3 +116,9 @@ html.light body .pv-disc, html.light body .pv-hint, html.light body .pv-d2 { col
     font-weight: 600 !important; opacity: 1 !important; color: #d3deea !important; }
   html body .sidebar #catFilters .cat-chip:hover { color: #fff !important; }
 }
+
+/* soft change from page to page (browsers without support simply open the page) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+@media (min-width: 769px) { .sidebar { view-transition-name: site-menu; } ::view-transition-group(site-menu) { animation-duration: .18s; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

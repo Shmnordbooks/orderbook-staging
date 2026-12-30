@@ -1679,10 +1679,62 @@
   #coverPage .cover-cards { gap: 10px; }
   #coverPage .cc-h { font-size: 22px; }
 }
+
+/* ── Mixed tile sizes: Hardgoods is the big one, New products and Back in stock sit with the books.
+   Column count comes from coverFit: 5 (computers, tablets lying down), 4, or 2 (tablets standing up, phones). ── */
+#coverPage .cover-cards { grid-auto-rows: var(--ch, 150px); grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-areas: "hg hg sh pe la" "hg hg ey pr so" "nw nw bk bk bi"; }
+#coverPage .cover-cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "hg hg sh pe" "hg hg la ey" "pr so bi bi" "nw nw bk bk"; }
+#coverPage .cover-cards.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "hg hg" "sh pe" "la ey" "pr so" "bi bi" "nw bk"; }
+#coverPage .cover-cards .cc { height: auto; min-width: 0; }
+#coverPage .cc-hg{grid-area:hg}#coverPage .cc-sh{grid-area:sh}#coverPage .cc-pe{grid-area:pe}#coverPage .cc-la{grid-area:la}#coverPage .cc-ey{grid-area:ey}#coverPage .cc-pr{grid-area:pr}#coverPage .cc-so{grid-area:so}#coverPage .cc-bi{grid-area:bi}#coverPage .cc-new{grid-area:nw}#coverPage .cc-back{grid-area:bk}
+#coverPage .cover-left .cc-hg .cover-title { font-size: calc(var(--ct, 27px) * 1.55) !important; }
+#coverPage .c2 .cc-hg .cover-title { font-size: calc(var(--ct, 27px) * 1.25) !important; }
+#coverPage .cc-info { padding: 11px 14px; border: 0; overflow: hidden; text-align: left; font: 500 14px/1.35 'Barlow', Arial, sans-serif; color: #c9d6e4; cursor: pointer; background: #0d2438; }
+#coverPage .cc-new { background: #0b3a5c; }
+#coverPage .cc-info::after { display: none; }
+#coverPage .cc-info strong { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 21px/1.1 'Barlow Condensed', sans-serif; color: #fff; letter-spacing: .01em; }
+#coverPage .cc-info strong em { font: 600 13px/1 'Barlow', Arial, sans-serif; color: #7cc8f5; white-space: nowrap; }
+#coverPage .cc-info .li { display: block; margin-top: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#coverPage .cc-info .li b { font-weight: 600; color: #fff; }
+#coverPage .cc-info > span.in { position: absolute; inset: 11px 14px 6px; overflow: hidden; display: flex; flex-flow: column wrap; align-content: flex-start; }   /* a line that does not fit moves out of sight whole, never cut in half */
+#coverPage .cc-info > span.in > * { width: 100%; flex: none; }
+#coverPage .cc-info { font-size: var(--ci, 14px); } #coverPage .cc-info strong { font-size: 1.5em; white-space: nowrap; } #coverPage .cc-info strong em { font-size: .62em; }
+#coverPage .cover-block:has(.c2) .cc-h { font-size: 21px; white-space: nowrap; }
+#coverPage .cc-acts { display: flex; gap: 8px; }
+#coverPage .cc-head { align-items: center; }
+#coverPage .cc-act { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 13px; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; background: rgba(6,14,24,.55); color: #fff; font: 600 15px/1 'Barlow', Arial, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
+#coverPage .cc-act:hover { border-color: #1a9be6; background: rgba(26,155,230,.2); }
+#coverPage .cc-act svg { width: 17px; height: 17px; flex-shrink: 0; color: #7cc8f5; }
+#coverPage .cc-badge { min-width: 20px; padding: 0 6px; border-radius: 10px; background: #0077b8; font-size: 13px; line-height: 20px; text-align: center; }
+#coverPage .cc-act:focus-visible, #coverPage .cc:focus-visible { outline: 3px solid #7cc8f5; outline-offset: 2px; }
+#ccDlg { position: fixed; inset: 0; z-index: 20000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.62); font: 15px/1.45 'Barlow', Arial, sans-serif; color: #e8eef5; }
+#ccDlg.on { display: flex; }
+#ccDlg .w { display: flex; flex-direction: column; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); background: #111823; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; overflow: hidden; }
+#ccDlg .h { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+#ccDlg h2 { margin: 0; font: 700 24px/1.1 'Barlow Condensed', sans-serif; color: #fff; }
+#ccDlg .x { width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 8px; background: none; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+#ccDlg .x:hover { background: rgba(255,255,255,.1); }
+#ccDlg .b { overflow: auto; padding: 0 20px 18px; }
+#ccDlg h3 { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; font: 700 18px/1.2 'Barlow Condensed', sans-serif; color: #fff; }
+#ccDlg h3 a { font: 600 14px/1 'Barlow', Arial, sans-serif; color: #7cc8f5; }
+#ccDlg label { display: grid; grid-template-columns: 24px minmax(130px, 190px) 1fr; gap: 10px; align-items: center; min-height: 40px; padding: 5px 0; border-top: 1px solid rgba(255,255,255,.1); cursor: pointer; }
+#ccDlg label b { font-weight: 600; overflow-wrap: anywhere; } #ccDlg label small { display: block; color: #9fb0c2; font-size: 13px; }
+#ccDlg input { width: 18px; height: 18px; accent-color: #1a9be6; }
+#ccDlg .f { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgba(255,255,255,.12); color: #b9c6d6; }
+#ccDlg .f button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: #0077b8; color: #fff; font: 600 16px/1 'Barlow', Arial, sans-serif; cursor: pointer; } #ccDlg .f button[disabled] { opacity: .45; cursor: default; }
+#ccDlg :focus-visible { outline: 3px solid #7cc8f5; outline-offset: 2px; }
+@media (max-width: 768px) {
+  #coverPage .cover-cards .cc { min-height: 0; }
+  #coverPage .cover-cards.c2 { grid-template-areas: "hg hg" "sh pe" "la ey" "pr so" "bi bi" "nw nw" "bk bk"; grid-auto-rows: 104px; grid-template-rows: 150px 104px 104px 104px 92px 104px 104px; }
+  #coverPage .cc-head { flex-wrap: wrap; gap: 10px; }
+  #coverPage .cc-acts { flex: 1 0 100%; } #coverPage .cc-act { flex: 1; justify-content: center; min-height: 44px; }
+  #ccDlg .w { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  #ccDlg .b { flex: 1; } #ccDlg label { grid-template-columns: 24px 1fr; } #ccDlg label span { grid-column: 2; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-<link rel="stylesheet" href="screen-fit.css?v=20261230s">
-<link rel="stylesheet" href="readable.css?v=20261230k">
+<link rel="stylesheet" href="screen-fit.css?v=20261230u">
+<link rel="stylesheet" href="readable.css?v=20261230t">
 </head>
 <body>
 <div id="coverPage">
@@ -1708,18 +1760,24 @@
       <div class="cover-block">
       <div class="cc-head">
         <h1 class="cc-h">Select order book</h1>
-        <div class="cover-subtitle" id="coverSubtitle">Order Book</div>
+        <div class="cover-subtitle" id="coverSubtitle" hidden>Order Book</div>
+        <div class="cc-acts">
+          <button type="button" class="cc-act" onclick="ShimanoQuickOrder.open()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h7M4.5 4v4M2.5 6h4M4.5 10v4M2.5 12h4"/></svg>Quick order</button>
+          <a class="cc-act" href="hardgoods.html?skip=true#openOrderSummary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 10V6a3 3 0 016 0v4"/></svg>My order<span class="cc-badge" id="ccBadge" hidden></span></a>
+        </div>
       </div>
-      <nav class="cover-cards" aria-label="Order books">
-        <a class="cc" href="hardgoods.html"><img src="images/cover/hardgoods.jpg?v=3" alt="" style="object-position:50% 40%"><span class="cc-txt"><span class="cover-title">HARDGOODS</span></span></a>
-        <a class="cc" href="shoes.html"><img src="images/cover/shoes.jpg" alt="" style="object-position:50% 60%"><span class="cc-txt"><span class="cover-title">SHOES</span></span></a>
-        <a class="cc" href="pedals.html"><img src="images/cover/pedals.jpg" alt="" style="object-position:40% 60%"><span class="cc-txt"><span class="cover-title">PEDALS</span></span></a>
-        <a class="cc" href="eyewear.html"><img src="images/cover/eyewear.jpg" alt="" style="object-position:30% 50%"><span class="cc-txt"><span class="cover-title">EYEWEAR</span></span></a>
-        <a class="cc" href="pro.html"><img src="images/cover/pro.jpg" alt="" style="object-position:50% 20%"><span class="cc-txt"><span class="cover-title">PRO</span></span></a>
-        <a class="cc" href="lazer.html"><img src="images/cover/lazer.jpg" alt="" style="object-position:50% 40%"><span class="cc-txt"><span class="cover-title">LAZER</span></span></a>
-        <a class="cc" href="softgoods.html"><img src="https://ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg?width=800" alt="" style="object-position:50% 40%" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://wsrv.nl/?url=ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg&amp;w=800';}else{this.remove();}"><span class="cc-txt"><span class="cover-title">SOFTGOODS</span></span></a>
-        <a class="cc" href="bikefitting.html"><img src="images/cover/bikefitting.jpg" alt="" style="object-position:50% 50%"><span class="cc-txt"><span class="cover-title">BIKEFITTING.COM</span></span></a>
-      </nav>
+      <div class="cover-cards" id="ccGrid">
+        <a class="cc cc-hg" href="hardgoods.html"><img src="images/cover/hardgoods.jpg?v=3" alt="" style="object-position:50% 40%"><span class="cc-txt"><span class="cover-title">HARDGOODS</span></span></a>
+        <a class="cc cc-sh" href="shoes.html"><img src="images/cover/shoes.jpg" alt="" style="object-position:50% 60%"><span class="cc-txt"><span class="cover-title">SHOES</span></span></a>
+        <a class="cc cc-pe" href="pedals.html"><img src="images/cover/pedals.jpg" alt="" style="object-position:40% 60%"><span class="cc-txt"><span class="cover-title">PEDALS</span></span></a>
+        <a class="cc cc-la" href="lazer.html"><img src="images/cover/lazer.jpg" alt="" style="object-position:50% 40%"><span class="cc-txt"><span class="cover-title">LAZER</span></span></a>
+        <a class="cc cc-ey" href="eyewear.html"><img src="images/cover/eyewear.jpg" alt="" style="object-position:30% 50%"><span class="cc-txt"><span class="cover-title">EYEWEAR</span></span></a>
+        <a class="cc cc-pr" href="pro.html"><img src="images/cover/pro.jpg" alt="" style="object-position:50% 20%"><span class="cc-txt"><span class="cover-title">PRO</span></span></a>
+        <a class="cc cc-so" href="softgoods.html"><img src="https://ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg?width=800" alt="" style="object-position:50% 40%" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://wsrv.nl/?url=ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg&amp;w=800';}else{this.remove();}"><span class="cc-txt"><span class="cover-title">SOFTGOODS</span></span></a>
+        <a class="cc cc-bi" href="bikefitting.html"><img src="images/cover/bikefitting.jpg" alt="" style="object-position:50% 50%"><span class="cc-txt"><span class="cover-title">BIKEFITTING.COM</span></span></a>
+        <button type="button" class="cc cc-info cc-new" id="ccNew" aria-haspopup="dialog"></button>
+        <button type="button" class="cc cc-info cc-back" id="ccBack" aria-haspopup="dialog"></button>
+      </div>
       </div>
 
     </div>
@@ -1770,31 +1828,32 @@
 (function(){var v=Date.now();['events-data.js','events-panel.js'].forEach(function(f){var s=document.createElement('script');s.src=f+'?v='+v;s.async=false;document.body.appendChild(s);});})();
 </script>
 <script>
-/* coverFit — sizes the order book cards to the space left of the Upcoming Events panel.
-   Wide space: 4 x 2 cards. Narrow space and phones: 2 x 4. */
+/* coverFit — sizes the tiles to the space left of the Upcoming Events panel.
+   5 columns x 3 rows; 4 x 4 when narrower; 2 columns on standing tablets. Phones: fixed tile heights, the page scrolls. */
 (function () {
   function fit() {
     var page = document.getElementById('coverPage'), blk = document.querySelector('#coverPage .cover-block');
     if (!page || !blk || getComputedStyle(page).display === 'none') return;
     var vw = document.documentElement.clientWidth, vh = window.innerHeight, phone = vw <= 768;
-    var panel = document.getElementById('evPanel'), pw = panel ? panel.offsetWidth : 0, ph = panel ? panel.offsetHeight : 0;
+    var panel = document.getElementById('evPanel'), pw = panel ? panel.offsetWidth : 0;
     var side = panel && pw && !phone;
     var L = phone ? 16 : (vw >= 1500 ? 48 : 28);
     var right = side ? vw - pw - (parseFloat(getComputedStyle(panel).right) || 24) - 28 : vw - L;
     var avail = right - L, W = Math.min(avail, vw >= 2200 ? 2000 : 1420);
-    var cols = !phone && W >= 620 ? 4 : 2, rows = 8 / cols, gap = phone ? 10 : 12;
+    var grid = document.getElementById('ccGrid');
+    var cols = !phone && W >= 720 ? 5 : !phone && W >= 600 ? 4 : 2, rows = cols === 5 ? 3 : cols === 4 ? 4 : 6, gap = phone ? 10 : 12;
+    grid.classList.toggle('c4', cols === 4); grid.classList.toggle('c2', cols === 2);
     var bar = page.querySelector('.cover-topbar'), foot = page.querySelector('.cover-footer');
     var top = bar.offsetTop + bar.offsetHeight;
     var decor = document.querySelector('.xmas-hat') ? (phone ? 58 : 66) : 14;       /* room for the seasonal garland */
-    var bottom = vh - foot.offsetHeight - 14 - (phone ? ph + 34 : 0);
     var head = blk.querySelector('.cc-head').offsetHeight + 12;
-    var H = (bottom - top - decor - head - gap * (rows - 1)) / rows;
+    var H = (vh - foot.offsetHeight - 14 - top - decor - head - gap * (rows - 1)) / rows;
     var cw = (W - gap * (cols - 1)) / cols;
-    var ch = Math.round(Math.max(phone ? 104 : 92, Math.min(H, cw * (phone ? .62 : 1.3))));
+    var ch = Math.round(Math.max(88, Math.min(H, cw * 1.35)));
     page.style.setProperty('--cw', Math.round(W) + 'px');
-    page.style.setProperty('--cc', cols);
     page.style.setProperty('--ch', ch + 'px');
-    page.style.setProperty('--ct', Math.round(Math.max(20, Math.min(40, cw * .125, ch * .24))) + 'px');
+    page.style.setProperty('--ct', Math.round(phone ? 25 : Math.max(18, Math.min(38, cw * .135, ch * .24))) + 'px');
+    page.style.setProperty('--ci', Math.round(Math.max(14, Math.min(20, ch * .085))) + 'px');
     var left = page.querySelector('.cover-left'), body = page.querySelector('.cover-body');
     left.style.marginLeft = Math.round(L + (avail - W) / 2) + 'px';
     body.style.paddingTop = decor + 'px';
@@ -1808,7 +1867,86 @@
   fit(); setTimeout(fit, 300); setTimeout(fit, 1200); setTimeout(fit, 2500);
   window.coverFit = fit;
 })();
+
+/* New products / Back in stock tiles. The lists come from ticker-auto.js, which is
+   rebuilt by every stock update; lines older than a week drop out by themselves. */
+(function () {
+  /* shown in the New products tile when the last week brought nothing new */
+  var RANGE = [['RC910', 'S-PHYRE road shoe', 'shoes.html'], ['PD-R9300', 'Dura-Ace SPD-SLR pedal', 'pedals.html'], ['RC810', 'Road shoe', 'shoes.html'], ['RX710', 'Gravel shoe', 'shoes.html']];
+  var nw = document.getElementById('ccNew'), bk = document.getElementById('ccBack'), dlg, last;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lists() {
+    var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), out = { n: [], b: [] };
+    (window.SHIMANO_TICKER_AUTO || []).forEach(function (x) {
+      if (x.auto !== 'change' || !x.items || !x.items.length || (x.expires && x.expires < today)) return;
+      var to = /back in stock/i.test(x.title) ? out.b : /\bnew\b/i.test(x.title) ? out.n : null; if (!to) return;
+      var book = x.title.split(':')[0], g = to.filter(function (y) { return y.book === book; })[0];
+      if (!g) to.push(g = { book: book, link: x.link, items: [], seen: {} });
+      x.items.forEach(function (i) { if (!g.seen[i.c]) { g.seen[i.c] = 1; g.items.push(i); } });
+    });
+    return out;
+  }
+  function count(a) { return a.reduce(function (n, g) { return n + g.items.length; }, 0); }
+  function tidy(s) { return String(s || '').replace(/^(Bicycle Shoes|Lazer Helmet)\s+/, ''); }
+  function names(a, max) {                                   /* different products, taking turns between the books */
+    var out = [], seen = {}, i = 0, more = true;
+    while (more && out.length < max) { more = false; a.forEach(function (g) { var it = g.items[i]; if (it) { more = true; var k = tidy(it.n); if (!seen[k] && out.length < max) { seen[k] = 1; out.push([k, it.d]); } } }); i++; }
+    return out;
+  }
+  function li(b, r) { return '<span class="li"><b>' + esc(b) + '</b>' + (r ? ' ' + esc(r) : '') + '</span>'; }
+  function openList(title, groups) {
+    if (!dlg) {
+      dlg = document.createElement('div'); dlg.id = 'ccDlg'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'ccT');
+      dlg.innerHTML = '<div class="w"><div class="h"><h2 id="ccT"></h2><button type="button" class="x" aria-label="Close">\u00d7</button></div><div class="b"></div><div class="f"><span></span><button type="button">Add to quick order</button></div></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.x')) shut(); });
+      dlg.addEventListener('change', sum);
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') shut();
+        if (e.key !== 'Tab') return;
+        var f = [].filter.call(dlg.querySelectorAll('button,input,a'), function (x) { return !x.disabled; });
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      });
+      dlg.querySelector('.f button').onclick = function () { var t = picked().map(function (c) { return c.value + ' 1'; }).join('\n'); shut(); ShimanoQuickOrder.open(t); };
+    }
+    dlg.querySelector('h2').textContent = title;
+    dlg.querySelector('.b').innerHTML = groups.map(function (g) {
+      return '<h3>' + esc(g.book) + ' (' + g.items.length + ')<a href="' + esc(g.link) + '?skip=true">Open catalogue</a></h3>' + g.items.map(function (i) {
+        return '<label><input type="checkbox" value="' + esc(i.c) + '"><b>' + esc(i.c) + '</b><span>' + esc(i.n) + (i.d ? '<small>' + esc(i.d) + '</small>' : '') + '</span></label>'; }).join('');
+    }).join('');
+    sum(); last = document.activeElement; dlg.classList.add('on'); dlg.querySelector('.b').scrollTop = 0; dlg.querySelector('.x').focus();
+  }
+  function picked() { return [].slice.call(dlg.querySelectorAll('input:checked')); }
+  function sum() { var n = picked().length; dlg.querySelector('.f span').textContent = n ? n + (n === 1 ? ' item selected' : ' items selected') : 'Tick the items you want'; dlg.querySelector('.f button').disabled = !n; }
+  function shut() { dlg.classList.remove('on'); if (last) last.focus(); }
+  function draw() {
+    var d = lists(), n = count(d.n), b = count(d.b);
+    if (n) {
+      nw.innerHTML = '<span class="in"><strong>New products<em>' + n + (n === 1 ? ' item' : ' items') + '</em></strong>' + names(d.n, 6).map(function (x) { return li(x[0], x[1]); }).join('') + '</span>';
+      nw.onclick = function () { openList('New products this week', d.n); };
+    } else {
+      nw.innerHTML = '<span class="in"><strong>New in the range</strong>' + RANGE.map(function (x) { return li(x[0], x[1]); }).join('') + '</span>';
+      nw.onclick = function () { location.href = RANGE[0][2]; }; nw.removeAttribute('aria-haspopup');
+    }
+    if (b) {
+      bk.innerHTML = '<span class="in"><strong>Back in stock<em>' + b + ' items</em></strong><span class="li">' + d.b.map(function (g) { return '<b>' + esc(g.book) + '</b> ' + g.items.length; }).join(' \u00b7 ') + '</span>' + names(d.b, 6).map(function (x) { return li(x[0], x[1]); }).join('') + '</span>';
+      bk.onclick = function () { openList('Back in stock this week', d.b); };
+    } else {                                                 /* a quiet week: point to the news page instead */
+      bk.innerHTML = '<span class="in"><strong>News & Tec</strong>' + li('Product news and stories', '') + '</span>';
+      bk.onclick = function () { location.href = 'news.html'; }; bk.removeAttribute('aria-haspopup');
+    }
+  }
+  function badge() {
+    var n = 0, e = document.getElementById('ccBadge');
+    try { var o = JSON.parse(localStorage.getItem('shimano_all_orders') || '{}'); Object.keys(o).forEach(function (k) { n += Object.keys(o[k] || {}).length; }); } catch (x) {}
+    e.hidden = !n; e.textContent = n || '';
+  }
+  draw(); badge(); setInterval(badge, 1500); window.addEventListener('pageshow', badge);
+  var s = document.createElement('script'); s.src = 'ticker-auto.js?v=' + Math.floor(Date.now() / 600000); s.onload = draw; document.head.appendChild(s);
+})();
 </script>
 <script src="xmas.js?v=20261230n"></script>
+<script src="quick-order.js?v=20261230a"></script>
 </body>
 </html>
