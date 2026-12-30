@@ -65,7 +65,7 @@
         { code: 'ICNM8100138Q', model: 'CN-M8100', tag: 'MTB · Deore XT', spec: '12-speed · 138 links' },
         { code: 'ICNHG70111116Q', model: 'CN-HG701', tag: 'Road + MTB', spec: '11-speed · 116 links · Quick Link' },
         { code: 'ICNHG70111126Q', model: 'CN-HG701', tag: 'Chain', spec: '126 Links · 11-speed' },
-        { code: 'ECNHG71T116IS', model: 'CN-HG71', tag: '6/7/8-speed', spec: '116 links' },
+        { code: 'ECNHG71T116IS', model: 'CN-HG71', tag: '6/7/8-speed', spec: '116 links, box of 20 pcs' },
         { code: 'ICNM6100126Q', model: 'CN-M6100', tag: 'MTB · Deore', spec: '12-speed · 126 links' },
         { code: 'ICNHG93114I', model: 'CN-HG93', tag: '9-speed', spec: '114 links' }
       ]
