@@ -1,0 +1,104 @@
+/* ============================================================
+   READABLE TEXT  (all pages)
+   1. nothing smaller than 11px, buttons and prices a little larger
+   2. dark theme: grey-on-dark text that was too faint
+   3. light theme: greys, status colours and the side menu
+   Loaded last in <head>; "html body" makes it win over the styles
+   that some scripts add later.
+   ============================================================ */
+
+/* ---------- 1. sizes ---------- */
+html body .badge, html body .pp-srp, html body .pp-na, html body .bf-svc, html body .new-tag, html body .new-badge, html body .sidebar .cat-chip .new-badge,
+html body .model-new, html body .hero-stat-lbl, html body .res-tag, html body .pdf-badge, html body .product-detail-feat,
+html body .sub-chip-count, html body .color-group-label, html body .sidebar .sidebar-donut-item, html body .sidebar .sidebar-donut-item span,
+html body .cover-footer-txt, html body .item-desc { font-size: 11px !important; }
+html body .tp-tag, html body .tp-code, html body .tp-srp, html body .tp-st { font-size: 11px; }
+html body .tp-tag { letter-spacing: .06em; }
+html body .badge { letter-spacing: .06em; }
+html body .sidebar .sidebar-section-label, html body .sidebar #productGroupsLabel.sidebar-section-label, html body .sidebar .sb-heading { font-size: 11px !important; letter-spacing: .14em !important; }
+html body #stockUpdatedBlock div:first-child, html body .sidebar div[style*="font-size:9px"], html body .sidebar #stockUpdatedTime { font-size: 11px !important; }
+html body .td-desc2, html body .td-cat { font-size: 12px; }
+@media (min-width: 769px) {
+  html body .sidebar .cat-chip, html body .sidebar .sb-chip { font-size: 14px !important; letter-spacing: .015em !important; gap: 7px !important; }
+  html body .td-code { font-size: 14px; }
+}
+html body #evPanel .ev-meta, html body #evPanel .ev-mon, html body #evPanel .ev-count { font-size: 11px; letter-spacing: .05em; }
+html body #evPanel .ev-tag { font-size: 10px; letter-spacing: .04em; }
+html body #evPanel .ev-m { font-size: 10.5px; letter-spacing: 0; }
+html body #evPanel .ev-updated { font-size: 11px; color: #a9b4c6; }
+
+/* sizes and colours under an item code wrap to a second line instead of being cut with "..." */
+html body .item-row .item-desc { white-space: normal !important; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.3; }
+/* item codes are never cut: wide enough cards, slightly tighter letters, tighter date badge */
+@media (min-width: 769px) {
+  html body .items-grid { grid-template-columns: repeat(auto-fill, minmax(318px, 1fr)); }
+  html body .item-row .item-code { letter-spacing: .01em; }
+  html body .item-row .badge { letter-spacing: .03em; padding-left: 7px; padding-right: 7px; }
+}
+@media (max-width: 768px) {
+  html body .tp-tag { white-space: normal; }
+}
+
+/* ---------- 2. dark theme ---------- */
+html body .tp-btn, html body .bf-btn.primary { background-color: #0077b8; }
+html body .new-badge { background: #0077b8 !important; color: #fff !important; }
+html body .new-tag, html body .model-new { background: #c2410c !important; color: #fff !important; }
+html body .tp-tag { color: #35a3e8; }
+html body .sidebar .sidebar-section-label, html body .sidebar #productGroupsLabel.sidebar-section-label, html body .sidebar .sb-heading { color: #fff !important; background: #0077b8 !important; }
+html body .sidebar .cat-chip, html body .sidebar .sb-chip { opacity: 1; }
+html body #stockUpdatedBlock div:first-child, html body .sidebar div[style*="font-size:9px"] { color: #a3b0c8 !important; }
+html body .card-date, html body .card-link-row, html body #statusCount { color: #5cb0ff !important; }
+html body .cat-brand { filter: brightness(1.45); }
+#coverPage .cover-title, #coverPage .cover-bfc { opacity: .92 !important; }
+#coverPage a.cover-title, #coverPage div.cover-title, #coverPage .cover-bfc { transition: opacity .2s, text-shadow .2s !important; }
+#coverPage a.cover-title:hover, #coverPage div.cover-title:hover, #coverPage .cover-bfc:hover { opacity: 1 !important; text-shadow: 0 0 34px rgba(0, 150, 232, .55); }
+#coverPage .cover-subtitle, #coverPage .cover-select-label, #coverPage .cover-catalog-label { color: rgba(255, 255, 255, .72) !important; opacity: 1 !important; }
+#coverPage .cover-footer-txt { color: rgba(255, 255, 255, .6) !important; }
+
+/* side panels are parked outside the window; their shadow must not show at the right edge */
+html body .ca-panel:not(.open), html body .ao-panel:not(.open) { box-shadow: none !important; }
+
+/* ---------- 3. light theme ---------- */
+html.light {
+  --text-muted: #4b5563; --text-dim: #5b6576; --text2: #4b5563; --text3: #5b6576;
+  --avail: #00734f; --etd: #9a4f00; --unavail: #b91c1c;
+  --avail-bg: rgba(0, 115, 79, .09); --etd-bg: rgba(154, 79, 0, .09); --unavail-bg: rgba(185, 28, 28, .08);
+}
+html.light body .tp-st.av { color: #00734f; }
+html.light body .tp-st.etd { color: #9a4f00; }
+html.light body .tp-tag { color: #006399; }
+html.light body .tp-net.tp-deal, html.light body .osp-net.deal { color: #15803d; }
+html.light body .item-code, html.light body .pp-net, html.light body .model-tag { color: var(--text); }
+html.light body .product-detail-feat, html.light body .product-detail-desc, html.light body .img-disclaimer { color: #374151; }
+
+/* the menu stays dark in both themes, with light text */
+html.light body .sidebar { background: #0f1520 !important; }
+html.light body .sidebar .sidebar-cat-group { background: none !important; }
+html.light body .sidebar .cat-chip, html.light body .sidebar .sb-chip,
+html.light body .sidebar a[style], html.light body .sidebar button[style],
+html.light body .sidebar .cat-chip[data-cat], html.light body .sidebar #catFilters .cat-chip,
+html.light body .sidebar button.cat-chip[id^="cat-"], html.light body .sidebar .cover-page-btn,
+html.light body .sidebar a.cat-chip[href="index.html"], html.light body .sidebar #sharedOrderSummaryBtn {
+  color: #c8d8e8 !important; background-color: transparent !important;
+}
+html.light body .sidebar .cat-chip.active, html.light body .sidebar .cat-chip[data-cat].active,
+html.light body .sidebar #catFilters .cat-chip.active, html.light body .sidebar button.cat-chip[id^="cat-"].active,
+html.light body .sidebar .cat-chip:hover, html.light body .sidebar .sb-chip:hover { color: #fff !important; background-color: rgba(255, 255, 255, .08) !important; }
+html.light body .sidebar .sidebar-donut-item, html.light body .sidebar #stockUpdatedTime { color: #c8d8e8 !important; }
+
+/* product colour names: same hue, dark enough for a white card; "White" turns grey */
+html.light body .item-desc[style*="#"], html.light body .color-group-label[style*="#"] { filter: brightness(.52); }
+html.light body .item-desc[style*="#f0f0f0"], html.light body .color-group-label[style*="#f0f0f0"] { filter: none; color: #4b5563 !important; }
+
+/* blue and catalog colours used as text */
+html.light body [class$="-hero-left"] h2 span, html.light body .hero-stat-val, html.light body [class$="-hero"] [id^="stat"], html.light body #hModels, html.light body #hSKUs,
+html.light body .logo span, html.light body .theme-toggle-label, html.light body .sub-chip.active, html.light body .sub-chip.active .sub-chip-count { color: #00639b; }
+html.light body .lg-k, html.light body .lg-code { color: #0e7490 !important; }
+html.light body .section-header { opacity: 1; }
+html.light body .sub-chip-count { color: #4b5563; }
+html.light body #sBar span[style], html.light body .section-header span[style] { filter: brightness(.78); }
+html.light body .pv-disc, html.light body .pv-hint, html.light body .pv-d2 { color: #4b5563; }
+/* longest product name keeps its "you are here" dot inside the button */
+@media (min-width: 769px) {
+  html body .sidebar .cat-chip:has(> span[style*="flex:none"]) { letter-spacing: 0 !important; gap: 4px !important; padding-right: 6px !important; }
+}
