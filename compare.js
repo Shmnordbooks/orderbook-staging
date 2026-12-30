@@ -56,7 +56,8 @@
       for (var i = 0; i < cols.length; i++) { var u = []; try { u = imgCandidates(key, cols[i], 'thumb'); } catch (e) {} if (u && u[0]) return Promise.resolve(u[0]); }
       return Promise.resolve('');
     }
-    var first = function () { var g = galCache[key]; return g && g[0] && g[0].images && g[0].images[0] || ''; };
+    /* pedals keep a plain list of pictures, shoes keep them per colour */
+    var first = function () { var g = galCache[key], x = g && g[0]; return !x ? '' : typeof x === 'string' ? x : x.images && x.images[0] || ''; };
     if (galCache[key] !== undefined) return Promise.resolve(first());
     return Promise.resolve(loadGallery(key)).then(first, function () { return ''; });
   }
@@ -100,7 +101,7 @@
         if (!u || !b) return;
         var i = new Image(); i.alt = m.key; i.referrerPolicy = 'no-referrer';
         i.onload = function () { b.innerHTML = ''; b.appendChild(i); };
-        i.onerror = function () { i.onerror = null; i.src = 'https://wsrv.nl/?url=' + encodeURIComponent(u) + '&w=600&we&output=jpg'; };
+        i.onerror = function () { i.onerror = null; i.src = 'https://wsrv.nl/?url=' + encodeURIComponent(u.replace(/^\/\//, 'https://')) + '&w=600&we&output=jpg'; };
         i.src = u;
       });
     });
