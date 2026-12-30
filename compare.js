@@ -49,17 +49,35 @@
     o.sizes.sort(ord); o.inStock.sort(ord);
     return o;
   }
-  function photo(key) {
+  /* all picture addresses of a model, best first */
+  function photos(key) {
     if (page === 'lazer') {
-      var cols = Object.keys(RAW[key].colors || {});
+      var cols = Object.keys(RAW[key].colors || {}), out = [];
       RAW[key].items.forEach(function (it) { var c = split(it.desc2).c; if (c && cols.indexOf(c) < 0) cols.push(c); });
-      for (var i = 0; i < cols.length; i++) { var u = []; try { u = imgCandidates(key, cols[i], 'thumb'); } catch (e) {} if (u && u[0]) return Promise.resolve(u[0]); }
-      return Promise.resolve('');
+      cols.forEach(function (c) { try { out = out.concat(imgCandidates(key, c, 'thumb') || []); } catch (e) {} });
+      return Promise.resolve(out);
     }
     /* pedals keep a plain list of pictures, shoes keep them per colour */
-    var first = function () { var g = galCache[key], x = g && g[0]; return !x ? '' : typeof x === 'string' ? x : x.images && x.images[0] || ''; };
-    if (galCache[key] !== undefined) return Promise.resolve(first());
-    return Promise.resolve(loadGallery(key)).then(first, function () { return ''; });
+    var all = function () { var o = []; (galCache[key] || []).forEach(function (x) { if (typeof x === 'string') o.push(x); else if (x && x.images) o = o.concat(x.images); }); return o; };
+    if (galCache[key] !== undefined) return Promise.resolve(all());
+    return Promise.resolve(loadGallery(key)).then(all, function () { return []; });
+  }
+  /* Same route as the photos on the cards. The Shimano shop server answers over http only,
+     so its pictures come through the image proxy, asked for with http. */
+  function routes(u) {
+    if (/wsrv\.nl/.test(u)) return [u];
+    var abs = u.replace(/^\/\//, 'https://'), via = 'https://wsrv.nl/?url=' + encodeURIComponent(abs.replace(/^https:/, 'http:')) + '&w=900&we&output=jpg';
+    return /shimanoshop-eu\.com/.test(u) ? [via, abs] : [abs, via];
+  }
+  function load(list, done) {
+    var tries = []; list.slice(0, 4).forEach(function (u) { tries = tries.concat(routes(u)); });
+    (function next() {
+      var u = tries.shift(); if (!u) return;
+      var i = new Image(), over = false, t = setTimeout(function () { if (!over) { over = true; i.src = ''; next(); } }, 9000);
+      i.onload = function () { if (over) return; over = true; clearTimeout(t); if (i.naturalWidth > 1) done(i); else next(); };
+      i.onerror = function () { if (over) return; over = true; clearTimeout(t); next(); };
+      i.src = u;
+    })();
   }
 
   /* ---------- table ---------- */
@@ -96,13 +114,11 @@
       (shared.length ? '<tr><th scope="row" class="cm-l">All of them have</th><td colspan="' + ms.length + '">' + shared.map(esc).join(' \u00b7 ') + '</td></tr>' : '') + '</tbody></table>';
     dlg.querySelector('.cm-b').innerHTML = h;
     ms.forEach(function (m) {
-      photo(m.key).then(function (u) {
-        var b = [].filter.call(dlg.querySelectorAll('.cm-ph'), function (x) { return x.dataset.k === m.key; })[0];
-        if (!u || !b) return;
-        var i = new Image(); i.alt = m.key; i.referrerPolicy = 'no-referrer';
-        i.onload = function () { b.innerHTML = ''; b.appendChild(i); };
-        i.onerror = function () { i.onerror = null; i.src = 'https://wsrv.nl/?url=' + encodeURIComponent(u.replace(/^\/\//, 'https://')) + '&w=600&we&output=jpg'; };
-        i.src = u;
+      photos(m.key).then(function (list) {
+        load(list, function (i) {
+          var b = [].filter.call(dlg.querySelectorAll('.cm-ph'), function (x) { return x.dataset.k === m.key; })[0];
+          if (b) { i.alt = m.key; b.innerHTML = ''; b.appendChild(i); }
+        });
       });
     });
   }
