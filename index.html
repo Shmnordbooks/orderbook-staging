@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script src="staging-env.js"></script>
+<script src="staging-env.js?v=20261230h"></script>
 <script src="theme.js?v=20261230a"></script>
 
 <!-- Google tag (gtag.js) -->
@@ -1647,10 +1647,44 @@
 #coverPage .cover-block > .cover-blue-line:first-child { margin-bottom: 0.3em !important; }
 #coverPage .cover-block .cover-subtitle { font-size: max(12px, 0.225em); }
 #coverPage .cover-block .cover-select-label { font-size: max(11px, 0.2em); }
+
+/* ── Order book cards: photo, name and size of each book ──
+   coverFit (below) sets the block width (--cw), columns and card height (--ch) from the free space. */
+#coverPage .cover-body { justify-content: flex-start; padding: 0; min-height: 0; }
+#coverPage .cover-left { margin-left: 0; }
+#coverPage .cover-block { font-size: 16px; width: var(--cw, 900px); }
+#coverPage .cc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 2px 12px; }
+#coverPage .cc-h { margin: 0; font: 700 26px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .02em; color: #fff; }
+#coverPage .cover-block .cover-subtitle { margin: 0; max-width: none; font-size: 15px; letter-spacing: .06em; color: #b9c6d6; text-align: right; }
+#coverPage .cover-cards { display: grid; grid-template-columns: repeat(var(--cc, 4), minmax(0, 1fr)); gap: 12px; }
+#coverPage .cc { position: relative; display: block; height: var(--ch, 170px); border-radius: 10px; overflow: visible; text-decoration: none; color: #fff; background: linear-gradient(135deg, #12304a, #0a1522); outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px; transition: outline-color .18s; }
+#coverPage .cc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; filter: brightness(.9); transition: filter .18s; }
+#coverPage .cc::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(3,8,16,0) 28%, rgba(3,8,16,.9) 88%); }
+#coverPage .cc-txt { position: absolute; left: 14px; right: 10px; bottom: 11px; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
+#coverPage .cover-left .cc .cover-title { position: relative; align-self: flex-start; font-size: var(--ct, 27px) !important; font-weight: 700; line-height: 1; letter-spacing: .01em; color: #fff; margin: 0; opacity: 1; white-space: nowrap; }
+#coverPage .cc-n { text-align: left; font: 500 14px/1.2 'Barlow', Arial, sans-serif; color: #c9d6e4; }
+#coverPage .cc:hover, #coverPage .cc:focus-visible { outline: 2px solid #1a9be6; outline-offset: -1px; }
+#coverPage .cc:hover img { filter: brightness(1.08); }
+@media (max-width: 768px) {
+  /* phones: the whole page scrolls - cards, then events, then the footer */
+  #coverPage { overflow-x: hidden; overflow-y: auto; }
+  #coverPage > .cover-bg-img, #coverPage > .cover-grid { position: fixed !important; }
+  #coverPage .cover-topbar { flex-shrink: 0; }
+  #coverPage .cover-body { flex: none; align-items: flex-start; padding: 0; }
+  #coverPage #evPanel { position: relative; order: 1; left: auto; right: auto; bottom: auto !important; width: auto; margin: 34px 16px 0; flex-shrink: 0; }
+  #coverPage .cover-footer { order: 2; flex-shrink: 0; margin-top: auto; padding: 18px 16px; }
+  #coverPage #xmasDrift, #coverPage .cover-block .cover-subtitle { display: none; }
+  #coverPage .cover-catalog-label, #coverPage .cover-divider { display: none; }
+  #coverPage .cover-topbar { padding: 16px; }
+  #coverPage .cover-topbar-right { display: flex; align-items: center; gap: 8px; }
+  #coverPage .cover-cards { gap: 10px; }
+  #coverPage .cc-h { font-size: 22px; }
+  #coverPage .cc-n { font-size: 12.5px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-<link rel="stylesheet" href="screen-fit.css?v=20261230g">
-<link rel="stylesheet" href="readable.css?v=20261230d">
+<link rel="stylesheet" href="screen-fit.css?v=20261230j">
+<link rel="stylesheet" href="readable.css?v=20261230k">
 </head>
 <body>
 <div id="coverPage">
@@ -1664,7 +1698,7 @@
     <div class="cover-topbar-left">
       <img src="data:image/png;base64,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" alt="Shimano" class="cover-shimano-logo">
       <div class="cover-divider"></div>
-      <span class="cover-catalog-label">Hardgoods |Shoes |Pedals |Eyewear |Pro |Lazer |Softgoods |Bikefitting.com</span>
+      <span class="cover-catalog-label">Dealer order book</span>
     </div>
     <div class="cover-topbar-right">
       <span class="cover-date-badge" id="coverDateBadge">March 2026</span>
@@ -1673,21 +1707,21 @@
   </div>
   <div class="cover-body">
     <div class="cover-left">
-      <div class="cover-block" style="display:inline-block;vertical-align:top;">
-      <div class="cover-blue-line" style="width:120px;height:2px;background:#0082CA;margin-bottom:24px;"></div>
-      <div style="display:grid;grid-template-columns:auto auto;column-gap:48px;row-gap:8px;justify-content:start;align-items:start;">
-        <div class="cover-title" style="grid-column:1;grid-row:1;color:#0082CA;opacity:0.6;cursor:pointer;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'" onclick="location.href='hardgoods.html'">HARDGOODS</div>
-        <a href="shoes.html" class="cover-title" style="grid-column:1;grid-row:2;color:#0082CA;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">SHOES</a>
-        <a href="pedals.html" class="cover-title" style="grid-column:1;grid-row:3;color:#0082CA;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">PEDALS</a>
-        <a href="eyewear.html" class="cover-title" style="grid-column:1;grid-row:4;color:#0082CA;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">EYEWEAR</a>
-        <a href="pro.html" class="cover-title" style="grid-column:2;grid-row:1;color:#0082CA;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">PRO</a>
-        <a href="lazer.html" class="cover-title" style="grid-column:2;grid-row:2;color:#ffffff;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">LAZER</a>
-        <a href="softgoods.html" class="cover-title" style="grid-column:2;grid-row:3;color:#0082CA;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">SOFTGOODS</a>
-        <a href="bikefitting.html" class="cover-title" style="grid-column:2;grid-row:4;color:#0082CA;text-decoration:none;cursor:pointer;opacity:0.6;transition:opacity 0.2s;margin:0;white-space:nowrap;align-self:end;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"><span class="cover-bfc" style="color:inherit;">BIKEFITTING.COM</span></a>
+      <div class="cover-block">
+      <div class="cc-head">
+        <h1 class="cc-h">Select order book</h1>
+        <div class="cover-subtitle" id="coverSubtitle">Order Book</div>
       </div>
-      <div class="cover-blue-line cover-blue-line-end" style="width:120px;height:2px;background:#0082CA;margin:14px 0 0 auto;"></div>
-      <div class="cover-subtitle" id="coverSubtitle" style="margin-top:10px;max-width:none;text-align:center;">Order Book — March 2026</div>
-      <div class="cover-select-label" style="max-width:none;text-align:center;">SELECT ORDER BOOK</div>
+      <nav class="cover-cards" aria-label="Order books">
+        <a class="cc" href="hardgoods.html"><img src="images/cover/hardgoods.jpg" alt="" style="object-position:50% 50%"><span class="cc-txt"><span class="cover-title">HARDGOODS</span><span class="cc-n">4,000+ parts</span></span></a>
+        <a class="cc" href="shoes.html"><img src="images/cover/shoes.jpg" alt="" style="object-position:50% 60%"><span class="cc-txt"><span class="cover-title">SHOES</span><span class="cc-n">40+ models</span></span></a>
+        <a class="cc" href="pedals.html"><img src="images/cover/pedals.jpg" alt="" style="object-position:40% 60%"><span class="cc-txt"><span class="cover-title">PEDALS</span><span class="cc-n">30 models</span></span></a>
+        <a class="cc" href="eyewear.html"><img src="images/cover/eyewear.jpg" alt="" style="object-position:30% 50%"><span class="cc-txt"><span class="cover-title">EYEWEAR</span><span class="cc-n">6 models</span></span></a>
+        <a class="cc" href="pro.html"><img src="images/cover/pro.jpg" alt="" style="object-position:50% 20%"><span class="cc-txt"><span class="cover-title">PRO</span><span class="cc-n">290+ models</span></span></a>
+        <a class="cc" href="lazer.html"><img src="images/cover/lazer.jpg" alt="" style="object-position:50% 40%"><span class="cc-txt"><span class="cover-title">LAZER</span><span class="cc-n">Helmets · 29 models</span></span></a>
+        <a class="cc" href="softgoods.html"><img src="https://ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg?width=800" alt="" style="object-position:50% 40%" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://wsrv.nl/?url=ride.shimano.com/cdn/shop/collections/Gloves-banner.jpg&amp;w=800';}else{this.remove();}"><span class="cc-txt"><span class="cover-title">SOFTGOODS</span><span class="cc-n">Gloves, socks, shoe covers</span></span></a>
+        <a class="cc" href="bikefitting.html"><img src="images/cover/bikefitting.jpg" alt="" style="object-position:50% 50%"><span class="cc-txt"><span class="cover-title">BIKEFITTING.COM</span><span class="cc-n">Fitting tools for your store</span></span></a>
+      </nav>
       </div>
 
     </div>
@@ -1738,43 +1772,41 @@
 (function(){var v=Date.now();['events-data.js','events-panel.js'].forEach(function(f){var s=document.createElement('script');s.src=f+'?v='+v;s.async=false;document.body.appendChild(s);});})();
 </script>
 <script>
-/* coverFit — keeps the cover title block in proportion on every screen size.
-   Very wide screens (1700px+): up to 120px titles. Normal screens: 80px titles, centred. Smaller screens: first slide the block
-   left so it clears the Upcoming Events panel, then scale it down only as much as needed. */
+/* coverFit — sizes the order book cards to the space left of the Upcoming Events panel.
+   Wide space: 4 x 2 cards. Narrow space and phones: 2 x 4. */
 (function () {
-  var BASE = 80, MIN = 22, PAD = 32;
   function fit() {
-    var page = document.getElementById('coverPage');
-    var blk = document.querySelector('#coverPage .cover-block');
-    if (!page || !blk || page.offsetParent === null && getComputedStyle(page).display === 'none') return;
-    blk.style.fontSize = BASE + 'px';
-    blk.style.left = '0px';
-    blk.style.position = 'relative';
-    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    var panel = document.getElementById('evPanel');
-    var pr = panel ? panel.getBoundingClientRect() : null;
-    // panel sits on the right only on wide screens; on phones it is at the bottom
-    var right = (pr && pr.width && pr.left > vw / 2) ? pr.left - PAD : vw - PAD;
-    var left = vw <= 768 ? 16 : 48;
-    var avail = right - left;
-    var r = blk.getBoundingClientRect();
-    var W = r.width, H = r.height;
-    var scale = Math.min(vw >= 1700 ? 1.5 : 1, avail / W, (vh * (vw >= 1700 ? 0.56 : 0.62)) / H);
-    var fs = Math.max(MIN, Math.floor(BASE * scale));
-    blk.style.fontSize = fs + 'px';
-    r = blk.getBoundingClientRect();
-    // centred position is fine if it clears the panel; otherwise centre it in the free area
-    if (r.right > right || r.left < left) {
-      var target = left + Math.max(0, (avail - r.width) / 2);
-      blk.style.left = Math.round(target - r.left) + 'px';
-    }
+    var page = document.getElementById('coverPage'), blk = document.querySelector('#coverPage .cover-block');
+    if (!page || !blk || getComputedStyle(page).display === 'none') return;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight, phone = vw <= 768;
+    var panel = document.getElementById('evPanel'), pw = panel ? panel.offsetWidth : 0, ph = panel ? panel.offsetHeight : 0;
+    var side = panel && pw && !phone;
+    var L = phone ? 16 : (vw >= 1500 ? 48 : 28);
+    var right = side ? vw - pw - (parseFloat(getComputedStyle(panel).right) || 24) - 28 : vw - L;
+    var avail = right - L, W = Math.min(avail, vw >= 2200 ? 2000 : 1420);
+    var cols = !phone && W >= 620 ? 4 : 2, rows = 8 / cols, gap = phone ? 10 : 12;
+    var bar = page.querySelector('.cover-topbar'), foot = page.querySelector('.cover-footer');
+    var top = bar.offsetTop + bar.offsetHeight;
+    var decor = document.querySelector('.xmas-hat') ? (phone ? 58 : 66) : 14;       /* room for the seasonal garland */
+    var bottom = vh - foot.offsetHeight - 14 - (phone ? ph + 34 : 0);
+    var head = blk.querySelector('.cc-head').offsetHeight + 12;
+    var H = (bottom - top - decor - head - gap * (rows - 1)) / rows;
+    var cw = (W - gap * (cols - 1)) / cols;
+    var ch = Math.round(Math.max(phone ? 104 : 92, Math.min(H, cw * (cols === 4 ? .95 : .62))));
+    page.style.setProperty('--cw', Math.round(W) + 'px');
+    page.style.setProperty('--cc', cols);
+    page.style.setProperty('--ch', ch + 'px');
+    page.style.setProperty('--ct', Math.round(Math.max(20, Math.min(40, cw * .125, ch * .24))) + 'px');
+    var left = page.querySelector('.cover-left'), body = page.querySelector('.cover-body');
+    left.style.marginLeft = Math.round(L + (avail - W) / 2) + 'px';
+    body.style.paddingTop = decor + 'px';
   }
   var t;
   function later() { clearTimeout(t); t = setTimeout(fit, 60); }
   window.addEventListener('resize', later);
   window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  setTimeout(fit, 300); setTimeout(fit, 1200);
+  fit(); setTimeout(fit, 300); setTimeout(fit, 1200); setTimeout(fit, 2500);
   window.coverFit = fit;
 })();
 </script>

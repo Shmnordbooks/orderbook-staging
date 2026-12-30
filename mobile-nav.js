@@ -1,6 +1,7 @@
 /* ============================================================
    PHONE MENU  (self-contained, 768px and narrower only)
-   - "Menu" button, bottom left, on every page
+   - One bar at the bottom of every page: Menu, Finder (where the page has
+     one) and the order; the news line sits on top of it
    - Opens the page's own sidebar as a full-screen menu, so links,
      categories and badges always match the desktop menu
    - Catalog covers get category buttons, so a dealer can go
@@ -9,18 +10,29 @@
 (function () {
   var MQ = window.matchMedia('(max-width: 768px)');
   var root = document.documentElement;
-  var btn, top, lastFocus = null;
+  var bar, btn, top, lastFocus = null;
 
   var css =
-    '#mnavBtn,#mnavTop,.mnav-cover{display:none}#mnavTop [hidden]{display:none!important}' +
+    '#mnavBar,#mnavTop,.mnav-cover{display:none}#mnavTop [hidden]{display:none!important}' +
     '@media (max-width:768px){' +
-    '#mnavBtn{position:fixed;left:14px;bottom:46px;z-index:9997;display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 15px;' +
-      'border:0;border-radius:14px;background:#0077b8;color:#fff;font:700 16px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;' +
-      'text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '#mnavBtn:active{background:#00629a}' +
-    '#mnavBtn:focus-visible,#mnavTop button:focus-visible,.mnav-cover button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+    ':root{--mbar:calc(58px + env(safe-area-inset-bottom,0px))}' +
+    '#mnavBar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;height:var(--mbar);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;' +
+      'background:#0d1420;border-top:1px solid rgba(255,255,255,.14)}' +
+    '#mnavBar button{position:relative;flex:1 1 0;min-width:0;border:0;background:none;color:#e8eef5;display:flex;align-items:center;justify-content:center;gap:8px;' +
+      'font:700 16px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#mnavBar button+button{border-left:1px solid rgba(255,255,255,.1)}' +
+    '#mnavBar button:active{background:rgba(255,255,255,.08)}' +
+    '#mnavBar svg{flex-shrink:0;color:#4db4f0}' +
+    '#mnavBar .mnav-n{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#0077b8;color:#fff;font-size:13px;line-height:20px;letter-spacing:0;text-align:center}' +
+    '#mnavBar .mnav-n:empty,#mnavBar [hidden]{display:none!important}' +
+    '#mnavBar button:focus-visible,#mnavTop button:focus-visible,.mnav-cover button:focus-visible{outline:3px solid #fff;outline-offset:-3px}' +
+    'html body .ao-fab.ao-fab,html body .ca-fab.ca-fab,html body .ca-tip.ca-tip{display:none!important}' +
+    'html body #shimano-ticker{bottom:var(--mbar)!important;left:0!important}' +
+    'html body .os-sticky{bottom:calc(var(--mbar) + 34px)!important}' +
+    'html body #xmasToggle{bottom:calc(var(--mbar) + 42px)!important}' +
+    'html body{padding-bottom:calc(var(--mbar) + 34px)}' +
     'html.mnav-open,html.mnav-open body{overflow:hidden!important}' +
-    'html.mnav-open #mnavBtn,html.mnav-open #xmasToggle,html.mnav-open .xmas-logohat{display:none!important}' +
+    'html.mnav-open #mnavBar,html.mnav-open #shimano-ticker,html.mnav-open #xmasToggle,html.mnav-open .xmas-logohat{display:none!important}' +
     'html.mnav-open #mnavTop{position:fixed;left:0;right:0;top:0;height:56px;z-index:10021;display:flex;align-items:center;justify-content:space-between;' +
       'padding:0 8px 0 18px;background:#0d1420;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;' +
       'font:700 20px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
@@ -129,9 +141,26 @@
     if (!sidebar()) return;
     var st = document.createElement('style'); st.id = 'mnavCss'; st.textContent = css; document.head.appendChild(st);
 
-    btn = document.createElement('button'); btn.id = 'mnavBtn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu';
+    var I = function (p) { return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+    bar = document.createElement('div'); bar.id = 'mnavBar';
+    bar.innerHTML = '<button type="button" id="mnavBtn" aria-expanded="false">' + I('<path d="M4 6h16M4 12h16M4 18h16"/>') + 'Menu</button>' +
+      '<button type="button" id="mnavFind" hidden>' + I('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>') + 'Finder</button>' +
+      '<button type="button" id="mnavOrder">' + I('<path d="M6 7h12l1 13H5z"/><path d="M9 10V6a3 3 0 016 0v4"/>') + 'My order<span class="mnav-n"></span></button>';
+    btn = bar.querySelector('#mnavBtn');
     btn.addEventListener('click', open);
+    bar.querySelector('#mnavFind').addEventListener('click', function () { var f = document.querySelector('.ca-fab'); if (f) f.click(); });
+    bar.querySelector('#mnavOrder').addEventListener('click', function () {
+      var f = document.querySelector('.ao-fab');
+      if (f) f.click(); else location.href = 'hardgoods.html?skip=true#openOrderSummary';
+    });
+    /* number of order lines, and the finder button once its own script has loaded */
+    var sync = function () {
+      var n = 0;
+      try { var o = JSON.parse(localStorage.getItem('shimano_all_orders') || '{}'); Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') n += Object.keys(o[k]).length; }); } catch (e) {}
+      var b = bar.querySelector('.mnav-n'); if (b.textContent !== (n ? String(n) : '')) b.textContent = n ? n : '';
+      bar.querySelector('#mnavFind').hidden = !document.querySelector('.ca-fab');
+    };
+    sync(); setInterval(function () { if (MQ.matches && !document.hidden) sync(); }, 800);
 
     top = document.createElement('div'); top.id = 'mnavTop';
     top.innerHTML = '<span>Menu</span><div class="mnav-r"><button type="button" class="mnav-theme" hidden></button><button type="button" class="mnav-x" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
@@ -142,7 +171,7 @@
       themeBtn.hidden = false; themeText();
       themeBtn.addEventListener('click', function () { pageToggle.click(); setTimeout(themeText, 60); });
     }
-    document.body.appendChild(btn); document.body.appendChild(top);
+    document.body.appendChild(bar); document.body.appendChild(top);
 
     /* a choice in the menu runs its normal action, then the menu closes */
     document.addEventListener('click', function (e) {

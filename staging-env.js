@@ -21,6 +21,7 @@
     b.setAttribute('style', 'position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:2147483647;' +
       'background:#d00;color:#fff;font:700 12px/1 Arial,sans-serif;letter-spacing:.08em;' +
       'padding:6px 14px;border-radius:6px 6px 0 0;pointer-events:none;opacity:.92');
+    if (window.innerWidth <= 768) { b.style.bottom = 'auto'; b.style.top = '0'; b.style.font = '700 9px/1 Arial,sans-serif'; b.style.padding = '3px 8px'; b.style.borderRadius = '0 0 5px 5px'; b.style.whiteSpace = 'nowrap'; b.style.opacity = '.85'; }
     document.body.appendChild(b);
   }
   if (document.body) bar(); else document.addEventListener('DOMContentLoaded', bar);

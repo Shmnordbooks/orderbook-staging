@@ -102,3 +102,17 @@ html.light body .pv-disc, html.light body .pv-hint, html.light body .pv-d2 { col
 @media (min-width: 769px) {
   html body .sidebar .cat-chip:has(> span[style*="flex:none"]) { letter-spacing: 0 !important; gap: 4px !important; padding-right: 6px !important; }
 }
+
+/* one menu look on every page */
+@media (min-width: 769px) {
+  html body .sidebar a.cat-chip.cat-chip, html body .sidebar a.sb-chip.sb-chip, html body .sidebar .cover-page-btn, html body .sidebar button.cat-chip.cat-chip:not([data-cat]):not([id^="cat-"]):not(#catFilters *), html body .sidebar #summaryChip, html body .sidebar #coverChip, html body .sidebar #sharedOrderSummaryBtn.cat-chip.cat-chip, html body .sidebar #sharedOrderSummaryBtn.sb-chip.sb-chip {
+    font-weight: 600 !important; opacity: 1 !important; color: #d3deea !important; letter-spacing: .015em !important; }
+  html body .sidebar a.cat-chip svg, html body .sidebar a.sb-chip svg, html body .sidebar button.cat-chip:not([data-cat]):not([id^="cat-"]):not(#catFilters *) svg { opacity: .8 !important; }
+  html body .sidebar a.cat-chip:hover, html body .sidebar a.sb-chip:hover { color: #fff !important; }
+}
+/* Hardgoods builds its menu inside the category list, so it needs its own, stronger rule */
+@media (min-width: 769px) {
+  html body .sidebar #catFilters .cat-chip#coverChip, html body .sidebar #catFilters .cat-chip#summaryChip, html body .sidebar #catFilters .cat-chip[style*="100% - 16px"] {
+    font-weight: 600 !important; opacity: 1 !important; color: #d3deea !important; }
+  html body .sidebar #catFilters .cat-chip:hover { color: #fff !important; }
+}

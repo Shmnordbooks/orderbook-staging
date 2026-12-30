@@ -42,15 +42,29 @@
   :root { --fit-w: 2040px; }
 }
 
-/* Hardgoods: blue sign and category clip side by side, height follows the window */
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .main { --strip-h: clamp(104px, 17vh, 190px); }
-  .main > .cg-banner { height: var(--strip-h); margin: 0 0 14px; }
-  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) { float: left; width: 36%; }
-  .main > .cg-banner + .cg-video:not([style*="none"]) { height: var(--strip-h); width: auto; margin: 0 0 14px calc(36% + 10px); }
-  .main > #topPicks, .main > .results-info, .main > #tableContainer { clear: both; }
-  .main > .tp-wrap { margin-top: 0; }
-  .cg-banner .cg-title { font-size: clamp(20px, 1.7vw, 30px); }
+/* Hardgoods: category name and clip in one strip */
+.main { --strip-h: clamp(88px, 13vh, 160px); }
+@media (max-width: 900px) { .main { --strip-h: 96px; } }
+.main > .cg-banner { height: var(--strip-h); margin: 0 0 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) { margin-bottom: 0; background: linear-gradient(100deg, #0b3a63, #071c31 60%); }
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) .cg-peg, .main > .cg-banner:has(+ .cg-video:not([style*="none"])) .cg-vig,
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) .cg-plate > i { display: none; }
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) { position: relative; z-index: 0; }
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) .cg-content { justify-content: flex-start; padding: 0 26px; width: 42%; right: auto; box-sizing: border-box; }
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) .cg-plate { padding: 0; background: none; border: 0; box-shadow: none; }
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) .cg-title { white-space: normal; line-height: 1.05; letter-spacing: .03em; font-size: clamp(26px, 2.3vw, 42px); }
+  .main > .cg-banner + .cg-video:not([style*="none"]) { position: relative; z-index: 1; height: var(--strip-h); width: auto; margin: calc(-1 * var(--strip-h)) 0 14px 42%; border-radius: 0 10px 10px 0; box-shadow: none; background: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .main > .cg-banner + .cg-video::after { box-shadow: none; }
+}
+@media (min-width: 901px) { .main > .tp-wrap { margin-top: 0; } }
+
+/* Cart and finder buttons sit above the news line, never on it */
+@media (min-width: 769px) {
+  html body .ao-fab { bottom: 46px; }
+  html body .ca-fab { bottom: 112px; }
+  html body .ca-tip { bottom: 122px; }
 }
 
 /* Low windows (most laptops) */
@@ -126,4 +140,10 @@
   .gs-table-wrap table:has(.pp-td) col:nth-child(4) { width: 13% !important; }
   .gs-table-wrap table:has(.pp-td) col:nth-child(5) { width: 9% !important; }
   .gs-table-wrap td:last-child:not([colspan]) { text-align: right; }
+}
+
+/* narrow phones: a long date never pushes ADD out of its card */
+@media (max-width: 429px) {
+  html body #topPicks .tp-foot { flex-wrap: wrap; row-gap: 4px; }
+  html body #topPicks .tp-foot .tp-add { margin-left: auto; }
 }
