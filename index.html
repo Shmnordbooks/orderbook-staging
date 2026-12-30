@@ -1648,6 +1648,7 @@
 #coverPage .cover-block .cover-select-label { font-size: max(11px, 0.2em); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<link rel="stylesheet" href="screen-fit.css?v=20261230a">
 </head>
 <body>
 <div id="coverPage">
@@ -1736,7 +1737,7 @@
 </script>
 <script>
 /* coverFit — keeps the cover title block in proportion on every screen size.
-   Big screens: unchanged (80px titles, centred). Smaller screens: first slide the block
+   Very wide screens (1700px+): up to 120px titles. Normal screens: 80px titles, centred. Smaller screens: first slide the block
    left so it clears the Upcoming Events panel, then scale it down only as much as needed. */
 (function () {
   var BASE = 80, MIN = 22, PAD = 32;
@@ -1756,7 +1757,7 @@
     var avail = right - left;
     var r = blk.getBoundingClientRect();
     var W = r.width, H = r.height;
-    var scale = Math.min(1, avail / W, (vh * 0.62) / H);
+    var scale = Math.min(vw >= 1700 ? 1.5 : 1, avail / W, (vh * (vw >= 1700 ? 0.56 : 0.62)) / H);
     var fs = Math.max(MIN, Math.floor(BASE * scale));
     blk.style.fontSize = fs + 'px';
     r = blk.getBoundingClientRect();

@@ -1,0 +1,82 @@
+/* ============================================================
+   SCREEN FIT  (computers and tablets, 769px and wider)
+   Sizes the layout from the visitor's real window:
+   - content uses the free width (it was capped at 1400px)
+   - low laptop windows get a compact top area and menu, so the
+     products are visible without scrolling
+   Phones are handled by mobile-nav.js.
+   ============================================================ */
+@media (min-width: 769px) {
+  :root {
+    --fit-w: min(1760px, calc(100vw - 160px));
+    --fit-x: calc(160px + max(0px, (100vw - 160px - var(--fit-w)) / 2));
+  }
+  body .catalog-layout,
+  body .main-content,
+  body .layout {
+    max-width: var(--fit-w) !important;
+    margin-left: var(--fit-x) !important;
+    margin-right: auto !important;
+  }
+  body .main-content .header,
+  body .main-content .status-bar,
+  body .main-content .grid-wrap,
+  body .main-content .res-search-wrap { max-width: none; }
+
+  /* top bar lines up with the content on every catalog */
+  #main-content > header { padding-left: 24px !important; padding-right: 24px !important; }
+  #main-content > header .header-inner {
+    max-width: calc(var(--fit-w) - 48px) !important;
+    margin-left: var(--fit-x) !important;
+    margin-right: auto !important;
+  }
+
+  /* one line per menu entry: next to long names the NEW badge becomes a small dot */
+  .sidebar.sidebar .cat-chip span > span[style*="font-size:9px"],
+  .sidebar.sidebar .sb-chip span > span[style*="font-size:9px"] {
+    width: 7px; height: 7px; padding: 0 !important; margin-left: 6px !important; border: 0 !important;
+    border-radius: 50% !important; font-size: 0 !important; background: #0ea5e9 !important;
+  }
+}
+@media (min-width: 2200px) {
+  :root { --fit-w: 2040px; }
+}
+
+/* Hardgoods: blue sign and category clip side by side, height follows the window */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .main { --strip-h: clamp(104px, 17vh, 190px); }
+  .main > .cg-banner { height: var(--strip-h); margin: 0 0 14px; }
+  .main > .cg-banner:has(+ .cg-video:not([style*="none"])) { float: left; width: 36%; }
+  .main > .cg-banner + .cg-video:not([style*="none"]) { height: var(--strip-h); width: auto; margin: 0 0 14px calc(36% + 10px); }
+  .main > #topPicks, .main > .results-info, .main > #tableContainer { clear: both; }
+  .main > .tp-wrap { margin-top: 0; }
+  .cg-banner .cg-title { font-size: clamp(20px, 1.7vw, 30px); }
+}
+
+/* Low windows (most laptops) */
+@media (min-width: 901px) and (max-height: 820px) {
+  .main { padding-top: 12px !important; }
+  .results-info { margin-bottom: 8px; }
+  [class$="-hero"] { padding-top: 11px !important; padding-bottom: 11px !important; margin-bottom: 12px !important; }
+  body .tp-wrap { margin-bottom: 10px; }
+  body .tp-spec { min-height: 0; }
+
+  .sidebar.sidebar .cat-chip, .sidebar.sidebar .sb-chip { padding-top: 4px !important; padding-bottom: 4px !important; margin-top: 1px !important; margin-bottom: 1px !important; }
+  .sidebar.sidebar .sidebar-sep, .sidebar.sidebar .sb-sep { margin-top: 3px !important; margin-bottom: 3px !important; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .sidebar .sidebar-donut-wrap { display: none !important; }
+  .sidebar.sidebar .cat-chip, .sidebar.sidebar .sb-chip { padding-top: 3px !important; padding-bottom: 3px !important; margin-top: 0 !important; margin-bottom: 1px !important; }
+}
+/* Top Picks in five columns: item code moves up next to the label, cards get one line shorter */
+@media (min-width: 1201px) and (max-height: 820px) {
+  #topPicks .tp-card { position: relative; }
+  #topPicks .tp-code { position: absolute; right: 9px; top: 7px; line-height: 14px; }
+  #topPicks .tp-tag { max-width: calc(100% - 92px); }
+  #topPicks .tp-spec { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Eyewear lens guide: all six lenses in one row */
+@media (min-width: 1200px) {
+  #lensGuide .lg-grid, #lensBar .lg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
