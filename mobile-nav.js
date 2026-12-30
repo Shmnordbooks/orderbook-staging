@@ -12,7 +12,7 @@
   var btn, top, lastFocus = null;
 
   var css =
-    '#mnavBtn,#mnavTop,.mnav-cover{display:none}' +
+    '#mnavBtn,#mnavTop,.mnav-cover{display:none}#mnavTop [hidden]{display:none!important}' +
     '@media (max-width:768px){' +
     '#mnavBtn{position:fixed;left:14px;bottom:46px;z-index:9997;display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 15px;' +
       'border:0;border-radius:14px;background:#0077b8;color:#fff;font:700 16px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;' +
@@ -24,6 +24,8 @@
     'html.mnav-open #mnavTop{position:fixed;left:0;right:0;top:0;height:56px;z-index:10021;display:flex;align-items:center;justify-content:space-between;' +
       'padding:0 8px 0 18px;background:#0d1420;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;' +
       'font:700 20px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
+    '#mnavTop .mnav-r{display:flex;align-items:center;gap:6px}' +
+    '#mnavTop button.mnav-theme{width:auto;height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:20px;font:600 15px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.04em}' +
     '#mnavTop button{width:48px;height:48px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     /* the sidebar itself, turned into a two-column menu */
     'html.mnav-open .sidebar.sidebar.sidebar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;gap:8px;' +
@@ -49,7 +51,8 @@
     'html.mnav-open .sidebar.sidebar::after,html.mnav-open .sidebar.sidebar::before{display:none!important}' +
     /* every product group uses the full phone width */
     '.catalog-layout>:not(.sidebar),.catalog-layout .main{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}' +
-    /* header in one row: logo, a usable search box, theme switch */
+    '.gs-section.gs-section{padding:0 12px 110px!important}' +
+    /* header in one row: logo, dealer logo and a usable search box */
     '#main-content>header{padding-left:12px!important;padding-right:12px!important}' +
     '#main-content>header .header-inner{gap:10px!important;padding:0!important;min-width:0}' +
     '#main-content>header .header-date,#main-content>header .header-divider,#main-content>header .theme-toggle-label,' +
@@ -59,7 +62,8 @@
     '#main-content>header .header-search{flex:1 1 0!important;min-width:0!important;max-width:none!important;margin:0!important}' +
     '#main-content>header .header-search input{height:44px;font-size:16px!important;padding:0 34px 0 34px!important;min-width:0;text-overflow:ellipsis}' +
     '#main-content>header .search-icon{left:10px!important}' +
-    '#main-content>header .theme-toggle{padding:5px 8px!important;min-height:44px}' +
+    '#main-content>header .theme-toggle{display:none!important}' +   /* moved into the menu's top bar */
+    '#main-content>header .logo img:not(:first-child),#main-content>header #dealerLogo img{max-width:84px;object-fit:contain}' +
     /* category buttons under the catalog cover */
     '#coverPageView.mnav-has{height:auto!important;min-height:0!important}' +
     '#coverPageView.mnav-has>div:first-child{min-height:44vh!important;height:auto!important}' +
@@ -80,7 +84,7 @@
     root.classList.add('mnav-open');
     btn.setAttribute('aria-expanded', 'true');
     s.scrollTop = 0;
-    top.querySelector('button').focus({ preventScroll: true });
+    top.querySelector('.mnav-x').focus({ preventScroll: true });
   }
   function close(keepFocus) {
     if (!isOpen()) return;
@@ -130,8 +134,14 @@
     btn.addEventListener('click', open);
 
     top = document.createElement('div'); top.id = 'mnavTop';
-    top.innerHTML = '<span>Menu</span><button type="button" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-    top.querySelector('button').addEventListener('click', function () { close(); });
+    top.innerHTML = '<span>Menu</span><div class="mnav-r"><button type="button" class="mnav-theme" hidden></button><button type="button" class="mnav-x" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+    top.querySelector('.mnav-x').addEventListener('click', function () { close(); });
+    var pageToggle = document.querySelector('#main-content>header .theme-toggle'), themeBtn = top.querySelector('.mnav-theme');
+    var themeText = function () { themeBtn.textContent = root.classList.contains('light') ? 'Dark mode' : 'Light mode'; };
+    if (pageToggle) {
+      themeBtn.hidden = false; themeText();
+      themeBtn.addEventListener('click', function () { pageToggle.click(); setTimeout(themeText, 60); });
+    }
     document.body.appendChild(btn); document.body.appendChild(top);
 
     /* a choice in the menu runs its normal action, then the menu closes */
@@ -146,7 +156,7 @@
     if (MQ.addEventListener) MQ.addEventListener('change', onMq); else MQ.addListener(onMq);
 
     var q = document.querySelector('#main-content>header .header-search input');
-    if (q && MQ.matches) q.placeholder = 'Code or name';
+    if (q && MQ.matches) q.placeholder = 'Search';
 
     buildCover();
   }

@@ -1849,10 +1849,10 @@
   /* ── HARDGOODS: <table> → 2-column card grid ── */
   @media (max-width: 768px) {
     .table-wrap thead { display: none; }
-    .table-wrap table,
+    .table-wrap table { display: block !important; width: 100% !important; }
     .table-wrap tbody {
       display: grid !important;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6px;
       padding: 6px;
     }
@@ -1908,10 +1908,10 @@
   /* ── GROUPSET PAGES: same treatment ── */
   @media (max-width: 768px) {
     .gs-table-wrap thead { display: none; }
-    .gs-table-wrap table,
+    .gs-table-wrap table { display: block !important; width: 100% !important; }
     .gs-table-wrap tbody {
       display: grid !important;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6px;
       padding: 6px;
     }
@@ -1941,11 +1941,9 @@
 
   /* ── VERY SMALL SCREENS (≤ 420px) → single column ── */
   @media (max-width: 420px) {
-    .table-wrap table,
     .table-wrap tbody,
-    .gs-table-wrap table,
     .gs-table-wrap tbody {
-      grid-template-columns: 1fr !important;
+      grid-template-columns: minmax(0, 1fr) !important;
     }
   }
 
@@ -40392,6 +40390,6 @@ document.addEventListener('click', e => {
 </script>
 <script src="na-guard.js?v=1"></script>
 <script src="xmas.js?v=20261222a"></script>
-<script src="mobile-nav.js?v=20261230b"></script>
+<script src="mobile-nav.js?v=20261230c"></script>
 </body>
 </html>
