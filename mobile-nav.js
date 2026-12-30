@@ -1,0 +1,154 @@
+/* ============================================================
+   PHONE MENU  (self-contained, 768px and narrower only)
+   - "Menu" button, bottom left, on every page
+   - Opens the page's own sidebar as a full-screen menu, so links,
+     categories and badges always match the desktop menu
+   - Catalog covers get category buttons, so a dealer can go
+     straight from the cover to the products
+   ============================================================ */
+(function () {
+  var MQ = window.matchMedia('(max-width: 768px)');
+  var root = document.documentElement;
+  var btn, top, lastFocus = null;
+
+  var css =
+    '#mnavBtn,#mnavTop,.mnav-cover{display:none}' +
+    '@media (max-width:768px){' +
+    '#mnavBtn{position:fixed;left:14px;bottom:46px;z-index:9997;display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 15px;' +
+      'border:0;border-radius:14px;background:#0077b8;color:#fff;font:700 16px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;' +
+      'text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#mnavBtn:active{background:#00629a}' +
+    '#mnavBtn:focus-visible,#mnavTop button:focus-visible,.mnav-cover button:focus-visible{outline:3px solid #fff;outline-offset:2px}' +
+    'html.mnav-open,html.mnav-open body{overflow:hidden!important}' +
+    'html.mnav-open #mnavBtn,html.mnav-open #xmasToggle,html.mnav-open .xmas-logohat{display:none!important}' +
+    'html.mnav-open #mnavTop{position:fixed;left:0;right:0;top:0;height:56px;z-index:10021;display:flex;align-items:center;justify-content:space-between;' +
+      'padding:0 8px 0 18px;background:#0d1420;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;' +
+      'font:700 20px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
+    '#mnavTop button{width:48px;height:48px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+    /* the sidebar itself, turned into a two-column menu */
+    'html.mnav-open .sidebar.sidebar.sidebar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;gap:8px;' +
+      'position:fixed!important;left:0!important;right:0!important;top:56px!important;bottom:0!important;width:auto!important;height:auto!important;' +
+      'max-height:none!important;min-width:0!important;max-width:none!important;z-index:10020!important;padding:14px 14px 90px!important;margin:0!important;' +
+      'overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;' +
+      'background:#0b111b!important;border:0!important;transform:none!important}' +
+    'html.mnav-open .sidebar #catFilters,html.mnav-open .sidebar .sidebar-cat-group{display:contents!important}' +
+    'html.mnav-open .sidebar .sidebar-sep,html.mnav-open .sidebar .sb-sep,html.mnav-open .sidebar .sidebar-donut-wrap{display:none!important}' +
+    'html.mnav-open .sidebar>div:not([class]):not([id]){grid-column:1/-1;padding:10px 4px 0!important}' +
+    'html.mnav-open .sidebar .sidebar-section-label:not(#sidebarStockLabel),html.mnav-open .sidebar .sb-heading{display:block!important;grid-column:1/-1;' +
+      'margin:12px 0 0!important;padding:0 4px!important;background:none!important;color:#5bb8f0!important;' +
+      'font:700 14px/1.3 "Barlow Condensed",Arial,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}' +
+    'html.mnav-open .sidebar .cat-chip,html.mnav-open .sidebar .sb-chip{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:9px!important;' +
+      'width:auto!important;min-width:0!important;min-height:48px!important;height:auto!important;margin:0!important;padding:8px 12px!important;' +
+      'border:1px solid rgba(255,255,255,.12)!important;border-radius:10px!important;background:#141d2b!important;color:#e8eef5!important;opacity:1!important;' +
+      'font:600 16px/1.2 "Barlow Condensed",Arial,sans-serif!important;letter-spacing:.03em!important;text-align:left!important;white-space:normal!important}' +
+    'html.mnav-open .sidebar .cat-chip.active,html.mnav-open .sidebar .sb-chip.active{background:#0077b8!important;border-color:#0077b8!important;color:#fff!important}' +
+    'html.mnav-open .sidebar .cat-chip::before,html.mnav-open .sidebar .cat-chip::after{display:none!important}' +
+    'html.mnav-open .sidebar .cat-chip *{opacity:1!important}' +
+    'html.mnav-open .sidebar #sharedOrderSummaryBtn.cat-chip.cat-chip,html.mnav-open .sidebar #sharedOrderSummaryBtn.sb-chip.sb-chip{background:#141d2b!important;border:1px solid rgba(255,255,255,.12)!important}' +
+    'html.mnav-open .sidebar.sidebar{-webkit-mask-image:none!important;mask-image:none!important}' +
+    'html.mnav-open .sidebar.sidebar::after,html.mnav-open .sidebar.sidebar::before{display:none!important}' +
+    /* every product group uses the full phone width */
+    '.catalog-layout>.main{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}' +
+    /* header in one row: logo, a usable search box, theme switch */
+    '#main-content>header{padding-left:12px!important;padding-right:12px!important}' +
+    '#main-content>header .header-inner{gap:10px!important;padding:0!important;min-width:0}' +
+    '#main-content>header .header-date,#main-content>header .header-divider,#main-content>header .theme-toggle-label,' +
+      '#main-content>header .header-inner>.header-search~:not(.theme-toggle):not(script){display:none!important}' +
+    '#main-content>header .logo{flex-shrink:0}' +
+    '#main-content>header .logo img{height:22px!important;width:auto!important}' +
+    '#main-content>header .header-search{flex:1 1 0!important;min-width:0!important;max-width:none!important;margin:0!important}' +
+    '#main-content>header .header-search input{height:44px;font-size:16px!important;padding:0 34px 0 34px!important;min-width:0;text-overflow:ellipsis}' +
+    '#main-content>header .search-icon{left:10px!important}' +
+    '#main-content>header .theme-toggle{padding:5px 8px!important;min-height:44px}' +
+    /* category buttons under the catalog cover */
+    '#coverPageView.mnav-has{height:auto!important;min-height:0!important}' +
+    '#coverPageView.mnav-has>div:first-child{min-height:44vh!important;height:auto!important}' +
+    '.mnav-cover{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 120px}' +
+    '.mnav-cover h2{grid-column:1/-1;margin:0;color:var(--text,#fff);font:700 20px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.03em}' +
+    '.mnav-cover button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 14px;border-radius:10px;' +
+      'border:1px solid var(--border,rgba(255,255,255,.14));background:var(--surface,#141d2b);color:var(--text,#fff);cursor:pointer;text-align:left;' +
+      'font:600 17px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.02em}' +
+    '.mnav-cover button svg{flex-shrink:0;color:#0a90dc}' +
+    '}';
+
+  function sidebar() { return document.querySelector('.sidebar'); }
+  function isOpen() { return root.classList.contains('mnav-open'); }
+
+  function open() {
+    var s = sidebar(); if (!s || !MQ.matches) return;
+    lastFocus = document.activeElement;
+    root.classList.add('mnav-open');
+    btn.setAttribute('aria-expanded', 'true');
+    s.scrollTop = 0;
+    top.querySelector('button').focus({ preventScroll: true });
+  }
+  function close(keepFocus) {
+    if (!isOpen()) return;
+    root.classList.remove('mnav-open');
+    btn.setAttribute('aria-expanded', 'false');
+    if (!keepFocus && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  /* Category buttons of this page: the chips after the "Categories" heading */
+  function categoryChips() {
+    var s = sidebar(); if (!s) return [];
+    var out = [], on = false;
+    s.querySelectorAll('.sidebar-section-label,.cat-chip').forEach(function (e) {
+      if (e.classList.contains('sidebar-section-label')) { on = /^categories$/i.test(e.textContent.trim()); return; }
+      if (on && e.tagName === 'BUTTON') out.push(e);
+    });
+    return out;
+  }
+  function label(chip) {
+    var c = chip.cloneNode(true);
+    c.querySelectorAll('svg').forEach(function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, ' ').trim().replace(/\s*NEW$/, '');
+  }
+  function buildCover() {
+    var cover = document.getElementById('coverPageView');
+    if (!cover || cover.querySelector('.mnav-cover')) return;
+    var chips = categoryChips(); if (!chips.length) return;
+    var box = document.createElement('div'); box.className = 'mnav-cover';
+    var h = document.createElement('h2'); h.textContent = 'Browse products'; box.appendChild(h);
+    chips.forEach(function (chip) {
+      var b = document.createElement('button'); b.type = 'button';
+      var t = document.createElement('span'); t.textContent = label(chip); b.appendChild(t);
+      b.insertAdjacentHTML('beforeend', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
+      b.addEventListener('click', function () { chip.click(); window.scrollTo(0, 0); });
+      box.appendChild(b);
+    });
+    cover.classList.add('mnav-has');
+    cover.appendChild(box);
+  }
+
+  function init() {
+    if (!sidebar()) return;
+    var st = document.createElement('style'); st.id = 'mnavCss'; st.textContent = css; document.head.appendChild(st);
+
+    btn = document.createElement('button'); btn.id = 'mnavBtn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu';
+    btn.addEventListener('click', open);
+
+    top = document.createElement('div'); top.id = 'mnavTop';
+    top.innerHTML = '<span>Menu</span><button type="button" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    top.querySelector('button').addEventListener('click', function () { close(); });
+    document.body.appendChild(btn); document.body.appendChild(top);
+
+    /* a choice in the menu runs its normal action, then the menu closes */
+    document.addEventListener('click', function (e) {
+      if (!isOpen() || !e.target.closest) return;
+      var c = e.target.closest('.sidebar .cat-chip, .sidebar .sb-chip');
+      if (c) setTimeout(function () { close(true); if (c.tagName === 'BUTTON') window.scrollTo(0, 0); }, 0);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
+    window.addEventListener('pageshow', function () { close(true); });
+    var onMq = function () { if (!MQ.matches) close(true); };
+    if (MQ.addEventListener) MQ.addEventListener('change', onMq); else MQ.addListener(onMq);
+
+    var q = document.querySelector('#main-content>header .header-search input');
+    if (q && MQ.matches) q.placeholder = 'Code or name';
+
+    buildCover();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

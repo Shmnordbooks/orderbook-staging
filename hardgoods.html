@@ -1202,6 +1202,45 @@
     .os-sticky .oss-nums { gap: 14px; }
     .os-sticky .oss-num.grand b { font-size: 21px; }
   }
+  /* Order Summary on phones: one card per product, totals below the list (not floating over it) */
+  @media (max-width: 768px) {
+    #orderSummaryPage { padding: 0 12px 120px; }
+    #orderSummaryPage .os-header { align-items: stretch; margin-bottom: 16px; }
+    #orderSummaryPage .os-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #orderSummaryPage .os-btn { min-height: 46px; padding: 8px 10px; }
+    #orderSummaryPage .os-btn-primary { grid-column: 1 / -1; order: -1; font-size: 16px; }
+    #orderSummaryPage .os-stats-bar { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; padding: 14px; margin-bottom: 16px; }
+    #orderSummaryPage .os-stats-bar[style*="none"] { display: none !important; }
+    #orderSummaryPage .os-stat-divider { display: none; }
+    #orderSummaryPage .os-stat:last-child { grid-column: 1 / -1; }
+    #orderSummaryPage .os-stat-label { font-size: 11px; letter-spacing: .04em; }
+    #orderSummaryPage .os-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px; align-items: center; }
+    #orderSummaryPage .os-row > * { min-width: 0; text-align: left !important; }
+    #orderSummaryPage .os-row > :nth-child(1) { grid-area: 1 / 1; font-size: 15px; }
+    #orderSummaryPage .os-row > :nth-child(8) { grid-area: 1 / 2; justify-self: end; }
+    #orderSummaryPage .os-row > :nth-child(2) { grid-area: 2 / 1 / 3 / 3; font-size: 15px; line-height: 1.35; }
+    #orderSummaryPage .os-row > :nth-child(3) { grid-area: 3 / 1 / 4 / 3; font-size: 13px; }
+    #orderSummaryPage .os-row > :nth-child(4) { grid-area: 4 / 1; margin-top: 6px; }
+    #orderSummaryPage .os-row > :nth-child(7) { grid-area: 4 / 2; justify-self: end; text-align: right !important; margin-top: 6px; }
+    #orderSummaryPage .os-row > :nth-child(5) { grid-area: 5 / 1; margin-top: 6px; }
+    #orderSummaryPage .os-row > :nth-child(6) { grid-area: 5 / 2; justify-self: end; margin-top: 6px; }
+    #orderSummaryPage .os-row-price .osp-net { font-size: 18px; }
+    #orderSummaryPage .os-row-price .osp-old, #orderSummaryPage .os-row-price .osp-tot, #orderSummaryPage .os-row-price .osp-na { font-size: 13px; }
+    #orderSummaryPage .os-row-srp span { display: inline; font-size: 11px; margin-right: 5px; }
+    #orderSummaryPage .os-row-remove { width: 40px; height: 40px; font-size: 16px; }
+    #orderSummaryPage .os-step button { width: 42px; height: 42px; font-size: 20px; }
+    #orderSummaryPage .os-row-qty-edit { width: 52px; height: 42px; font-size: 17px; }
+    #orderSummaryPage .os-sticky { position: static; padding: 16px 14px; box-shadow: none; }
+    #orderSummaryPage .os-scroll-hint { display: none; }
+    #orderSummaryPage .oss-grid { flex-direction: column; align-items: stretch; gap: 14px; }
+    #orderSummaryPage .oss-notes { flex: none; min-width: 0; font-size: 14px; }
+    #orderSummaryPage .oss-nums { flex-direction: column; align-items: stretch; gap: 8px; }
+    #orderSummaryPage .oss-num { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; text-align: left; }
+    #orderSummaryPage .oss-num span { font-size: 13px; letter-spacing: .05em; }
+    #orderSummaryPage .oss-export { width: 100%; min-height: 50px; margin-top: 10px; font-size: 16px; }
+    #orderSummaryPage .oss-tiers { font-size: 13px; line-height: 1.6; }
+    #orderSummaryPage .oss-disc { font-size: 13px; line-height: 1.45; }
+  }
   .os-row:hover { background: rgba(255,255,255,0.02); }
   .os-row-code {
     font-family: 'Barlow Condensed', sans-serif;
@@ -40353,5 +40392,6 @@ document.addEventListener('click', e => {
 </script>
 <script src="na-guard.js?v=1"></script>
 <script src="xmas.js?v=20261222a"></script>
+<script src="mobile-nav.js?v=20261230a"></script>
 </body>
 </html>
