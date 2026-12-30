@@ -80,3 +80,41 @@
 @media (min-width: 1200px) {
   #lensGuide .lg-grid, #lensBar .lg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+/* Hardgoods table: every column is as wide as its text and the free width is
+   shared equally between the columns, so all gaps are the same on every screen */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 769px) {
+    .table-wrap > table { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; column-gap: 20px; width: 100%; }
+    .table-wrap > table:has(th.pp-th) { grid-template-columns: repeat(7, auto); }
+    .table-wrap > table > thead,
+    .table-wrap > table > tbody,
+    .table-wrap > table > thead > tr,
+    .table-wrap > table > tbody > tr { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+    .table-wrap > table > thead > tr,
+    .table-wrap > table > tbody > tr { padding: 0 20px; }
+    .table-wrap > table th,
+    .table-wrap > table td { min-width: 0; padding-left: 0 !important; padding-right: 0 !important; }
+    .table-wrap > table th:last-child { text-align: center; }
+  }
+  /* narrow windows: the category is already in the sign above, its room goes to the descriptions */
+  @media (min-width: 769px) and (max-width: 1200px) {
+    .table-wrap > table { grid-template-columns: repeat(5, auto); }
+    .table-wrap > table:has(th.pp-th) { grid-template-columns: repeat(6, auto); }
+    .table-wrap > table th:nth-child(4), .table-wrap > table td.td-cat { display: none; }
+  }
+}
+@media (min-width: 1700px) {
+  .table-wrap > table td { font-size: 15px; }
+  .table-wrap > table td.td-desc2 { font-size: 14px; }
+  .table-wrap > table td.td-cat { font-size: 13px; }
+}
+/* Groupset tables: balanced columns, no empty strip after the quantity box */
+@media (min-width: 1201px) {
+  .gs-table-wrap table:has(.pp-td) col:nth-child(1) { width: 19% !important; }
+  .gs-table-wrap table:has(.pp-td) col:nth-child(2) { width: 26% !important; }
+  .gs-table-wrap table:has(.pp-td) col:nth-child(3) { width: 24% !important; }
+  .gs-table-wrap table:has(.pp-td) col:nth-child(4) { width: 13% !important; }
+  .gs-table-wrap table:has(.pp-td) col:nth-child(5) { width: 9% !important; }
+  .gs-table-wrap td:last-child { text-align: right; }
+}

@@ -633,7 +633,7 @@ html.light .sidebar a:hover {
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="stylesheet" href="gallery-zoom.css?v=20261229a">
-<link rel="stylesheet" href="screen-fit.css?v=20261230a">
+<link rel="stylesheet" href="screen-fit.css?v=20261230b">
 </head>
 <body data-catalog="bikefitting">
 <style>
@@ -1223,7 +1223,7 @@ window.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>/* daily prices: always fetch the latest file (no browser cache) */document.write('<script src="prices-data.js?v='+Math.floor(Date.now()/300000)+'"><\/script>');</script>
-<script src="pricing.js?v=20261228a"></script>
+<script src="pricing.js?v=20261230c"></script>
 <script>/* availability date = last daily price run (runs right after the stock update); this page is not touched by the stock tool */(function(){try{var g=(window.SHIMANO_PRICES||{}).generated||'';var m=/^(\d{4})-(\d{2})-(\d{2})\s*(\d{2}:\d{2})?/.exec(g);if(!m)return;var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var e=document.getElementById('stockUpdatedTime');if(e)e.textContent=m[3]+' '+M[+m[2]-1]+' '+m[1]+(m[4]?'  '+m[4]:'');}catch(x){}})();</script>
 <script src="order-export.js?v=20261228b"></script>
 <script src="shared-cart.js?v=20261228c"></script>
