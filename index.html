@@ -1650,7 +1650,7 @@
 
 /* ── Order book cards: photo, name and size of each book ──
    coverFit (below) sets the block width (--cw), columns and card height (--ch) from the free space. */
-#coverPage .cover-body { justify-content: flex-start; padding: 0; min-height: 0; }
+#coverPage .cover-body { justify-content: flex-start; align-items: flex-start; padding: 0; min-height: 0; }
 #coverPage .cover-left { margin-left: 0; }
 #coverPage .cover-block { font-size: 16px; width: var(--cw, 900px); }
 #coverPage .cc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 2px 12px; }
@@ -1792,7 +1792,7 @@
     var head = blk.querySelector('.cc-head').offsetHeight + 12;
     var H = (bottom - top - decor - head - gap * (rows - 1)) / rows;
     var cw = (W - gap * (cols - 1)) / cols;
-    var ch = Math.round(Math.max(phone ? 104 : 92, Math.min(H, cw * (cols === 4 ? .95 : .62))));
+    var ch = Math.round(Math.max(phone ? 104 : 92, Math.min(H, cw * (phone ? .62 : 1.3))));
     page.style.setProperty('--cw', Math.round(W) + 'px');
     page.style.setProperty('--cc', cols);
     page.style.setProperty('--ch', ch + 'px');
@@ -1800,6 +1800,7 @@
     var left = page.querySelector('.cover-left'), body = page.querySelector('.cover-body');
     left.style.marginLeft = Math.round(L + (avail - W) / 2) + 'px';
     body.style.paddingTop = decor + 'px';
+    if (window.evPanelAlign) window.evPanelAlign();
   }
   var t;
   function later() { clearTimeout(t); t = setTimeout(fit, 60); }

@@ -58,6 +58,7 @@
     '#evPanel .ev-region{white-space:nowrap;margin-left:auto;font-size:9.5px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.35);}',
     '#evPanel .ev-list{transition:opacity .3s ease;}',
     '#evPanel .ev-list.fade{opacity:0;}',
+    '@media (min-width:769px){#evPanel{display:flex;flex-direction:column;}#evPanel .ev-list{flex:1 0 auto;display:flex;flex-direction:column;}#evPanel a.ev-row{flex:1 0 auto;}}',
     '#evPanel a.ev-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;',
     'padding:9px 14px;text-decoration:none;color:inherit;border-bottom:1px solid rgba(255,255,255,0.05);transition:background .15s;}',
     '#evPanel a.ev-row:last-child{border-bottom:none;}',
@@ -196,11 +197,16 @@
 
   function alignToLazer() {
     var cards = root.querySelector('.cover-cards');
-    if (cards && window.innerWidth > 768) {                                  /* photo cards: same bottom edge as the last row */
-      var rr = root.getBoundingClientRect(), bb = rr.bottom - cards.getBoundingClientRect().bottom;
-      bb = Math.max(60, Math.min(bb, rr.height - topLimit() - panel.offsetHeight));
-      panel.style.bottom = Math.round(bb) + 'px'; return;
+    if (cards && window.innerWidth > 768) {                                  /* photo cards: same top and bottom edge */
+      var rr = root.getBoundingClientRect(), head = root.querySelector('.cc-head') || cards;
+      var t0 = head.getBoundingClientRect().top - rr.top, b0 = cards.getBoundingClientRect().bottom - rr.top;
+      panel.style.minHeight = '';
+      var h0 = panel.offsetHeight, h = Math.max(h0, Math.min(b0 - t0, h0 * 1.25));
+      panel.style.minHeight = Math.round(h) + 'px';
+      panel.style.bottom = Math.round(rr.height - Math.max(topLimit(), h > b0 - t0 ? b0 - h : t0) - h) + 'px';
+      return;
     }
+    panel.style.minHeight = '';
     var ref = root.querySelector('a[href="softgoods.html"].cover-title') || root.querySelector('a[href="lazer.html"].cover-title');
     if (!ref || window.innerWidth <= 768 || !ref.offsetParent) { panel.style.bottom = ''; return; }
     var mark = document.createElement('span');
@@ -351,13 +357,14 @@
     return true;
   }
   function layout() {
+    panel.style.minHeight = '';
     var prevPer = PER_PAGE;
     if (PHONE()) {
       panel.classList.remove('compact');
       PER_PAGE = 1;
     } else {
       if (!panel.offsetHeight) return;                  /* cover page hidden right now: ResizeObserver / timers retry */
-      var avail = root.getBoundingClientRect().height - topLimit() - 60;   /* below the top-bar line + bottom margin */
+      var avail = root.getBoundingClientRect().height - topLimit() - 76;   /* below the top-bar line + bottom margin */
       var done = false;
       for (var c = 0; c < 2 && !done; c++) {
         panel.classList.toggle('compact', c === 1);
@@ -374,6 +381,7 @@
     startTimer();
     alignToLazer();
   }
+  window.evPanelAlign = alignToLazer;                  /* the cards call this after they change size */
   buildDots(); render();                               /* first paint, then refine below */
   layout();
   setTimeout(layout, 1300);                            /* after the cover slide-in animation */
