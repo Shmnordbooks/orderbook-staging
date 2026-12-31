@@ -1,6 +1,6 @@
 /* ============================================================
    COMPARE: shoes, pedals or helmets side by side.
-   - "Compare" on every model row; up to 3 models (2 on phones).
+   - "Compare" on every model row and Top Picks card; up to 3 models (2 on phones).
    - Everything shown comes from the page's own data: photos,
      sizes, colours, stock, price, weight and features.
    Used on shoes.html, pedals.html and lazer.html.
@@ -147,6 +147,8 @@
     s.textContent = [
       '.cm-btn{flex-shrink:0;min-height:32px;padding:0 11px;border:1px solid var(--border-hover,#2a2a3e);border-radius:6px;background:none;color:var(--text-muted,#a9a9be);font:600 13px/1 Barlow,Arial,sans-serif;cursor:pointer;white-space:nowrap}',
       '.cm-btn:hover{border-color:#0082CA;color:var(--text,#fff)}.cm-btn[aria-pressed=true]{background:#0077b8;border-color:#0077b8;color:#fff}.cm-btn[disabled]{opacity:.4;cursor:default}',
+      /* Top Picks: next to the stock text on wide cards, in the top corner on narrow ones */
+      '#bestSellers .tp-card{position:relative;container-type:inline-size}.tp-card .cm-btn{min-height:26px;padding:0 9px;font-size:12px;border-radius:5px;margin-left:auto}@container (max-width:289px){.tp-card .cm-btn{position:absolute;top:6px;right:6px}}@media(max-width:768px){.tp-card .cm-btn{min-height:32px}}',
       '.model-card-header>.cm-btn{margin-left:auto}.model-card-header>.cm-btn~.model-toggle{margin-left:0}',
       '#cmBar{position:fixed;left:50%;bottom:46px;z-index:9998;display:none;align-items:center;gap:8px;max-width:calc(100vw - 180px);padding:8px;transform:translateX(-50%);background:#152131;border:1px solid rgba(255,255,255,.22);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.45);font:600 15px Barlow,Arial,sans-serif;color:#fff}#cmBar.on{display:flex}',
       '#cmBar .t{display:inline-flex;align-items:center;gap:2px;padding-left:10px;border-radius:6px;background:rgba(255,255,255,.1);white-space:nowrap}#cmBar button{min-height:38px;border:0;border-radius:6px;cursor:pointer;font:600 15px/1 Barlow,Arial,sans-serif}#cmBar .x{width:34px;background:none;color:#c9d6e4;font-size:18px}#cmBar .go{padding:0 16px;background:#0077b8;color:#fff;white-space:nowrap}#cmBar .go[disabled]{background:rgba(255,255,255,.12);color:#c9d6e4;cursor:default}',
@@ -169,13 +171,13 @@
     if (page === 'lazer') { var t = header.querySelector('.model-tag'); return t ? t.textContent.trim() : ''; }
     return header.parentElement.id.replace(/^mc-/, '');
   }
+  var TODO = '.model-card-header:not(:has(.cm-btn)),#bestSellers .tp-card:not(:has(.cm-btn))';
   function decorate() {
-    document.querySelectorAll('.model-card-header').forEach(function (h) {
-      if (h.querySelector('.cm-btn')) return;
-      var k = keyOf(h), m = k && (page === 'lazer' ? RAW[k] : (page === 'shoes' ? SHOE_DATA : PEDAL_DATA).filter(function (x) { return x.group === k; })[0]);
+    document.querySelectorAll(TODO).forEach(function (h) {
+      var top = h.classList.contains('tp-card'), k = top ? h.dataset.k : keyOf(h), m = k && (page === 'lazer' ? RAW[k] : (page === 'shoes' ? SHOE_DATA : PEDAL_DATA).filter(function (x) { return x.group === k; })[0]);
       if (!m || /cleat|accessor|parts|lens|spare/i.test(m.cat + ' ' + k)) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'cm-btn'; b.dataset.k = k; b.textContent = 'Compare';
-      var tg = h.querySelector('.model-toggle'); h.insertBefore(b, tg);
+      if (top) h.querySelector('.tp-foot').insertBefore(b, h.querySelector('.tp-add')); else h.insertBefore(b, h.querySelector('.model-toggle'));
     });
     paint();
   }
@@ -227,7 +229,7 @@
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cm-btn'); if (!b) return; e.stopPropagation(); e.preventDefault(); toggle(b.dataset.k); }, true);
     PHONE.addEventListener('change', function () { picked = picked.slice(0, max()); paint(); });
     decorate();
-    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { if (document.querySelector('.model-card-header:not(:has(.cm-btn))')) decorate(); }, 60); }).observe(document.querySelector('.main') || document.body, { childList: true, subtree: true });
+    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { if (document.querySelector(TODO)) decorate(); }, 60); }).observe(document.querySelector('.main') || document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

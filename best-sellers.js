@@ -284,7 +284,7 @@
     host.innerHTML = '<div class="tp-head"><span class="tp-title"><i>\u2605</i> Top Picks</span><span class="tp-sub">Best sellers \u00b7 ' + YEAR + '</span></div>' +
       '<div class="tp-grid">' + cards.map(function (m) {
         var one = m.can.length === 1 && m.items.length === 1;
-        return '<div class="tp-card"><div class="tp-tag">' + esc(m.tag) + '</div>' +
+        return '<div class="tp-card" data-k="' + esc(m.key) + '"><div class="tp-tag">' + esc(m.tag) + '</div>' +
           '<button type="button" class="tp-model" title="Show in the list">' + esc(m.title) + '</button>' +
           '<div class="tp-spec">' + esc(m.sub) + '</div>' +
           '<div class="tp-code">' + esc(one ? m.can[0].code : CHOOSE(m)) + '</div>' +
