@@ -195,9 +195,69 @@
 /* Desktop and tablet: when a product page opens, the left menu slides up by itself
    so its product groups are in view. It stays put once the dealer touches the menu. */
 (function () {
+  /* Hardgoods has 32 product groups, so its brand list scrolls out of view.
+     A small brand bar then stays at the top of the menu; it hides again while
+     the full brand list is on screen. */
+  var SHORT = { 'hardgoods': 'Hard', 'softgoods': 'Soft', 'bikefitting.com': 'Bikefit' };
+  function brandPins(sb) {
+    if (!document.getElementById('productGroupsLabel') || sb.querySelector('.brand-pins')) return;
+    var css = document.createElement('style');
+    css.textContent = '.brand-pins{display:none}@media (min-width:769px){' +
+      '.brand-pins{display:block;position:sticky;top:-10px;height:0;margin:0;z-index:5}' +
+      '.brand-pins-in{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 4px;box-sizing:border-box;' +
+        'background:#0f1520;border-bottom:1px solid rgba(255,255,255,.14);opacity:0;visibility:hidden;transition:opacity .15s}' +
+      '.brand-pins.on .brand-pins-in{opacity:1;visibility:visible}' +
+      '.sidebar .brand-pins-in a.bp,.sidebar .brand-pins-in button.bp{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:36px;min-width:0;margin:0;padding:0;border:0!important;border-radius:5px;' +
+        'background:transparent!important;color:#c6d0dc!important;text-decoration:none;cursor:pointer;font:600 10px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:0;white-space:nowrap}' +
+      '.sidebar .brand-pins-in .bp svg{width:15px;height:15px;display:block;flex-shrink:0}' +
+      '.sidebar .brand-pins-in .bp:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}' +
+      '.sidebar .brand-pins-in .bp.cur{background:#0077b8!important;color:#fff!important}' +
+      '.sidebar .brand-pins-in .bp:focus-visible{outline:2px solid #4db4f0;outline-offset:-2px}' +
+      'html.light .brand-pins-in{background:#fff;border-bottom-color:#cfd8e3}' +
+      'html.light .sidebar .brand-pins-in a.bp{color:#33414f!important}' +
+      'html.light .sidebar .brand-pins-in a.bp:hover{background:#e6eef6!important;color:#0b1a28!important}}';
+    document.head.appendChild(css);
+    var pins = document.createElement('div'), box = document.createElement('nav');
+    pins.className = 'brand-pins'; box.className = 'brand-pins-in'; box.setAttribute('aria-label', 'Brands');
+    pins.appendChild(box); sb.insertBefore(pins, sb.firstChild);
+    var list = [], sig = '';
+    function build() {
+      var lb = document.getElementById('productGroupsLabel'), on = false; list = [];
+      if (!lb) return;
+      [].some.call(lb.parentNode.children, function (e) {
+        if (e === lb) return true;
+        if (/^\s*products\s*$/i.test(e.textContent) && e.classList.contains('sidebar-section-label')) on = true;
+        else if (on && e.classList.contains('cat-chip')) list.push(e);
+      });
+      var s = list.map(function (e) { return e.textContent.trim(); }).join('|');
+      if (s === sig) return;
+      sig = s; box.textContent = '';
+      list.forEach(function (chip) {
+        var name = chip.textContent.replace(/[^\w.& ]/g, '').trim(), href = chip.getAttribute('href');
+        var el = document.createElement(href ? 'a' : 'button'), svg = chip.querySelector('svg');
+        el.className = 'bp' + (href ? '' : ' cur'); el.title = name; el.setAttribute('aria-label', name);
+        if (href) el.href = href; else { el.type = 'button'; el.setAttribute('aria-current', 'page'); el.addEventListener('click', function () { chip.click(); }); }
+        if (svg) { svg = svg.cloneNode(true); svg.removeAttribute('style'); svg.setAttribute('aria-hidden', 'true'); el.appendChild(svg); }
+        var k = name.toLowerCase(), tx = document.createElement('span');
+        tx.textContent = SHORT[k] || (name.length < 4 ? name : name.charAt(0) + name.slice(1).toLowerCase());
+        el.appendChild(tx); box.appendChild(el);
+      });
+    }
+    function show() {
+      build();
+      var end = list[list.length - 1];
+      pins.classList.toggle('on', !!end && end.getBoundingClientRect().bottom < sb.getBoundingClientRect().top + box.offsetHeight);
+    }
+    var due = 0;
+    function later() { if (!due) due = requestAnimationFrame(function () { due = 0; show(); }); }
+    sb.addEventListener('scroll', later, { passive: true }); addEventListener('resize', later);
+    new MutationObserver(later).observe(document.getElementById('catFilters') || sb, { childList: true });
+    show();
+  }
   function init() {
     var sb = document.querySelector('.sidebar');
     if (!sb || matchMedia('(max-width:768px)').matches || location.hash === '#openOrderSummary') return;
+    brandPins(sb);
     var stop = false, n = 0, last = -1, ok = 0;
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { sb.addEventListener(e, function () { stop = true; }, { passive: true }); });
     /* the page builds its menu while loading, which also cancels a running scroll:
@@ -206,7 +266,8 @@
       if (stop || n++ > 30) return;
       var lb = [].filter.call(sb.querySelectorAll('.sidebar-section-label'), function (e) { return /^\s*(categories|product groups)\s*$/i.test(e.textContent) && e.offsetParent; })[0];
       if (!lb || document.readyState === 'loading' || sb.scrollHeight !== last) { last = sb.scrollHeight; setTimeout(go, 200); return; }
-      var y = sb.scrollTop + lb.getBoundingClientRect().top - sb.getBoundingClientRect().top - 8;
+      var pins = sb.querySelector('.brand-pins-in');
+      var y = sb.scrollTop + lb.getBoundingClientRect().top - sb.getBoundingClientRect().top - (pins ? pins.offsetHeight : 8);
       y = Math.max(0, Math.min(y, sb.scrollHeight - sb.clientHeight));
       if (Math.abs(sb.scrollTop - y) < 3) { if (++ok < 4) setTimeout(go, 400); return; }
       ok = 0;
