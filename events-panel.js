@@ -128,7 +128,25 @@
     '#evPanel.compact .ev-name{-webkit-line-clamp:1;}#evPanel.compact .ev-day{font-size:17px;}#evPanel.compact .ev-day.range{font-size:14px;}',
     /* small laptops: the event name gets the room, the category tag steps back */
     '@media (min-width:769px) and (max-width:1500px){#evPanel{width:310px;}#evPanel.compact .ev-tag{display:none;}#evPanel.compact a.ev-row{grid-template-columns:46px 1fr auto;gap:10px;padding-left:12px;padding-right:12px;}#evPanel.compact .ev-meta{letter-spacing:.06em;}}',
-    '@media (max-height:760px) and (min-width:769px){#evPanel a.ev-row{padding:6px 14px;}#evPanel .ev-head{padding:8px 14px 7px;}#evPanel .ev-day{font-size:17px;}#evPanel .ev-name{font-size:14px;}}'
+    '@media (max-height:760px) and (min-width:769px){#evPanel a.ev-row{padding:6px 14px;}#evPanel .ev-head{padding:8px 14px 7px;}#evPanel .ev-day{font-size:17px;}#evPanel .ev-name{font-size:14px;}}',
+    /* same family as the photo cards: round corners, thin light outline, calm text, colour only for the event type */
+    '#evPanel{background:rgba(6,14,24,.74);border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden;box-shadow:none;}',
+    '#evPanel .ev-head{border-bottom-color:rgba(255,255,255,.1);}',
+    '#evPanel .ev-title{font-size:18px;font-weight:700;letter-spacing:.01em;line-height:1.1;color:#fff;}',
+    '#evPanel a.ev-row{position:relative;border-bottom-color:rgba(255,255,255,.07);--ev:#9fb0c3;}',
+    '#evPanel a.ev-row.t-pro{--ev:#4db4ff;}#evPanel a.ev-row.t-community{--ev:#1fd1a3;}#evPanel a.ev-row.t-triathlon{--ev:#b48cff;}',
+    '#evPanel a.ev-row::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--ev);}',
+    '#evPanel a.ev-row:hover,#evPanel a.ev-row:focus-visible{background:rgba(26,155,230,.16);}#evPanel a.ev-row:focus-visible{outline:2px solid #7cc8f5;outline-offset:-2px;}',
+    '#evPanel .ev-date{border-right-color:rgba(255,255,255,.12);}',
+    '#evPanel .ev-tag{border-radius:5px;padding:3px 7px;}',
+    '#evPanel a.ev-row.next{background:linear-gradient(90deg,rgba(26,155,230,.3),rgba(26,155,230,.1));}',
+    '#evPanel a.ev-row.next:hover{background:rgba(26,155,230,.36);}',
+    '#evPanel .ev-foot,#evPanel .ev-months{border-top-color:rgba(255,255,255,.1);}',
+    '#evPanel .ev-months{gap:3px;}#evPanel .ev-m{height:23px;border-radius:5px;}',
+    '#evPanel .ev-suggest{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;letter-spacing:.03em;}',
+    '#evPanel .ev-pg{width:18px;height:22px;}#evPanel .ev-pg::before{background:rgba(255,255,255,.32);}#evPanel .ev-pg:hover::before{background:#7cc8f5;}#evPanel .ev-pg.on::before{background:#1a9be6;}',
+    '#evModal .evm-box{border-color:rgba(255,255,255,.14);border-radius:12px;}#evModal input,#evModal select,#evModal textarea,#evModal .evm-send{border-radius:7px;}',
+    '@media (max-width:768px){#evPanel a.ev-row.next{border-bottom:none;}}'
   ].join('');
   var st = document.createElement('style');
   st.id = 'evPanelStyle';
@@ -153,7 +171,7 @@
     var type = ({ pro: 1, triathlon: 1, community: 1, local: 1 })[e.type] ? e.type : 'pro';
     var meta = [e.city, e.country].filter(Boolean).map(up).join(' · ');
     var href = e.url ? ' href="' + esc(e.url) + '" target="_blank" rel="noopener"' : '';
-    return '<a class="ev-row"' + href + ' title="' + esc(e.name) + '">' +
+    return '<a class="ev-row t-' + type + (o === events[0] ? ' next' : '') + '"' + href + ' title="' + esc(e.name + (e.label ? ' \u00b7 ' + e.label : '')) + '">' +
       '<div class="ev-date">' + dateBlock(o.s, o.en) + '</div>' +
       '<div style="min-width:0"><div class="ev-name">' + esc(up(e.name)) + '</div>' +
       '<div class="ev-meta">' + esc(meta) + '</div></div>' +

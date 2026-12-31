@@ -22,10 +22,12 @@ html body .td-desc2, html body .td-cat { font-size: 12px; }
   html body .sidebar .cat-chip, html body .sidebar .sb-chip { font-size: 14px !important; letter-spacing: .015em !important; gap: 7px !important; }
   html body .td-code { font-size: 14px; }
 }
-html body #evPanel .ev-meta, html body #evPanel .ev-mon, html body #evPanel .ev-count { font-size: 11px; letter-spacing: .05em; }
-html body #evPanel .ev-tag { font-size: 10px; letter-spacing: .04em; }
-html body #evPanel .ev-m { font-size: 10.5px; letter-spacing: 0; }
-html body #evPanel .ev-updated { font-size: 11px; color: #a9b4c6; }
+html body #evPanel .ev-meta, html body #evPanel .ev-mon, html body #evPanel .ev-count { font-size: 12.5px; letter-spacing: .03em; color: #b9c5d4; }
+html body #evPanel .ev-row.next .ev-count, html body #evPanel .ev-row.next .ev-mon, html body #evPanel .ev-row.next .ev-meta { color: #e6f3fd; }
+html body #evPanel .ev-count.live { color: #3fe0b4; }
+html body #evPanel .ev-tag { font-size: 11px; letter-spacing: .03em; }
+html body #evPanel .ev-m { font-size: 11.5px; letter-spacing: 0; }
+html body #evPanel .ev-updated { font-size: 12.5px; letter-spacing: .02em; color: #b9c5d4; }
 
 /* sizes and colours under an item code wrap to a second line instead of being cut with "..." */
 html body .item-row .item-desc { white-space: normal !important; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.3; }
