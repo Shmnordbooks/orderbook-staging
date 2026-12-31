@@ -159,6 +159,16 @@
   .product-detail-feat::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--shimano-blue); opacity: 0.5; }
   html.light .product-detail-feat { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.08); }
 
+  /* ── Head sizes and accessories ── */
+  .lz-fit { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 12px; color: var(--text); }
+  .lz-fit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .lz-fit-lbl { flex: 0 0 74px; color: var(--text-muted); }
+  .lz-fit-size b { display: inline-block; margin-right: 5px; font-weight: 700; }
+  .lz-fit-acc { font: inherit; color: inherit; }
+  button.lz-fit-acc { padding: 4px 9px; border: 1px solid var(--shimano-blue); border-radius: 6px; background: transparent; cursor: pointer; }
+  button.lz-fit-acc:hover, button.lz-fit-acc:focus-visible { background: rgba(0,130,202,0.14); }
+  @media (max-width: 640px) { .lz-fit-lbl { flex-basis: 100%; } button.lz-fit-acc { min-height: 40px; } }
+
   /* ── Lightbox ── */
   .lightbox-overlay { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.88); backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.25s; }
   .lightbox-overlay.active { opacity:1; pointer-events:all; }
@@ -3228,6 +3238,156 @@ const RAW={
     "price": "",
     "srp": "",
     "colors": {}
+  },
+  "Vento 2.0": {
+    "cat": "on-road",
+    "items": [
+      {
+        "sku": "BLC2747894358",
+        "desc1": "Lazer Helmet Vento 2.0 KC",
+        "desc2": "Matte Black L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2747894359",
+        "desc1": "Lazer Helmet Vento 2.0 KC",
+        "desc2": "Matte Black M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2747894360",
+        "desc1": "Lazer Helmet Vento 2.0 KC",
+        "desc2": "Matte Black S",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2747894364",
+        "desc1": "Lazer Helmet Vento 2.0 KC",
+        "desc2": "Aurora White L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2747894365",
+        "desc1": "Lazer Helmet Vento 2.0 KC",
+        "desc2": "Aurora White M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2747894366",
+        "desc1": "Lazer Helmet Vento 2.0 KC",
+        "desc2": "Aurora White S",
+        "etd": "unavail"
+      }
+    ],
+    "price": "",
+    "srp": "",
+    "colors": {}
+  },
+  "Nova": {
+    "cat": "leisure",
+    "items": [
+      {
+        "sku": "BLC2647893915",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Matte Black L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893916",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Matte Black M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893917",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Matte Black S",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893927",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Matte Blue Emerald L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893928",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Matte Blue Emerald M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893929",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Matte Blue Emerald S",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893921",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Titanium L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893922",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Titanium M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893923",
+        "desc1": "Lazer Helmet Nova KC",
+        "desc2": "Titanium S",
+        "etd": "unavail"
+      }
+    ],
+    "price": "",
+    "srp": "",
+    "colors": {}
+  },
+  "Next": {
+    "cat": "leisure",
+    "items": [
+      {
+        "sku": "BLC2647893939",
+        "desc1": "Lazer Helmet Next KC",
+        "desc2": "Matte Black L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893940",
+        "desc1": "Lazer Helmet Next KC",
+        "desc2": "Matte Black M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893941",
+        "desc1": "Lazer Helmet Next KC",
+        "desc2": "Matte Black S",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893957",
+        "desc1": "Lazer Helmet Next KC",
+        "desc2": "Matte Green Emerald L",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893958",
+        "desc1": "Lazer Helmet Next KC",
+        "desc2": "Matte Green Emerald M",
+        "etd": "unavail"
+      },
+      {
+        "sku": "BLC2647893959",
+        "desc1": "Lazer Helmet Next KC",
+        "desc2": "Matte Green Emerald S",
+        "etd": "unavail"
+      }
+    ],
+    "price": "",
+    "srp": "",
+    "colors": {}
   }
 };
 
@@ -3246,9 +3406,9 @@ Object.keys(RAW).forEach(modelName => {
 
 const CL={"on-road":"ON-ROAD","off-road":"OFF-ROAD","leisure":"LEISURE","kids":"KIDS"};
 const CC={"on-road":"#ff3c00","off-road":"#00c2ff","leisure":"#a855f7","kids":"#f59e0b"};
-const MO={"on-road":["VOLANTE","VICTOR","Z1","Sphere","Strada","Tonic","Tempo","Blade"],
+const MO={"on-road":["Vento 2.0","VOLANTE","VICTOR","Z1","Sphere","Strada","Tonic","Tempo","Blade"],
 "off-road":["Cage","Chase","Jackal","Coyote","Cerro","Coyote 2.0","Compact","A-Line","Impala"],
-"leisure":["Verde","CityZen","Lupo","Finch","Codax","MAZE","Armor"],
+"leisure":["Nova","Next","Verde","CityZen","Lupo","Finch","Codax","MAZE","Armor"],
 "kids":["Nutz","Pnut","MAZE JR","Gekko","J1"]};
 
 let oMap={}, curC="all", sT="", openModels=new Set();
@@ -3399,6 +3559,9 @@ Object.assign(LAZER_IMAGES, (function(){
   return out;
 })());
 
+/* 2027 models that are not on the image host yet: pictures kept in the site. */
+Object.assign(LAZER_IMAGES, {"Vento 2.0": {"Matte Black": ["images/lazer/vento-2-0-matte-black.jpg"], "Aurora White": ["images/lazer/vento-2-0-aurora-white.jpg"]}, "Nova": {"Matte Black": ["images/lazer/nova-matte-black.jpg"], "Matte Blue Emerald": ["images/lazer/nova-matte-blue-emerald.jpg"], "Titanium": ["images/lazer/nova-titanium.jpg"]}, "Next": {"Matte Black": ["images/lazer/next-matte-black.jpg"], "Matte Green Emerald": ["images/lazer/next-matte-green-emerald.jpg"]}});
+
 /* Images by item code — same format as PRO_IMG_FILES / PRO_IMG_MAP in pro.html.
    Filled by the stock update from all_items (Images sheet): new files go to the end
    of LZ_SKU_FILES, new codes to the end of the map ("CODE:0,1,2;CODE:3").
@@ -3469,10 +3632,10 @@ const LAZER_DETAILS = {
     features: ["KinetiCore rotational impact protection","TurnSys fit system","Good ventilation","Universal LED mount","Comfortable padding","Affordable performance"]
   },
   "Cage": {
-    tagline: "Feature-loaded MTB helmet for challenging trails.",
-    desc: "Everything needed to seek your limits on the most challenging trails. Extended rear coverage and integrated visor.",
+    tagline: "Full-face protection for downhill and enduro.",
+    desc: "A full-face race helmet with a fibreglass shell, reinforced with carbon at the key points and in the chin bar. Ventilation channels keep air moving on long descents, and the breakaway visor releases in a crash.",
     weight: "810 g (M CE)",
-    features: ["KinetiCore rotational impact protection","TurnSys fit system","Integrated visor","Extended rear coverage","Goggle strap grip","Universal LED mount"]
+    features: ["KinetiCore rotational impact protection","Fibreglass shell with carbon reinforcement","Magnetic buckle","Breakaway visor","Goggle integration","Extra cheek pads for fit","ASTM downhill certified"]
   },
   "Jackal": {
     tagline: "Confidence to tackle technical MTB trails.",
@@ -3487,10 +3650,10 @@ const LAZER_DETAILS = {
     features: ["KinetiCore rotational impact protection","TurnSys fit system","Integrated visor","No-slip goggle grip","Virginia Tech 5-star rated","Deep rear coverage"]
   },
   "Chase": {
-    tagline: "Enduro-ready full-face convertible MTB helmet.",
-    desc: "Full-face protection with a removable chin bar for versatile trail riding from enduro to XC.",
+    tagline: "Full-face helmet for gravity riding.",
+    desc: "A solid full-face helmet with a fixed chin bar, thick padding and a flexible front grid. The peak breaks away on impact and the back of the shell keeps the goggle strap in place.",
     weight: "990 g (M CE)",
-    features: ["KinetiCore rotational impact protection","Removable chin bar","TurnSys fit system","Extended coverage","Goggle compatible","Enduro ready"]
+    features: ["KinetiCore rotational impact protection","Full-face shell","Breakaway peak","Flexible front grid","Double D-ring closure","Goggle grip","ASTM downhill certified"]
   },
   "Cerro": {
     tagline: "Lightweight trail helmet with extended coverage.",
@@ -3551,8 +3714,137 @@ const LAZER_DETAILS = {
     desc: "Same great protection and features as the adult Maze in a size designed for younger heads.",
     weight: "390 g (S CE)",
     features: ["KinetiCore rotational impact protection","TurnSys fit system","Integrated visor","Junior sizing","Comfortable padding","Easy adjustment"]
+  },
+  "Blade": {
+    tagline: "From road to gravel in one helmet.",
+    desc: "A light, well-ventilated helmet for riders who mix tarmac and dirt. The dual shell keeps the weight down, and docking slots hold eyewear when it is not in use.",
+    weight: "250 g (provisional)",
+    features: ["KinetiCore rotational impact protection","Advanced TurnSys with vertical adjustment","Dual shell design","Eyewear docking","Strap divider","Soft, dense padding","LED light compatible"]
+  },
+  "Impala": {
+    tagline: "Open-face helmet for trail and enduro.",
+    desc: "Deep coverage for technical trails, with DualCore: two foam densities working together to manage different impact speeds. The three-position visor and the camera mount both break away in a crash.",
+    weight: "370 g (M CE)",
+    features: ["KinetiCore rotational impact protection","DualCore dual-density foam","3-position breakaway visor","Breakaway camera mount","Magnetic buckle","RECCO reflector","Eyewear docking and goggle grip","LED light compatible"]
+  },
+  "Coyote 2.0": {
+    tagline: "The all-round trail helmet, renewed.",
+    desc: "One helmet for trail rides, daily use and e-bikes, with NTA 8776 certification for higher e-bike speeds. The visor has three positions and breaks away on impact.",
+    weight: "350 g (M CE, provisional)",
+    features: ["KinetiCore rotational impact protection","TurnSys fit system","3-position breakaway visor","Magnetic buckle","NTA 8776 e-bike certified","Eyewear friendly","Winter kit and LED light compatible"]
+  },
+  "A-Line": {
+    tagline: "Carbon full-face for downhill, freeride and enduro.",
+    desc: "Lazer\u2019s top full-face helmet: a carbon shell with DualCore foam, a shape that leaves room for the collarbone, and cheek pads that can be pulled out in an emergency.",
+    weight: "840 g",
+    features: ["KinetiCore rotational impact protection","Carbon shell","DualCore dual-density foam","Emergency-release cheek pads","Double D-ring closure","Under-visor camera mount","Goggle grip","ASTM downhill certified"]
+  },
+  "Armor": {
+    tagline: "Urban helmet with low rear coverage.",
+    desc: "A clean city helmet that reaches further down at the back of the head. More than 70% of the materials are recycled, and it is NTA 8776 certified for e-bikes.",
+    weight: "340 g (provisional)",
+    features: ["KinetiCore rotational impact protection","NTA 8776 e-bike certified","Low rear coverage","Over 70% recycled materials","TurnSys fit system","Magnetic buckle","Winter kit and LED light compatible"]
+  },
+  "Compact": {
+    tagline: "One size, ready to ride.",
+    desc: "An easy helmet for everyday riders. One size covers most adult heads, and the visor is built into the shell.",
+    weight: "290 g",
+    features: ["KinetiCore rotational impact protection","One size, 55\u201361 cm","Advanced TurnSys fit system","Integrated visor","Winter kit compatible"]
+  },
+  "Gekko": {
+    tagline: "For small explorers.",
+    desc: "A children\u2019s helmet with a short visor and an insect net over the vents. The buckle closes without pinching the skin.",
+    weight: "350 g (provisional)",
+    features: ["KinetiCore rotational impact protection","Two kids\u2019 sizes","Advanced TurnSys fit system","Short visor","Insect net","No-pinch buckle"]
+  },
+  "J1": {
+    tagline: "A first real helmet for young riders.",
+    desc: "One size for kids, with an integrated visor and a fit dial that grows with the rider.",
+    weight: "300 g (provisional)",
+    features: ["KinetiCore rotational impact protection","One kids\u2019 size, 50\u201356 cm","Advanced TurnSys fit system","Integrated visor","Winter kit compatible"]
+  },
+  "Vento 2.0": {
+    tagline: "Aero road helmet, engineered for speed.",
+    desc: "The new Vento saves up to 16 W compared with the previous model at 50 km/h, according to Lazer\u2019s wind tunnel test. The front vents stay closed for speed and open when eyewear is docked in them.",
+    weight: "270 g (M CE)",
+    features: ["KinetiCore rotational impact protection","DualCore dual-density foam","Aerodock vents with eyewear docking","Advanced TurnSys fit system","Strap divider","Polygiene StayFresh padding"]
+  },
+  "Nova": {
+    tagline: "E-bike helmet with lens and light.",
+    desc: "A commuter helmet for all seasons, with an integrated lens, a 360\u00b0 SMART LED with automatic brake light and a winter kit. A slider on top opens or closes the ventilation.",
+    weight: "580 g (M), plus 100 g LED and 50 g winter kit",
+    features: ["KinetiCore rotational impact protection","NTA 8776 e-bike certified","360\u00b0 SMART LED, 4 modes, brake light","Integrated 4-position lens","Winter kit included","Top ventilation slider","Magnetic buckle","Advanced TurnSys fit system"]
+  },
+  "Next": {
+    tagline: "E-bike helmet, made to be seen.",
+    desc: "The Nova platform without the lens. A slider on top controls the ventilation, and the helmet takes the 360\u00b0 SMART LED and the winter kit.",
+    weight: "550 g (M), plus 100 g LED and 50 g winter kit",
+    features: ["KinetiCore rotational impact protection","NTA 8776 e-bike certified","360\u00b0 SMART LED compatible","Winter kit compatible","Top ventilation slider","Magnetic buckle","Advanced TurnSys fit system"]
   }
 };
+
+// ─── HEAD SIZES AND COMPATIBLE ACCESSORIES (MY27 Lazer catalogue, lazersport.com) ───
+// sizes: [size, head circumference in cm]; fits: [accessory, item code when it is in this order book]
+const LAZER_FIT = {
+  "Vento 2.0": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Universal LED", ""], ["Vento 2.0 Helmet Pod", ""]]},
+  "VOLANTE": {sizes:[["S", "52–56"], ["M", "55–59"]], fits:[["Universal LED", ""]]},
+  "VICTOR": {sizes:[["S", "52–56"], ["M", "55–59"]], fits:[["Universal LED", ""]]},
+  "Z1": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Universal LED", ""], ["Aeroshell", ""]]},
+  "Sphere": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Universal LED", ""], ["Aeroshell", ""]]},
+  "Strada": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"], ["XL", "61–64"]], fits:[["Universal LED", ""]]},
+  "Tonic": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"], ["XL", "61–64"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Blade": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Universal LED", ""]]},
+  "Tempo": {sizes:[["One size", "54–61"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Cage": {sizes:[["XS", "52–54"], ["S", "54–56"], ["M", "56–58"], ["L", "58–60"], ["XL", "60–62"]], fits:[["Full-face helmet bag", ""]]},
+  "Chase": {sizes:[["XS", "52–54"], ["S", "54–56"], ["M", "56–58"], ["L", "58–60"], ["XL", "60–62"]], fits:[["Full-face helmet bag", ""]]},
+  "A-Line": {sizes:[["S", "54–56"], ["M", "56–58"], ["L", "58–60"], ["XL", "60–62"]], fits:[["Full-face helmet bag", ""]]},
+  "Jackal": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Impala": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Universal LED", ""]]},
+  "Cerro": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Coyote 2.0": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"], ["XL", "61–64"]], fits:[["Winter Kit", ""], ["Universal LED", ""]]},
+  "Compact": {sizes:[["One size", "55–61"]], fits:[["Winter Kit", ""], ["Universal LED", ""]]},
+  "Nova": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[]},
+  "Next": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"]], fits:[["Winter Kit for Nova and Next", ""], ["360° SMART LED", ""]]},
+  "Verde": {sizes:[["S-M", "50–56"], ["M-L", "55–61"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "CityZen": {sizes:[["S", "52–56"], ["M", "55–59"], ["L", "58–61"], ["XL", "61–64"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "MAZE": {sizes:[["S-M", "50–56"], ["M-L", "55–61"]], fits:[["Universal LED", ""]]},
+  "Armor": {sizes:[["S-M", "50–56"], ["M-L", "55–61"]], fits:[["Winter Kit", ""], ["Universal LED", ""]]},
+  "Lupo": {sizes:[["One size", "55–61"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Finch": {sizes:[["One size", "50–56"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Codax": {sizes:[["One size", "54–61"]], fits:[["Winter Kit", "PLZ2237891593"], ["Universal LED", ""]]},
+  "Nutz": {sizes:[["Kids", "50–56"]], fits:[["Universal LED", ""]]},
+  "Pnut": {sizes:[["Kids", "46–52"]], fits:[["Universal LED", ""]]},
+  "MAZE JR": {sizes:[["Kids", "50–56"]], fits:[["Universal LED", ""]]},
+  "J1": {sizes:[["Kids", "50–56"]], fits:[["Winter Kit", ""], ["Universal LED", ""]]},
+  "Gekko": {sizes:[["XS", "48–54"], ["S", "50–56"]], fits:[["Universal LED", ""]]}
+};
+function lzFitStrip(mn){
+  var f = LAZER_FIT[mn];
+  if (!f) return '';
+  var h = '<div class="lz-fit"><div class="lz-fit-row"><span class="lz-fit-lbl">Head size</span>';
+  f.sizes.forEach(function(z){ h += '<span class="lz-fit-size"><b>' + z[0] + '</b>' + z[1] + ' cm</span>'; });
+  h += '</div>';
+  if (f.fits.length) {
+    h += '<div class="lz-fit-row"><span class="lz-fit-lbl">Works with</span>';
+    f.fits.forEach(function(a){
+      h += a[1]
+        ? '<button type="button" class="lz-fit-acc" title="Show ' + a[1] + ' in the order book" onclick="event.stopPropagation();lzFindCode(\'' + a[1] + '\')">' + a[0] + ' <b>' + a[1] + '</b></button>'
+        : '<span class="lz-fit-acc">' + a[0] + '</span>';
+    });
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function lzFindCode(code){
+  var i = document.getElementById('sI');
+  if (!i) return;
+  i.value = code;
+  curC = 'all';
+  Object.keys(RAW).forEach(function(m){ if (RAW[m].items.some(function(it){ return it.sku === code; })) openModels.add(m); });
+  document.querySelectorAll('.cat-chip[data-cat]').forEach(function(e){ e.classList.toggle('active', e.dataset.cat === 'all'); });
+  doSearch();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 function imgCandidates(mn, colorName, sz) {
   if (LAZER_IMAGES[mn] && LAZER_IMAGES[mn][colorName]) {
@@ -3704,6 +3996,7 @@ function render(){
           cHTML+='</div>';
         }
 
+        cHTML+=lzFitStrip(mn);
         var colors=md.colors||{};
         cHTML+='<div class="clr-flow">';
         Object.keys(colors).forEach(function(clr){
@@ -3952,7 +4245,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   else update();
 })();
 </script>
-<script src="shimano-advisor.js?v=20260924b"></script>
+<script src="shimano-advisor.js?v=20261231a"></script>
 <script src="news-data.js"></script>
 <script src="ticker-data.js"></script>
 <script src="news-ticker.js"></script>

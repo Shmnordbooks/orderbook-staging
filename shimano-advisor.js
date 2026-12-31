@@ -661,6 +661,7 @@
       opts: [
         { label: 'Which shoe?',  sub: 'Find the right model by discipline, fit and level', go: 'shoe_cat',  needsShoes: true },
         { label: 'Which pedal?', sub: 'Find the right model by system and level',          go: 'pedal_cat', needsPedals: true },
+        { label: 'Which saddle?', sub: 'Three questions about the rider, then the matching PRO saddles', go: 'saddle', needsPro: true },
         { label: 'Which PRO part?', sub: 'Find the part by discipline and type', go: 'pro_disc', needsPro: true },
         { label: 'Which helmet?', sub: 'Find the helmet by discipline and size', go: 'helmet_cat', needsHelmets: true },
         { label: 'Which cleat?', sub: 'Match a cleat to the pedal and shoe the rider has', go: 'start', needsCleats: true }
@@ -773,6 +774,7 @@
     /* Built fresh from the catalog each time they are shown. */
     shoe_cat:  { dyn: 'shoeCat' },
     pedal_cat: { dyn: 'pedalCat' },
+    saddle:   { dyn: 'saddle' },
     pro_disc:  { dyn: 'proDisc' },
     helmet_cat:{ dyn: 'helmetCat' }
   };
@@ -945,6 +947,124 @@
       if (proPick.sub && c.sub !== proPick.sub) return false;
       return true;
     });
+  }
+
+  /* ── Saddle finder ──────────────────────────────────────────────────
+     PRO's own saddle chart (MY27 workbook): riding, flexibility, position.
+     Suffix: m = men's shape, f = women's shape, u = unisex.
+     State travels in the action string (disc.flex.pos), so Back just replays. */
+  var SAD_DISC = { road: 'Road', gravel: 'Gravel', mtb: 'Mountain bike', tt: 'Time trial / triathlon' };
+  var SAD_FLEX = { i: 'Less flexible', m: 'Moderately flexible', f: 'Very flexible' };
+  var SAD_POS  = { u: 'Upright', n: 'Neutral', a: 'Aggressive' };
+  var SAD_CHART = {
+    'road.i.u': 'griffon-u',
+    'road.m.u': 'griffon-u',
+    'road.f.u': 'turnix-m',
+    'road.i.n': 'turnix-m sirin-f',
+    'road.m.n': 'turnix-m stealth-m sirin-f curved-f',
+    'road.f.n': 'turnix-m stealth-m sirin-f',
+    'road.i.a': 'curved-u',
+    'road.m.a': 'stealth-m curved-m sirin-f',
+    'road.f.a': 'falcon-m stealth-m sirin-f',
+    'gravel.i.u': '',
+    'gravel.m.u': 'griffon-u',
+    'gravel.f.u': 'turnix-m',
+    'gravel.i.n': 'turnix-m curved-u sirin-f',
+    'gravel.m.n': 'turnix-m offroad-m sirin-f curved-f',
+    'gravel.f.n': 'offroad-m sirin-f',
+    'gravel.i.a': '',
+    'gravel.m.a': 'offroad-m sirin-f',
+    'gravel.f.a': 'offroad-m sirin-f',
+    'mtb.i.u': 'msu-u', 'mtb.m.u': 'msu-u', 'mtb.f.u': 'msu-u',
+    'mtb.i.n': 'msn-u', 'mtb.m.n': 'msn-u', 'mtb.f.n': 'msn-u',
+    'mtb.i.a': '',
+    'mtb.m.a': 'offroad-u',
+    'mtb.f.a': 'offroad-u'
+  };
+
+  /* Which chart family a catalog card belongs to; the longer names first. */
+  function saddleFamily(name) {
+    var n = String(name).toUpperCase();
+    if (/STEALTH CURV/.test(n)) return 'curved';
+    if (/STEALTH OFFROAD/.test(n)) return 'offroad';
+    if (/STEALTH/.test(n)) return 'stealth';
+    if (/SIRIN/.test(n)) return 'sirin';
+    if (/TURNIX/.test(n)) return 'turnix';
+    if (/GRIFFON/.test(n)) return 'griffon';
+    if (/FALCON/.test(n)) return 'falcon';
+    if (/\bTSA\b/.test(n)) return 'tsa';
+    if (/\bMSU\b|^E-BIKE SADDLE/.test(n)) return 'msu';
+    if (/\bMSN\b|^ENDURO SADDLE/.test(n)) return 'msn';
+    return '';
+  }
+  function saddleCards(fam, test) {
+    return proCards().filter(function (c) {
+      return c.sub === 'saddles' && saddleFamily(c.name) === fam &&
+             /\bTEST\b/i.test(c.name) === !!test;
+    });
+  }
+
+  function stepSaddle(val) {
+    var p = val ? val.split('.') : [];
+    if (!p[0]) return {
+      q: 'What does the rider do most?',
+      hint: 'The suggestions follow PRO\u2019s own saddle chart.',
+      opts: Object.keys(SAD_DISC).map(function (k) { return { label: SAD_DISC[k], act: 'sad:' + k }; })
+    };
+    if (!p[1]) return {
+      q: 'How flexible is the rider?',
+      hint: 'Quick check: legs straight, bend forward and reach down.',
+      opts: [
+        { label: SAD_FLEX.i, sub: 'Hands stop around the shins',  act: 'sad:' + p[0] + '.i' },
+        { label: SAD_FLEX.m, sub: 'Hands reach the ankles or toes', act: 'sad:' + p[0] + '.m' },
+        { label: SAD_FLEX.f, sub: 'Hands go flat on the floor',   act: 'sad:' + p[0] + '.f' }
+      ]
+    };
+    return {
+      q: 'How does the rider sit on the bike?',
+      opts: [
+        { label: SAD_POS.u, sub: 'Bars high, relaxed back',             act: 'sad:' + p[0] + '.' + p[1] + '.u' },
+        { label: SAD_POS.n, sub: 'In between, mostly on the hoods',     act: 'sad:' + p[0] + '.' + p[1] + '.n' },
+        { label: SAD_POS.a, sub: 'Low and stretched, often in the drops', act: 'sad:' + p[0] + '.' + p[1] + '.a' }
+      ]
+    };
+  }
+
+  function saddleResult(val) {
+    var p = val.split('.'), row, note = '';
+    if (p[0] === 'tt') row = 'tsa-u';
+    else {
+      row = SAD_CHART[val];
+      if (!row) {
+        row = SAD_CHART[p[0] + '.' + p[1] + '.n'];
+        note = 'PRO\u2019s chart has no saddle for a ' + SAD_POS[p[2]].toLowerCase() +
+               ' position with this flexibility. These are the ones for a neutral position, the closest match.';
+      }
+    }
+    var fams = row.split(' ').map(function (x) { return x.split('-'); });
+    var groups = [['u', 'FOR EVERY RIDER'], ['m', 'MEN\u2019S SHAPE'], ['f', 'WOMEN\u2019S SHAPE']];
+    var title = p[0] === 'tt' ? SAD_DISC.tt :
+      SAD_DISC[p[0]] + ' &middot; ' + SAD_FLEX[p[1]] + ' &middot; ' + SAD_POS[p[2]];
+    var html = '<p class="ca-q">' + title + '</p>' +
+      '<p class="ca-hint">' + (note || 'Tap a model for widths, stock and the full description.') + '</p>';
+    var any = false;
+    groups.forEach(function (g) {
+      var list = [];
+      fams.forEach(function (f) { if (f[1] === g[0]) list = list.concat(saddleCards(f[0])); });
+      if (!list.length) return;
+      any = true;
+      html += '<p class="ca-lbl" style="margin-top:14px">' + g[1] + '</p>' +
+              '<div class="ca-shoes">' + list.map(proRow).join('') + '</div>';
+    });
+    if (!any) return proList([], title);
+    html += '<div class="ca-note">The width follows the rider\u2019s sit bones, so measure before choosing between 132, 142, 152 and 162 mm.</div>';
+    var tests = [];
+    fams.forEach(function (f) { tests = tests.concat(saddleCards(f[0], true)); });
+    if (tests.length) {
+      html += '<p class="ca-lbl" style="margin-top:14px">TEST SADDLES FOR THE SHOP</p>' +
+              '<div class="ca-shoes">' + tests.map(proRow).join('') + '</div>';
+    }
+    return html;
   }
 
   /* ── Helmet finder steps ────────────────────────────────────────── */
@@ -1485,7 +1605,12 @@
     if (d.tagline) html += '<p class="ca-p" style="margin-bottom:12px">' + esc(d.tagline) + '</p>';
     var rows = '';
     rows += '<div><span>For</span>' + esc(helmetCatLabel(h.cat)) + '</div>';
-    if (sizes.length) rows += '<div><span>Sizes</span>' + esc(sizes.join(', ')) + '</div>';
+    var fit = (typeof LAZER_FIT !== 'undefined' && LAZER_FIT[h.name]) || null;
+    if (fit) {
+      rows += '<div><span>Head size</span>' + fit.sizes.map(function (z) {
+        return esc(z[0]) + ' ' + esc(z[1]) + ' cm';
+      }).join('<br>') + '</div>';
+    } else if (sizes.length) rows += '<div><span>Sizes</span>' + esc(sizes.join(', ')) + '</div>';
     if (h.colors.length) {
       rows += '<div><span>Colours</span>' +
         esc(h.colors.slice(0, 8).join(', ')) +
@@ -2014,7 +2139,7 @@
   /* The cleat tree belongs with shoes and pedals; on a page that has
      neither it would be answering a question nobody asked here. */
   var HAS_CLEAT_FLOW = HAS_SHOES || HAS_PEDALS;
-  var PATHS = (HAS_SHOES ? 1 : 0) + (HAS_PEDALS ? 1 : 0) + (HAS_PRO ? 1 : 0) +
+  var PATHS = (HAS_SHOES ? 1 : 0) + (HAS_PEDALS ? 1 : 0) + (HAS_PRO ? 2 : 0) +  /* PRO: saddle or any part */
               (HAS_HELMETS ? 1 : 0) + (HAS_CLEAT_FLOW ? 1 : 0);
   /* The footnote should describe what this page actually answers; on a
      helmet page a line about cleat research is just noise. */
@@ -2133,6 +2258,7 @@
       paint(stepHtml(stepProDisc()), key);
       return;
     }
+    if (s.dyn === 'saddle') { paint(stepHtml(stepSaddle('')), key); return; }
     if (s.dyn === 'helmetCat') {
       helmetPick = { cat: null };
       paint(stepHtml(stepHelmetCat()), key);
@@ -2165,6 +2291,10 @@
       paint(helmetList(helmets().filter(function (h) { return h.cat === val; }),
         helmetCatLabel(val) + ' helmets',
         'Tap a model for sizes, colours, weight and the full description.'), a);
+      return;
+    }
+    if (kind === 'sad') {
+      paint(val === 'tt' || val.split('.').length > 2 ? saddleResult(val) : stepHtml(stepSaddle(val)), a);
       return;
     }
     if (kind === 'prodisc') { proPick.disc = val; proPick.sub = null;
@@ -2332,7 +2462,7 @@
   function replay(key) {
     if (!key) { reset(); return; }
     if (key.indexOf(':') !== -1 &&
-        /^(cat|fit|tier|shoe|pcat|ptier|pedal|prodisc|prosub|pro|hcat|helmet):/.test(key)) act(key);
+        /^(cat|fit|tier|shoe|pcat|ptier|pedal|prodisc|prosub|sad|pro|hcat|helmet):/.test(key)) act(key);
     else if (key.indexOf('faq:') === 0) {
       var f = FAQ.filter(function (x) { return x.id === key.slice(4); })[0];
       if (f) showFaq(f); else reset();
