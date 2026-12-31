@@ -258,22 +258,38 @@
     var sb = document.querySelector('.sidebar');
     if (!sb || matchMedia('(max-width:768px)').matches || location.hash === '#openOrderSummary') return;
     brandPins(sb);
-    var stop = false, n = 0, last = -1, ok = 0;
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { sb.addEventListener(e, function () { stop = true; }, { passive: true }); });
-    /* the page builds its menu while loading, which also cancels a running scroll:
-       wait until the height has settled, then check that the menu really arrived */
-    (function go() {
-      if (stop || n++ > 30) return;
+    /* The menu can appear late (opening video) and is rebuilt while the page loads.
+       So line it up the moment it is visible and again after every rebuild,
+       until the dealer touches the menu. */
+    var stop = false, moved = false, due = 0, check = 0;
+    var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { sb.addEventListener(e, function () { stop = true; clearInterval(poll); clearTimeout(check); }, { passive: true }); });
+    function target() {
       var lb = [].filter.call(sb.querySelectorAll('.sidebar-section-label'), function (e) { return /^\s*(categories|product groups)\s*$/i.test(e.textContent) && e.offsetParent; })[0];
-      if (!lb || document.readyState === 'loading' || sb.scrollHeight !== last) { last = sb.scrollHeight; setTimeout(go, 200); return; }
+      if (!lb || !sb.clientHeight) return -1;
       var pins = sb.querySelector('.brand-pins-in');
       var y = sb.scrollTop + lb.getBoundingClientRect().top - sb.getBoundingClientRect().top - (pins ? pins.offsetHeight : 8);
-      y = Math.max(0, Math.min(y, sb.scrollHeight - sb.clientHeight));
-      if (Math.abs(sb.scrollTop - y) < 3) { if (++ok < 4) setTimeout(go, 400); return; }
-      ok = 0;
-      sb.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-      setTimeout(go, 900);
-    })();
+      return Math.max(0, Math.min(y, sb.scrollHeight - sb.clientHeight));
+    }
+    function line(jump) {
+      if (stop) return;
+      var y = target();
+      if (y < 0 || Math.abs(sb.scrollTop - y) < 3) return;
+      /* slide once, when somebody can see it; later corrections are instant */
+      var slide = !jump && !moved && !calm && !document.hidden;
+      moved = true;
+      sb.scrollTo({ top: y, behavior: slide ? 'smooth' : 'instant' });
+      clearTimeout(check);
+      if (slide) check = setTimeout(function () { check = 0; line(true); }, 900);
+    }
+    function soon() { if (!stop && !due) due = setTimeout(function () { due = 0; if (!check) line(); }, 60); }
+    new MutationObserver(soon).observe(sb, { childList: true, subtree: true });
+    if (window.ResizeObserver) new ResizeObserver(soon).observe(sb);
+    addEventListener('load', soon); addEventListener('pageshow', soon);
+    document.addEventListener('visibilitychange', soon);
+    /* safety net for changes the observers cannot see */
+    var left = 240, poll = setInterval(function () { if (stop || !left--) clearInterval(poll); else soon(); }, 500);
+    soon();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
