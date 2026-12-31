@@ -654,6 +654,10 @@ html.light .sidebar a:hover {
   .bf-gallery-main:hover img { transform:scale(1.03); }
   .bf-thumbs { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
   .bf-thumb { width:58px; height:44px; border-radius:6px; overflow:hidden; background:#f4f5f8; border:1px solid var(--border); cursor:pointer; }
+  .bf-cover-own { position:absolute; top:0; right:0; bottom:0; width:58%; background:rgb(250,251,253); -webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%); mask-image:linear-gradient(to right,transparent 0,#000 38%); display:flex; align-items:center; justify-content:flex-end; }
+  .bf-cover-own img { width:88%; max-width:760px; height:auto; margin-right:3%; }
+  .bf-cover-big { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; filter:brightness(0.45) saturate(0.85); opacity:0; transition:opacity .4s; background:#0b0f1c; }
+  @media (max-width: 768px) { .bf-cover-own { width:100%; bottom:45%; filter:brightness(.38); -webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent); mask-image:linear-gradient(to bottom,#000 65%,transparent); justify-content:center; } .bf-cover-own img { margin:0; width:92%; } }
   .bf-thumb img { width:100%; height:100%; object-fit:cover; }
   .bf-thumb.active { border-color: var(--bfc); box-shadow:0 0 0 1px var(--bfc); }
   .bf-info { min-width:0; }
@@ -801,9 +805,11 @@ html.light .sidebar a:hover {
 
     <div id="coverPageView" style="display:none;">
       <div style="position:relative;min-height:calc(100vh - 120px);border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;background:linear-gradient(135deg,#141a33 0%,#0b0f1c 60%,#0a0a0f 100%);">
-        <img src="https://bikefitting.com/storage/app/media/Fit%20Bike/Fit%20Bike%20set%20up_1.jpg" alt="" referrerpolicy="no-referrer"
-             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://wsrv.nl/?url='+encodeURIComponent('bikefitting.com/storage/app/media/Fit Bike/Fit Bike set up_1.jpg')+'&w=1800';}else{this.remove();}"
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(0.45) saturate(0.85);">
+        <!-- our own product photo shows at once; the big studio photo from bikefitting.com fades in over it when that site answers -->
+        <div class="bf-cover-own"><img src="images/cover/bikefitting.jpg" alt=""></div>
+        <img class="bf-cover-big" src="https://bikefitting.com/storage/app/media/Fit%20Bike/Fit%20Bike%20set%20up_1.jpg" alt="" referrerpolicy="no-referrer"
+             onload="this.style.opacity=1"
+             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://wsrv.nl/?url='+encodeURIComponent('bikefitting.com/storage/app/media/Fit Bike/Fit Bike set up_1.jpg')+'&w=1800';}else{this.remove();}">
         <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(10,14,20,0.6) 65%,rgba(10,14,20,0.92) 100%);"></div>
         <div style="position:relative;z-index:2;padding:48px 52px;width:100%;">
           <div id="coverOrderBookLabel" style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.35em;text-transform:uppercase;color:#818cf8;margin-bottom:10px;">Order Book — November 2026</div>
