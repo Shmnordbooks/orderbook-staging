@@ -3,22 +3,22 @@ const SHIMANO_NEWS = [
   {
     title: "Shimano EP810: new flagship e-MTB system",
     date: "NOVEMBER 6, 2026",
-    excerpt: "Shimano unveils the EP810 drive unit with 100 Nm torque and 750 W peak power at 2.3 kg, plus third-generation Auto Shift, Auto Assist and the new D-FLY+ wireless protocol.",
-    link: "https://www.bikeradar.com/news/shimano-ep810-emtb-motor"
+    excerpt: "New EP810 drive unit with up to 100 Nm of torque and 750 W peak power at 2.3 kg, plus Auto Shift, Auto Assist and the SHIMANO CONNECT app.",
+    link: "https://bike.shimano.com/stories/article/ep810-series-e-bike-system.html"
   },
 
   {
     title: "SPD-SLR: Shimano's new low-stack road pedal system",
     date: "SEPTEMBER 17, 2026",
     excerpt: "New Dura-Ace PD-R9300 and Ultegra PD-R8200 pedals, lighter SPD-SLR cleats and the updated S-PHYRE RC910 and RC810 road shoes. SPD-SL stays supported.",
-    link: "https://www.cyclingweekly.com/products/shimano-introduces-spd-slr-with-a-new-low-stack-pedal-cleat-and-shoe-system"
+    link: "https://bike.shimano.com/stories/article/the-story-behind-shimano-spd-slr-pedals.html"
   },
 
   {
     title: "New Dura-Ace R9370 wheel range and C99 / disc for TT",
     date: "JULY 29, 2026",
     excerpt: "The whole Dura-Ace wheel family is updated with lighter builds and new cup-and-cone bearings, plus a new C99 front wheel and rear disc wheel for time trial and triathlon.",
-    link: "https://www.cyclingnews.com/cycling-tech-components/wheels-tyres/shimano-launches-brand-new-dura-ace-wheel-range-does-this-mean-a-new-groupset-is-imminent/"
+    link: "https://bike.shimano.com/en-SG/products/concept/science-of-speed.html"
   },
   
   {
