@@ -52,7 +52,7 @@
     else { m = (page === 'shoes' ? SHOE_DATA : PEDAL_DATA).filter(function (x) { return x.group === key; })[0]; if (!m) return null; d = (page === 'shoes' ? SHOE_DETAILS : PEDAL_DETAILS)[key] || {}; }
     var o = { key: key, name: m.name || (m.items[0] && m.items[0].desc1) || key, cat: String(m.cat || ''), tag: d.tagline || '', features: d.features || [], colours: [], sizes: [], inStock: [], n: { a: 0, e: 0, u: 0 }, net: [], srp: [], variants: [], next: null };
     /* the "weight" text is a real weight on some models only */
-    if (/\d\s*g\b/.test(String(d.weight || ''))) o.weight = d.weight;
+    if (/\d\s*g\b/.test(String(d.weight || ''))) o.weight = String(d.weight).split(' \u00b7 ')[0];   /* the text may go on with sizes and colours */
     m.items.forEach(function (it) {
       code = it.code || it.sku;
       var s = stat(it), p = split(it.desc2);
