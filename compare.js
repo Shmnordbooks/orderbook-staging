@@ -29,20 +29,38 @@
     if (page === 'lazer') { m = LSIZE.exec(d2); return m ? { c: d2.slice(0, m.index).trim(), s: m[1].toUpperCase().replace(/\s/g, '') } : { c: d2, s: null }; }
     return { c: '', s: null };
   }
+  /* arrival dates come as 2027-02-03, 20270203 or 3 Feb 2027 */
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function when(e) {
+    var m = /^(\d{4})-?(\d{2})-?(\d{2})/.exec(String(e || '').trim()), d;
+    if (m) return m[1] + m[2] + m[3];
+    m = /^(\d{1,2})\s+([a-z]{3})[a-z]*\s+(\d{4})/i.exec(String(e || '').trim());
+    d = m ? MON.map(function (x) { return x.toLowerCase(); }).indexOf(m[2].toLowerCase()) : -1;
+    return d < 0 ? null : m[3] + ('0' + (d + 1)).slice(-2) + ('0' + m[1]).slice(-2);
+  }
+  function nice(w) { return w ? +w.slice(6) + ' ' + MON[+w.slice(4, 6) - 1] + ' ' + w.slice(0, 4) : ''; }
+  /* one clear line per model, and how many of its items that covers */
+  function stockText(m) {
+    var t = m.n.a + m.n.e + m.n.u, w = page === 'pedals' ? ' versions' : ' items', etd = 'ETD ' + (nice(m.next) || 'to be confirmed');
+    if (m.n.a) return '<b class="cm-s cm-a">In stock</b>' + (t > 1 ? '<small>' + (m.n.a === t ? 'All ' + t + w : m.n.a + ' of ' + t + w) + '</small>' : '') + (m.n.e ? '<small>' + m.n.e + ' more, ' + (m.n.e > 1 ? 'first ' : '') + etd + '</small>' : '');
+    if (m.n.e) return '<b class="cm-s cm-e">' + etd + '</b>' + (t > 1 ? '<small>' + (m.n.e === t ? 'All ' + t : m.n.e + ' of ' + t) + w + ' on the way</small>' : '');
+    return '<b class="cm-s cm-u">N/A</b><small>Not available right now</small>';
+  }
   function get(key) {
     var m, d, code;
     if (page === 'lazer') { m = RAW[key]; if (!m) return null; d = LAZER_DETAILS[key] || {}; }
     else { m = (page === 'shoes' ? SHOE_DATA : PEDAL_DATA).filter(function (x) { return x.group === key; })[0]; if (!m) return null; d = (page === 'shoes' ? SHOE_DETAILS : PEDAL_DETAILS)[key] || {}; }
-    var o = { key: key, name: m.name || (m.items[0] && m.items[0].desc1) || key, cat: String(m.cat || ''), tag: d.tagline || '', features: d.features || [], colours: [], sizes: [], inStock: [], n: { a: 0, e: 0, u: 0 }, net: [], srp: [], variants: [] };
+    var o = { key: key, name: m.name || (m.items[0] && m.items[0].desc1) || key, cat: String(m.cat || ''), tag: d.tagline || '', features: d.features || [], colours: [], sizes: [], inStock: [], n: { a: 0, e: 0, u: 0 }, net: [], srp: [], variants: [], next: null };
     /* the "weight" text is a real weight on some models only */
     if (/\d\s*g\b/.test(String(d.weight || ''))) o.weight = d.weight;
     m.items.forEach(function (it) {
       code = it.code || it.sku;
       var s = stat(it), p = split(it.desc2);
       o.n[s]++;
+      if (s === 'e') { var w = when(it.etd); if (w && (!o.next || w < o.next)) o.next = w; }
       if (p.c && o.colours.indexOf(p.c) < 0) o.colours.push(p.c);
       if (p.s != null) { if (o.sizes.indexOf(p.s) < 0) o.sizes.push(p.s); if (s === 'a' && o.inStock.indexOf(p.s) < 0) o.inStock.push(p.s); }
-      if (page === 'pedals') o.variants.push([it.desc2 || code, s, it.etd]);
+      if (page === 'pedals') o.variants.push([it.desc2 || code, s, it.etd, code]);
       if (window.ShimanoPricing) { var i = ShimanoPricing.info(code, s === 'a' ? 'available' : s === 'e' ? 'etd' : 'unavailable'); if (i) { o.net.push(i.net); if (i.srp) o.srp.push(i.srp); } }
     });
     var ord = function (a, b) { return page === 'shoes' ? a - b : LORD.indexOf(String(a).split(/[-&+\/]/)[0]) - LORD.indexOf(String(b).split(/[-&+\/]/)[0]) || String(a).length - String(b).length; };
@@ -96,6 +114,7 @@
   function render() {
     var ms = picked.map(get).filter(Boolean), P = window.ShimanoPricing, rows = [];
     function row(label, f) { var v = ms.map(f); if (v.some(Boolean)) rows.push([label, v]); }
+    row('Stock', stockText);
     if (P) { row('Dealer price', function (m) { return money(m.net) ? '<b>' + money(m.net) + '</b>' : 'On request'; }); row('SRP', function (m) { return money(m.srp); }); }
     row('Category', function (m) { return esc(page === 'pedals' ? m.cat : m.cat.length < 4 ? m.cat.toUpperCase() : m.cat.charAt(0).toUpperCase() + m.cat.slice(1).toLowerCase()); });
     row('Weight', function (m) { return esc(m.weight); });
@@ -103,8 +122,7 @@
       row('Sizes', function (m) { return m.sizes.length ? esc(rangeText(m.sizes, m.sizes)) : 'One size'; });
       row('In stock now', function (m) { return m.sizes.length ? esc(rangeText(m.inStock, m.sizes)) : m.n.a ? 'Yes' : 'None right now'; });
       row('Colours', function (m) { return m.colours.map(esc).join('<br>'); });
-    } else row('Versions', function (m) { return m.variants.map(function (v) { return esc(v[0]) + ' <span class="cm-' + v[1] + '">' + ({ a: 'In stock', e: 'ETD', u: 'N/A' })[v[1]] + '</span>'; }).join('<br>'); });
-    if (page !== 'pedals') row('Stock', function (m) { var t = m.n.a + m.n.e + m.n.u; return m.n.a + ' of ' + t + ' items in stock' + (m.n.e ? '<br>' + m.n.e + ' arriving later' : ''); });
+    } else row('Versions', function (m) { return m.variants.map(function (v) { var twin = m.variants.filter(function (x) { return x[0] === v[0]; }).length > 1; return esc(v[0]) + (twin ? ' (' + esc(v[3]) + ')' : '') + ' <span class="cm-' + v[1] + '">' + ({ a: 'In stock', e: 'ETD ' + nice(when(v[2])), u: 'N/A' })[v[1]] + '</span>'; }).join('<br>'); });
     /* features all models share are said once; the rest is what sets them apart */
     var low = function (x) { return x.toLowerCase(); }, shared = ms.length > 1 ? ms[0].features.filter(function (f) { return ms.every(function (m) { return m.features.map(low).indexOf(low(f)) >= 0; }); }) : [];
     row(shared.length ? 'What sets it apart' : 'Features', function (m) { var f = m.features.filter(function (x) { return shared.map(low).indexOf(low(x)) < 0; }); return f.length ? '<ul>' + f.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '\u2013'; });
@@ -139,6 +157,7 @@
       '#cm .cm-l{width:138px;color:#9fb0c2;font-weight:600;font-size:14px}#cm thead b{display:block;margin-top:10px;font:700 22px/1.1 "Barlow Condensed",Arial,sans-serif;color:#fff}#cm thead i{display:block;margin:4px 0 10px;font-style:normal;font-size:14px;color:#b9c6d6}',
       '#cm .cm-ph{display:flex;align-items:center;justify-content:center;height:190px;border-radius:8px;background:#fff;overflow:hidden}#cm .cm-ph span{font:700 22px "Barlow Condensed",Arial,sans-serif;color:#8a97a6}#cm .cm-ph img{width:100%;height:100%;object-fit:contain}',
       '#cm .cm-see{min-height:38px;padding:0 14px;border:1px solid rgba(255,255,255,.3);border-radius:7px;background:none;color:#fff;font:600 14px/1 Barlow,Arial,sans-serif;cursor:pointer}#cm .cm-see:hover{background:#0077b8;border-color:#0077b8}#cm td b{color:#fff;font-size:18px}',
+      '#cm td b.cm-s{display:block;font-size:16px;font-weight:700}#cm td b.cm-a{color:#3fdcaa}#cm td b.cm-e{color:#ffc266}#cm td b.cm-u{color:#ff9d9d}#cm td small{display:block;font-size:14px;color:#b9c6d6}',
       '#cm ul{margin:0;padding-left:17px}#cm li{margin:0 0 3px}.cm-a{color:#3fdcaa}.cm-e{color:#ffc266}.cm-u{color:#ff9d9d}#cm .cm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}',
       '#cm :focus-visible,#cmBar :focus-visible,.cm-btn:focus-visible{outline:3px solid #7cc8f5;outline-offset:2px}',
       '@media(max-width:768px){#cmBar{left:8px;right:8px;bottom:calc(var(--mbar,58px) + 42px);max-width:none;transform:none}#cmBar .go{margin-left:auto}#cmBar .t{overflow:hidden}.cm-btn{padding:0 9px}}',
